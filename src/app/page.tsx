@@ -19,6 +19,7 @@ import {
   jsonLdGraph,
   OPEN_GRAPH_SITE,
   profilePageJsonLd,
+  READWITH_PATH,
   SHARE_IMAGE,
 } from "@/lib/seo";
 import { SITE, SITE_URL } from "@/lib/site";
@@ -87,14 +88,19 @@ export default function Home() {
                   </>
                 ) : null}
                 {item.name === "Readwith" ? (
-                  <a
-                    href={LINKS.readwith}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-paper"
-                  >
-                    Visit readwith.io
-                  </a>
+                  <>
+                    <Link href={READWITH_PATH} className="btn btn-paper">
+                      Read the story
+                    </Link>
+                    <a
+                      href={LINKS.readwith}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-glass"
+                    >
+                      Visit readwith.io
+                    </a>
+                  </>
                 ) : null}
               </Chapter>
             ))}
