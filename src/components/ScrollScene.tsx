@@ -80,9 +80,11 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
 
       const frame = (now: number) => {
         const target = Math.min(1, Math.max(0, progress()));
-        const step = (target - shown) * 0.14;
+        const dt = Math.min(50, last ? now - last : 16);
+        // Eased by time, not by frame, so it moves the same at 30 or 120 a second.
+        const step = (target - shown) * (1 - Math.exp(-dt / 110));
         // One flick of a thumb covers the whole scene, so phones also get a top speed.
-        const most = roomy.matches ? 1 : (Math.min(50, last ? now - last : 16) / 1000) * TOP_SPEED;
+        const most = roomy.matches ? 1 : (dt / 1000) * TOP_SPEED;
         shown = shown < 0 ? target : shown + Math.min(most, Math.max(-most, step));
         mx += (tx - mx) * 0.06;
         my += (ty - my) * 0.06;
@@ -161,7 +163,7 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
       <div className={ready ? "hidden" : "contents"}>{children}</div>
       <div
         ref={box}
-        className={`pointer-events-none w-full lg:absolute lg:inset-0 ${ready ? "relative h-[92vw] max-h-[78svh]" : "absolute inset-0 opacity-0"} lg:h-full lg:max-h-none`}
+        className={`pointer-events-none w-full lg:absolute lg:inset-0 ${ready ? "relative min-h-[min(72vw,78svh)] max-lg:flex-1 max-lg:basis-0" : "absolute inset-0 opacity-0"} lg:h-full lg:max-h-none`}
       >
         <canvas
           ref={canvas}
