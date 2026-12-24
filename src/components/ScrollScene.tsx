@@ -15,6 +15,9 @@ const SCENES = {
   },
 };
 
+/** Share of the scene that may play per second on a phone. */
+const TOP_SPEED = 0.4;
+
 /**
  * A 3D scene inside a chapter, driven by the scroll. `children` is the still
  * picture, shown until the scene is ready and wherever 3D can't run.
@@ -30,6 +33,12 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
     const article = el?.closest("article");
     const hold = article?.nextElementSibling;
     if (!el || !cv || !article || !hold) return;
+
+    // Where a chapter taller than the screen stops: see .chapter in globals.css.
+    const measure = new ResizeObserver(() => {
+      article.style.setProperty("--chapter-height", `${article.offsetHeight}px`);
+    });
+    measure.observe(article);
 
     let cancelled = false;
     let cleanup = () => {};
@@ -55,6 +64,7 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
       let sharp = true;
       let last = 0;
       let slow = 0;
+      let stop = 0;
 
       /** 0 as the chapter arrives, 1 with a little of its stay left to look at it. */
       const progress = () => {
@@ -62,7 +72,7 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
         const stay = hold.getBoundingClientRect();
         if (stay.height > 0) {
           const top = stay.top - article.offsetHeight;
-          return (vh * 0.3 - top) / (vh * 0.3 + stay.height - vh * 0.35);
+          return (stop + vh * 0.3 - top) / (vh * 0.3 + stay.height - vh * 0.35);
         }
         const r = el.getBoundingClientRect();
         return (vh * 0.8 - r.top) / (vh * 0.8 - Math.max(0, vh - r.height) * 0.5);
@@ -70,7 +80,10 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
 
       const frame = (now: number) => {
         const target = Math.min(1, Math.max(0, progress()));
-        shown = shown < 0 ? target : shown + (target - shown) * 0.14;
+        const step = (target - shown) * 0.14;
+        // One flick of a thumb covers the whole scene, so phones also get a top speed.
+        const most = roomy.matches ? 1 : (Math.min(50, last ? now - last : 16) / 1000) * TOP_SPEED;
+        shown = shown < 0 ? target : shown + Math.min(most, Math.max(-most, step));
         mx += (tx - mx) * 0.06;
         my += (ty - my) * 0.06;
         // Half a second of dropped frames, and it draws fewer pixels instead.
@@ -86,12 +99,14 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
       };
 
       const size = () => {
+        stop = parseFloat(getComputedStyle(article).top) || 0;
         view.resize(el.clientWidth, el.clientHeight, roomy.matches, sharp);
         if (still) view.render(1, 0, 0, 0);
         else if (shown >= 0) view.render(shown, mx, my, last / 1000);
       };
       const ro = new ResizeObserver(size);
       ro.observe(el);
+      ro.observe(article);
       size();
 
       const onMove = (e: PointerEvent) => {
@@ -135,6 +150,7 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
 
     return () => {
       cancelled = true;
+      measure.disconnect();
       near.disconnect();
       cleanup();
     };

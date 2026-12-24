@@ -42,7 +42,8 @@ export default function Chapter({ item, children }: { item: WorkItem; children?:
           ))}
         </dl>
       </article>
-      <div aria-hidden="true" className="chapter-hold" />
+      {/* Same ground, so nothing shows below when a phone's address bar slides away. */}
+      <div aria-hidden="true" className={`chapter-hold ${tone.ground}`} />
     </>
   );
 }
