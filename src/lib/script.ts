@@ -47,7 +47,7 @@ export const TOPICS: Record<
     crm: "metrics",
     lines: [
       "Pulling the file. Here's what I'd flag to any hiring committee:",
-      "<b>500+ businesses</b> served by a platform he helped build from the first commit, across healthcare and real estate.",
+      "<b>500+ businesses</b> served by a platform he helped build from the first commit, across healthcare and real estate. That's about <b>9,700 calls a month</b>.",
       "<b>Roughly 20% lower LLM inference cost</b> by routing each turn to the right-sized model: large models for hard reasoning, light models for routine turns.",
       "<b>Roughly 40% fewer cancellations</b> after the platform work he led.",
     ],

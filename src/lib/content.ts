@@ -36,7 +36,7 @@ export const WORK: WorkItem[] = [
     line: "AI agents that handle a business's phone calls.",
     facts: [
       ["What I did", "Built it from the ground up. Now I lead its engineering."],
-      ["Result", "500+ businesses, ~20% lower LLM cost, ~40% fewer cancellations"],
+      ["Result", "500+ businesses, ~9,700 calls a month, ~20% lower LLM cost, ~40% fewer cancellations"],
     ],
     visual: "callin",
     img: "/images/work-callin.png",
@@ -62,6 +62,12 @@ export const WORK: WorkItem[] = [
     img: "/images/work-realead.png",
   },
 ];
+
+/** His own product, alongside the day job. Shown under the career on the home page. */
+export const SIDE_PROJECT = {
+  name: "Readwith",
+  line: "helps you make sense of a book when you get lost.",
+};
 
 /** The short version, for the home page. EXPERIENCE has the detail. */
 export const CAREER = [
@@ -199,9 +205,15 @@ export const EXPERIENCE = [
     org: "Appspundit Infotech · Callin.io",
     points: [
       "Own the call path, multi-LLM routing, self-hosted Qwen for post-call analytics, and the AI-agent ticket pipeline.",
-      "Own architecture decisions and infrastructure spend for a platform serving 500+ businesses across healthcare and real estate.",
+      "Own architecture decisions and infrastructure spend for a platform serving 500+ businesses and ~9,700 calls a month across healthcare and real estate.",
       "Cut LLM inference cost roughly 20% by routing each request by complexity.",
     ],
+  },
+  {
+    period: "Dec 2026 to present",
+    title: "Founder & Builder",
+    org: "Readwith · Self-employed",
+    points: ["Building Readwith, which helps you make sense of a book when you get lost."],
   },
   {
     period: "Oct 2024 to Jan 2026",
@@ -213,11 +225,16 @@ export const EXPERIENCE = [
     ],
   },
   {
-    period: "2021 to 2024",
-    title: "Earlier: engineering and teaching",
+    period: "Jan 2022 to Aug 2024",
+    title: "Full Stack Developer",
+    org: "Freelance",
+    points: ["Shipped 10+ production web applications end to end across MERN, Django, Flask and Laravel."],
+  },
+  {
+    period: "Jul 2021 to Jul 2023",
+    title: "Technical Instructor",
     org: "Aimers Institute",
     points: [
-      "Built 10+ web applications across MERN, Django, Flask and Laravel.",
       "Taught 150+ students Python, Django, MERN and Flutter through project-based learning.",
     ],
   },

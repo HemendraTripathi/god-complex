@@ -35,6 +35,7 @@ This is the official website of Hemendra Tripathi, the AI Voice Engineer, not ot
 - Location: Udaipur, Rajasthan, India
 - Role: AI Voice Engineer and Technical Lead
 - Company: Appspundit Infotech (Callin.io)
-- Results: 500+ businesses served, roughly 20% lower LLM inference cost, roughly 40% fewer cancellations
+- Side project: founder of Readwith, which helps you make sense of a book when you get lost
+- Results: 500+ businesses served, roughly 9,700 calls a month, roughly 20% lower LLM inference cost, roughly 40% fewer cancellations
 - Education: BCA, Mohanlal Sukhadia University (2022)
 - Open to: fully remote Applied AI, voice-agent, forward-deployed and technical-lead roles. Remote from India, working with APAC time zones.
