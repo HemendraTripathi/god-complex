@@ -73,10 +73,10 @@ export default function HirePage() {
         <header className="hire-hero on-dark bg-coal text-paper">
           <div className="hire-disc" aria-hidden="true" />
           <Image
-            src="/images/hemendra-tripathi-hire-dark-cutout.webp"
-            alt="Hemendra Tripathi in a dark suit and sunglasses, looking down"
-            width={1048}
-            height={1196}
+            src="/images/hemendra-tripathi-hero-cutout.webp"
+            alt="Hemendra Tripathi in a winter jacket"
+            width={1049}
+            height={1238}
             priority
             sizes="(min-width: 1024px) 48vw, 90vw"
             className="hire-portrait"
