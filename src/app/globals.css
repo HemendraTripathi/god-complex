@@ -357,6 +357,10 @@ p {
   .chapter-hold {
     height: 70svh;
   }
+  /* The book needs scroll to open and be looked at. */
+  .chapter-hold-long {
+    height: 170svh;
+  }
   .chapter {
     position: sticky;
     top: 0;
