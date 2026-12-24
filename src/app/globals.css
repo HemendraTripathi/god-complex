@@ -293,6 +293,42 @@ p {
   }
 }
 
+/* Hire page opening: the home opening's sibling, him on the right. */
+.hire-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+.hire-disc {
+  --disc: min(23vw, 40svh);
+  position: absolute;
+  inset: 0;
+  background: var(--color-org);
+  clip-path: circle(var(--disc) at 73% 52%);
+  animation: disc-in 1.1s var(--ease-smooth) backwards;
+}
+.hire-portrait {
+  position: absolute;
+  right: 3vw;
+  bottom: 0;
+  height: min(84svh, 52vw);
+  width: auto;
+  max-width: none;
+}
+@media (max-width: 1023px) {
+  .hire-disc {
+    --disc: min(44vw, 21svh);
+    clip-path: circle(var(--disc) at 60% 79%);
+  }
+  .hire-portrait {
+    right: 50%;
+    /* never taller than the room left under the headline and button */
+    height: min(46svh, 104vw, max(100svh, 640px) - 240px - 43.3vw);
+    transform: translateX(54%);
+  }
+}
+
 /* Project chapters: on roomy screens each one slides over the last. */
 @media (min-width: 1024px) and (min-height: 760px) {
   .chapter {

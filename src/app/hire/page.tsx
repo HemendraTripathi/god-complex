@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
 import VoiceField from "@/components/VoiceField";
-import { Metrics, PageHero, SectionHead } from "@/components/ui";
+import { Metrics, SectionHead } from "@/components/ui";
 import {
   CASE_PATH,
   HIRE_PATH,
@@ -51,7 +52,7 @@ export default function HirePage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteNav />
+      <SiteNav overDark />
       <JsonLd
         data={jsonLdGraph([
           webPageJsonLd({
@@ -69,22 +70,47 @@ export default function HirePage() {
       />
 
       <main id="main">
-        <PageHero tone="sand" kicker={HIRE.eyebrow} title="Hire an AI Voice Engineer">
-          <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
+        <header className="hire-hero on-dark bg-coal text-paper">
+          <div className="hire-disc" aria-hidden="true" />
+          <Image
+            src="/images/hemendra-tripathi-hire-dark-cutout.webp"
+            alt="Hemendra Tripathi in a dark suit and sunglasses, looking down"
+            width={1048}
+            height={1196}
+            priority
+            sizes="(min-width: 1024px) 48vw, 90vw"
+            className="hire-portrait"
+          />
+          <div className="relative flex flex-col px-5 pt-[88px] sm:px-8 lg:h-full lg:justify-between lg:pb-10 lg:pt-[104px]">
+            <h1 className="display text-[clamp(54px,16.4vw,150px)] !leading-[0.88] lg:text-[min(10.4vw,21svh)]">
+              Hire an <span className="block">AI Voice</span>{" "}
+              <span className="block">Engineer</span>
+            </h1>
+            <div className="mt-5 lg:mt-8">
+              <p className="title max-w-[27ch] text-[clamp(20px,2vw,32px)] !leading-[1.16]">
+                I take voice agents from architecture to production.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-7">
+                <a
+                  href={LINKS.calendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-paper"
+                >
+                  Book 20 minutes
+                </a>
+                <span className="max-sm:hidden">Replies within 24 hours.</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
+          <p className="title max-w-[36ch] text-[clamp(24px,3vw,44px)] !leading-[1.15]">
             {HIRE.lede}
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a
-              href={LINKS.calendar}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              Book 20 minutes
-            </a>
-            <span>Replies within 24 hours.</span>
-          </div>
-        </PageHero>
+          <p className="mt-6 text-steel">{HIRE.eyebrow}</p>
+        </section>
 
         <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-24">
           <Metrics />
