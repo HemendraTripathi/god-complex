@@ -354,8 +354,9 @@ p {
 /* Project chapters: on roomy screens each one stays put for a while,
    then the next slides over it. */
 @media (min-width: 1024px) and (min-height: 680px) {
+  /* Each 3D scene needs scroll to play out and be looked at. */
   .chapter-hold {
-    height: 70svh;
+    height: 170svh;
   }
   .chapter {
     position: sticky;
@@ -475,40 +476,14 @@ p {
   animation: voice 0.9s ease-in-out infinite;
 }
 
-/* Incoming-call rings */
-@keyframes ring {
+/* The agent's words, arriving as they are said */
+@keyframes said {
   from {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  to {
-    transform: scale(2);
-    opacity: 0;
+    opacity: 0.14;
   }
 }
-.call-ring {
-  animation: ring 2.4s ease-out infinite;
-}
-
-/* Typing dots */
-@keyframes dot {
-  0%,
-  60%,
-  100% {
-    opacity: 0.25;
-  }
-  30% {
-    opacity: 1;
-  }
-}
-.dot {
-  animation: dot 1.1s infinite;
-}
-.dot:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.dot:nth-child(3) {
-  animation-delay: 0.3s;
+.said {
+  animation: said 0.45s ease-out backwards;
 }
 
 /* Turns travelling through the router diagram */
@@ -530,19 +505,10 @@ p {
   animation: travel 3.6s linear infinite both;
 }
 
-/* rich text inside agent messages */
-.msg-html b,
-.msg-html .hl {
-  font-weight: 700;
-  color: var(--color-ink);
-}
-.msg-html .hl {
-  color: var(--color-accent);
-}
-
-.thin-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(22, 22, 22, 0.25) transparent;
+/* The conversation scrolls under a soft top edge, with no bar */
+.call-log {
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 56px);
 }
 
 /* writing / portable text */
