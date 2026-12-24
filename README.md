@@ -1,6 +1,6 @@
 # hire-hemendra
 
-> Portfolio of **Hemendra Tripathi** — Technical Lead · AI Voice Systems · Full-Stack.
+> Portfolio of **Hemendra Tripathi** — Founding Engineer · Technical Lead · AI Voice Systems · Full-Stack.
 
 Not a scroll of pastel cards. A site that says **who, what and how it turned out** within a few seconds: case study, live AI recruiting agent, and numbers that hire.
 
@@ -14,7 +14,7 @@ Orange, black and white. **The orange disc** is the recurring shape: it sits beh
 |--------|------|
 | **Case study** | Callin.io — 500+ businesses, ~20% lower LLM cost, ~40% fewer cancellations |
 | **Agent demo** | Interactive voice-agent console that qualifies *you* as a hiring lead |
-| **Selected work** | Callin · CondoMail · Realead · Sunria / FinTech |
+| **Selected work** | Callin · CondoMail · Realead · Readwith · Sunria / FinTech |
 | **How I think** | Latency, routing, billing, P&L ownership |
 | **Signal** | What people say |
 

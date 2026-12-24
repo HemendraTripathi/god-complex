@@ -85,6 +85,16 @@ export default function Home() {
                     </a>
                   </>
                 ) : null}
+                {item.visual === "readwith" ? (
+                  <a
+                    href={LINKS.readwith}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Visit readwith.io
+                  </a>
+                ) : null}
               </Chapter>
             ))}
         </section>

@@ -38,7 +38,7 @@ export default function Opening() {
             <span className="display block text-[16.8vw] !leading-[0.86] lg:whitespace-nowrap lg:text-center lg:text-[10.6vw]">
               Hemendra <span className="max-lg:block">Tripathi</span>
             </span>
-            <span className="sr-only">, AI Voice Engineer and Technical Lead</span>
+            <span className="sr-only">, Founding Engineer and Technical Lead</span>
           </h1>
 
           <Image
@@ -72,7 +72,7 @@ export default function Opening() {
 
           <dl className="opening-fade absolute bottom-10 right-8 hidden w-[17vw] space-y-4 text-[16px] leading-snug lg:block">
             {[
-              ["Now", "Technical Lead, Callin.io"],
+              ["Now", "Founding Engineer and Technical Lead, Callin.io"],
               ["Based in", "Udaipur, India. Fully remote."],
               ["Open to", "AI Voice Engineer and technical-lead roles"],
             ].map(([k, v]) => (

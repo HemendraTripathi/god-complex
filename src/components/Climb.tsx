@@ -1,9 +1,9 @@
-import { CAREER, LINKS, SIDE_PROJECT } from "@/lib/content";
+import { CAREER, LINKS } from "@/lib/content";
 
 const SIZES = [
   "text-[clamp(34px,5vw,84px)]",
-  "text-[clamp(46px,8.4vw,140px)]",
-  "text-[clamp(52px,12.6vw,240px)]",
+  "text-[clamp(44px,7.6vw,140px)]",
+  "text-[clamp(52px,10.4vw,220px)]",
 ];
 
 /** The career, set so the type grows with the role. */
@@ -21,10 +21,6 @@ export default function Climb() {
           </li>
         ))}
       </ol>
-      <p className="title mt-16 max-w-2xl text-[clamp(19px,1.9vw,29px)] !leading-[1.25] sm:mt-24">
-        <span className="text-accent">On the side,</span> I&rsquo;m building {SIDE_PROJECT.name}. It{" "}
-        {SIDE_PROJECT.line}
-      </p>
       <a href={LINKS.resume} download className="btn btn-primary mt-14">
         Download résumé
       </a>

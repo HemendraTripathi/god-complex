@@ -5,6 +5,7 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/hemendratripathi",
   twitter: "https://x.com/hemendra_tr",
   reddit: "https://www.reddit.com/u/hemendra_tripathi",
+  readwith: "https://readwith.io",
   callin: "https://callin.io",
   /** 20-minute hiring conversation. */
   calendar: "https://cal.com/hemendratripathi/hiring",
@@ -24,7 +25,7 @@ export type WorkItem = {
   line: string;
   /** Same two questions for every project. */
   facts: [string, string][];
-  visual: "callin" | "condo" | "realead";
+  visual: "callin" | "condo" | "realead" | "readwith";
   /** Real screenshot, used instead of the drawing when `ready` is true. */
   img: string;
   ready?: boolean;
@@ -61,13 +62,17 @@ export const WORK: WorkItem[] = [
     visual: "realead",
     img: "/images/work-realead.png",
   },
+  {
+    name: "Readwith",
+    line: "A companion for the book you're reading.",
+    facts: [
+      ["What I did", "My own product. I'm the founder and builder."],
+      ["Result", "Live at readwith.io, and still being built"],
+    ],
+    visual: "readwith",
+    img: "/images/work-readwith.webp",
+  },
 ];
-
-/** His own product, alongside the day job. Shown under the career on the home page. */
-export const SIDE_PROJECT = {
-  name: "Readwith",
-  line: "helps you make sense of a book when you get lost.",
-};
 
 /** The short version, for the home page. EXPERIENCE has the detail. */
 export const CAREER = [
@@ -82,9 +87,9 @@ export const CAREER = [
     line: "Built Callin.io from the ground up.",
   },
   {
-    role: "Technical Lead",
-    period: "Feb 2026 to present",
-    line: "Own the call path, the architecture and the infrastructure bill.",
+    role: "Founding Engineer",
+    period: "Jan 2025 to present",
+    line: "Also Technical Lead since February 2026. I own the call path, the architecture and the infrastructure bill.",
   },
 ];
 
@@ -200,8 +205,8 @@ export const PRINCIPLES = [
 
 export const EXPERIENCE = [
   {
-    period: "Feb 2026 to present",
-    title: "Technical Lead, AI Voice Platform",
+    period: "Founding Engineer since Jan 2025, Technical Lead since Feb 2026",
+    title: "Founding Engineer and Technical Lead",
     org: "Appspundit Infotech · Callin.io",
     points: [
       "Own the call path, multi-LLM routing, self-hosted Qwen for post-call analytics, and the AI-agent ticket pipeline.",
@@ -213,7 +218,7 @@ export const EXPERIENCE = [
     period: "Dec 2026 to present",
     title: "Founder & Builder",
     org: "Readwith · Self-employed",
-    points: ["Building Readwith, which helps you make sense of a book when you get lost."],
+    points: ["Building Readwith, a companion for the book you're reading: ask about a passage, listen to a conversation about it, and keep your notes with the book. Live at readwith.io."],
   },
   {
     period: "Oct 2024 to Jan 2026",
@@ -284,12 +289,12 @@ export const FAQS = [
   {
     question: "Who is Hemendra?",
     answer:
-      "Hemendra is Hemendra Tripathi, an AI Voice Engineer and Technical Lead based in Udaipur, India. He leads engineering on Callin.io, a voice AI platform serving 500+ businesses, and works fully remotely.",
+      "Hemendra is Hemendra Tripathi, a Founding Engineer and Technical Lead based in Udaipur, India. He leads engineering on Callin.io, a voice AI platform serving 500+ businesses, and works fully remotely.",
   },
   {
     question: "Who is Hemendra Tripathi?",
     answer:
-      "Hemendra Tripathi is an AI Voice Engineer and Technical Lead who builds real-time voice agents. At Appspundit Infotech he joined Callin.io as a Software Engineer in October 2024 and became Technical Lead in February 2026. He holds a BCA from Mohanlal Sukhadia University.",
+      "Hemendra Tripathi is a Founding Engineer and Technical Lead who builds real-time voice agents. At Appspundit Infotech he joined Callin.io as a Software Engineer in October 2024, became Founding Engineer for voice AI in January 2025 and Technical Lead in February 2026. He holds a BCA from Mohanlal Sukhadia University.",
   },
   {
     question: "What is an AI Voice Engineer?",

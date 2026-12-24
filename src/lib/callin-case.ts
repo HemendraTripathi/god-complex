@@ -9,12 +9,12 @@ export const CASE_STUDY_STACK = [
 ] as const;
 
 export const CALLIN_CASE = {
-  lede: "Callin.io is a voice AI platform. Callin.io is pre-incubated by I3P, the incubator of Politecnico di Torino. I started as a Software Engineer building it from the ground up and now lead its engineering as Technical Lead. This page covers the problem, how I approached it, and what changed.",
+  lede: "Callin.io is a voice AI platform. Callin.io is pre-incubated by I3P, the incubator of Politecnico di Torino. I started as a Software Engineer building it from the ground up and now lead its engineering as Founding Engineer and Technical Lead. This page covers the problem, how I approached it, and what changed.",
 
   demoKicker: "One call, three turns, and the model picked for each.",
 
   context:
-    "Role: Software Engineer, then Technical Lead, at Appspundit Infotech. Timeline: October 2024 to present. Callin.io is used by businesses in healthcare and real estate, among others. On a voice call, a slow answer is a hangup, and the cost of every turn adds up.",
+    "Role: Software Engineer, then Founding Engineer and Technical Lead, at Appspundit Infotech. Timeline: October 2024 to present. Callin.io is used by businesses in healthcare and real estate, among others. On a voice call, a slow answer is a hangup, and the cost of every turn adds up.",
 
   product: [
     "Callin is a multi-tenant voice-agent platform. Customers build agents, launch campaigns, attach phone numbers and manage everything from one dashboard. Healthcare and real estate show up as customers and templates, not as certifications.",

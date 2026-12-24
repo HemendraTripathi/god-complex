@@ -37,6 +37,7 @@ const FILE_PROJECTS = [
   { n: "Callin.io", t: "Production", d: "Voice pipeline: WebSockets + SIP, multi-LLM orchestration" },
   { n: "CondoMail", t: "Live", d: "AI email agents, live with early adopters" },
   { n: "Realead", t: "Beta", d: "AI qualification calls, the tech behind this demo" },
+  { n: "Readwith", t: "Live", d: "His own product: a companion for the book you're reading" },
 ];
 
 function FileSection({
@@ -100,7 +101,7 @@ function LeadFile({
               <div>
                 <div className="text-[16px] font-semibold">Hemendra Tripathi</div>
                 <div className="text-[15px] leading-snug text-steel">
-                  AI Voice Engineer · Technical Lead
+                  Founding Engineer · Technical Lead
                 </div>
                 <div className="flex flex-wrap items-center gap-x-[0.4em] text-[14px] text-steel">
                   Udaipur, IN <BharatMark /> · Fully remote
@@ -114,7 +115,7 @@ function LeadFile({
           <FileSection title="Current engagement">
             {[
               ["Product", "Callin.io: AI voice SaaS"],
-              ["Role", "Technical Lead · AI Engineer"],
+              ["Role", "Founding Engineer · Technical Lead"],
               ["Team", "Callin.io engineering"],
               ["Owns", "Architecture · spend · roadmap"],
               ["Suite", "+ CondoMail · + Realead"],
@@ -195,7 +196,7 @@ function LeadFile({
         {has("note") && (
           <FileSection title="Agent's note">
             <p className="rounded-2xl bg-sand p-4 text-[15px] leading-snug">
-              Rare profile: an AI Voice Engineer and Technical Lead who owns the
+              Rare profile: a Founding Engineer and Technical Lead who owns the
               architecture and the infrastructure bill. Ships systems that hold
               up on real calls.
             </p>
@@ -555,7 +556,7 @@ export default function AgentCall() {
                 <div className="mt-5 text-[16px]">
                   {[
                     ["Candidate", "Hemendra Tripathi"],
-                    ["Role fit", "Technical Lead · AI Engineer"],
+                    ["Role fit", "Founding Engineer · Technical Lead"],
                     ["Duration", `${fmt(seconds)}, worth every second`],
                     ["Sentiment", "Extremely interested"],
                     ["Risk of waiting", "He joins your competitor"],

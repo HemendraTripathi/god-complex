@@ -5,6 +5,7 @@ import type { WorkItem } from "@/lib/content";
 const TONES: Record<WorkItem["visual"], { ground: string; disc: string; quiet: string }> = {
   callin: { ground: "bg-paper", disc: "bg-org", quiet: "text-steel" },
   condo: { ground: "on-dark bg-coal text-paper", disc: "bg-org", quiet: "text-paper/65" },
+  readwith: { ground: "bg-paper", disc: "bg-org", quiet: "text-steel" },
   realead: { ground: "bg-org", disc: "bg-coal", quiet: "text-ink" },
 };
 

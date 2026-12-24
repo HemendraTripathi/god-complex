@@ -25,7 +25,7 @@ export const PERSONA_OPENERS: Record<Persona, string> = {
 };
 
 export const BRIEF: string[] = [
-  "The ten-second version: <b>Hemendra Tripathi</b>. AI Voice Engineer and Technical Lead. He runs engineering for a voice AI platform from design to production: real-time voice agents, multi-LLM routing, and post-call analytics.",
+  "The ten-second version: <b>Hemendra Tripathi</b>. Founding Engineer and Technical Lead. He runs engineering for a voice AI platform from design to production: real-time voice agents, multi-LLM routing, and post-call analytics.",
   "His full file is loaded. What do you want to know?",
 ];
 
@@ -68,6 +68,7 @@ export const TOPICS: Record<
       "<b>Callin.io</b>: the platform itself. Real-time voice agents with the multi-LLM orchestration layer he helped design.",
       "<b>CondoMail</b>: AI agents that sort, draft and auto-reply to email across providers. In production today.",
       "<b>Realead</b>: AI qualification and follow-up calls for property leads, in final beta. You're inside a live demo of the concept right now.",
+      "<b>Readwith</b>: his own product, a companion for the book you're reading. Live at readwith.io, and still being built.",
       "Before Callin.io he taught <b>150+ students</b> Python, Django, MERN and Flutter, and built web apps across several stacks.",
     ],
   },
@@ -100,7 +101,7 @@ export const MARQUEE_ITEMS: string[] = [
   "~20% LOWER LLM COST",
   "MULTI-LLM ORCHESTRATION",
   "SIP · WEBRTC · STT/TTS",
-  "TECHNICAL LEAD",
+  "FOUNDING ENGINEER",
   "STRIPE USAGE-BASED BILLING",
   "POST-CALL ANALYTICS",
 ];

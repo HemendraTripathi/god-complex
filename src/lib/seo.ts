@@ -16,7 +16,7 @@ export const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Hemendra Tripathi, AI Voice Engineer and Technical Lead, in black and white against an orange disc.",
+  alt: "Hemendra Tripathi, Founding Engineer and Technical Lead, in black and white against an orange disc.",
 } as const;
 
 export const CAT_SHARE_IMAGE = {
@@ -55,7 +55,7 @@ export function personJsonLd() {
       "@type": "ImageObject",
       url: PORTRAIT_URL,
       contentUrl: PORTRAIT_URL,
-      caption: "Hemendra Tripathi, technical lead and AI engineer in Udaipur",
+      caption: "Hemendra Tripathi, founding engineer and technical lead in Udaipur",
     },
     jobTitle: SITE.jobTitle,
     description: SITE.description,
@@ -104,8 +104,8 @@ export function personJsonLd() {
     },
     hasOccupation: {
       "@type": "Occupation",
-      name: "Technical Lead",
-      alternateName: ["AI Engineer", "AI Voice Engineer", "Voice AI Technical Lead"],
+      name: "Founding Engineer",
+      alternateName: ["Technical Lead", "AI Engineer", "AI Voice Engineer", "Voice AI Technical Lead"],
       description:
         "Technical lead and AI engineer: architecture, billing, hiring, and multi-LLM voice agents as an AI Voice Engineer.",
     },
