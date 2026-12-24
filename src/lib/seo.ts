@@ -16,7 +16,7 @@ export const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Hemendra Tripathi, AI Voice Engineer and Technical Lead. Builds voice AI that ships, scales, and makes money.",
+  alt: "Hemendra Tripathi, AI Voice Engineer and Technical Lead, in black and white against an orange disc.",
 } as const;
 
 export const CAT_SHARE_IMAGE = {
