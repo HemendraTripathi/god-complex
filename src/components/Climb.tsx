@@ -1,4 +1,4 @@
-import { CAREER, LINKS } from "@/lib/content";
+import { CAREER } from "@/lib/content";
 
 const SIZES = [
   "text-[clamp(30px,4.2vw,76px)]",
@@ -22,9 +22,6 @@ export default function Climb() {
           </li>
         ))}
       </ol>
-      <a href={LINKS.resume} download className="btn btn-primary mt-14">
-        Download résumé
-      </a>
     </section>
   );
 }

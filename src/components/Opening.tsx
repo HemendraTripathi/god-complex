@@ -5,6 +5,12 @@ import { useScroll, useSpring, useMotionValueEvent } from "motion/react";
 import { useRef } from "react";
 import { CASE, formatMetricValue, LINKS } from "@/lib/content";
 
+/** The headline above them already says 500+ businesses, so these add to it. */
+const RESULTS = [
+  { value: "~9,700", label: "calls a month" },
+  ...CASE.metrics.slice(1).map((m) => ({ value: formatMetricValue(m), label: m.label })),
+];
+
 /**
  * Who he is, then what he has done. Scrolling grows the disc behind the
  * portrait until it fills the screen and carries the story.
@@ -52,7 +58,7 @@ export default function Opening() {
           />
 
           <div className="opening-fade relative px-5 pt-5 sm:px-8 lg:absolute lg:bottom-10 lg:left-0 lg:w-[27vw] lg:pt-0">
-            <p className="title max-w-[22ch] text-[clamp(23px,2.25vw,36px)] !leading-[1.12]">
+            <p className="title max-w-[22ch] text-balance text-[clamp(23px,2.25vw,36px)] !leading-[1.12]">
               I build AI that people can talk to.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 lg:mt-7">
@@ -72,8 +78,8 @@ export default function Opening() {
 
           <dl className="opening-fade absolute bottom-10 right-8 hidden w-[17vw] space-y-4 text-[16px] leading-snug lg:block">
             {[
-              ["Founding Engineer", "Callin.io, voice AI for businesses"],
-              ["Founder", "Readwith, an AI reading companion"],
+              ["Founding Engineer", "Callin.io"],
+              ["Founder", "Readwith"],
               ["Based in", "Udaipur, India. Fully remote."],
             ].map(([k, v]) => (
               <div key={k}>
@@ -92,13 +98,13 @@ export default function Opening() {
           <div>
             <h2 className="title mb-4 text-[clamp(18px,1.7vw,27px)]">At Callin.io</h2>
             <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-3">
-              {CASE.metrics.map((m) => (
+              {RESULTS.map((m) => (
                 <div key={m.label} className="flex items-baseline gap-4 border-t-2 border-ink pt-4 sm:block">
                   <dt className="order-2 text-[18px] font-medium first-letter:uppercase sm:mt-1">
                     {m.label}
                   </dt>
                   <dd className="display text-[clamp(38px,5vw,80px)]">
-                    {formatMetricValue(m)}
+                    {m.value}
                   </dd>
                 </div>
               ))}

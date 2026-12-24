@@ -56,7 +56,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <SiteNav overDark />
+      <SiteNav overDark nameInOpening />
       <JsonLd
         data={jsonLdGraph([
           profilePageJsonLd(SITE_URL, `${SITE_URL}#webpage`),

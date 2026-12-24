@@ -5,8 +5,18 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
 
-/** `overDark`: the page opens on black, so the bar does too until you scroll. */
-export default function SiteNav({ overDark = false }: { overDark?: boolean }) {
+/**
+ * `overDark`: the page opens on black, so the bar does too until you scroll.
+ * There the opening already has a booking button, so the bar leaves its own out.
+ * `nameInOpening`: the opening also carries his name, so the bar drops that too.
+ */
+export default function SiteNav({
+  overDark = false,
+  nameInOpening = false,
+}: {
+  overDark?: boolean;
+  nameInOpening?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
@@ -41,11 +51,11 @@ export default function SiteNav({ overDark = false }: { overDark?: boolean }) {
       className={`fixed inset-x-0 top-0 z-40 ${dark ? "on-dark text-paper" : "bg-paper text-ink"} transition-transform duration-500 ease-smooth focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : ""}`}
     >
       <div>
-        <div className="flex items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
+        <div className="grid min-h-[60px] grid-cols-[1fr_auto] items-center gap-3 px-5 lg:grid-cols-[1fr_auto_1fr] py-2.5 sm:px-8">
           <Link
             href="/"
             prefetch={false}
-            className="title min-w-0 truncate text-[15px] sm:text-[18px]"
+            className={`title min-w-0 justify-self-start truncate text-[15px] sm:text-[18px] ${dark && nameInOpening ? "invisible" : ""}`}
             onClick={() => setOpen(false)}
           >
             Hemendra Tripathi
@@ -76,7 +86,7 @@ export default function SiteNav({ overDark = false }: { overDark?: boolean }) {
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 justify-self-end">
             <a
               href={LINKS.resume}
               download
@@ -84,14 +94,16 @@ export default function SiteNav({ overDark = false }: { overDark?: boolean }) {
             >
               Résumé
             </a>
-            <a
-              href={LINKS.calendar}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`btn btn-sm ${dark ? "btn-paper" : "btn-primary"} max-sm:px-3.5`}
-            >
-              Book 20 min
-            </a>
+            {dark ? null : (
+              <a
+                href={LINKS.calendar}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm btn-primary max-sm:px-3.5"
+              >
+                Book 20 min
+              </a>
+            )}
             <button
               type="button"
               className={`inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden ${dark ? "bg-paper/15" : "bg-ink/7"}`}

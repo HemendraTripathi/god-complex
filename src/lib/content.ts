@@ -33,16 +33,16 @@ export const WORK: WorkItem[] = [
     name: "Callin.io",
     line: "AI agents that handle a business's phone calls.",
     facts: [
-      ["What I did", "Built it from the ground up. Now I lead its engineering."],
-      ["Result", "500+ businesses, ~9,700 calls a month, ~20% lower LLM cost, ~40% fewer cancellations"],
+      ["What I built", "The voice agents, model routing, phone integrations and usage billing"],
+      ["Where it is", "In production, across healthcare and real estate"],
     ],
   },
   {
     name: "Readwith",
     line: "An AI companion to talk to about the book you're reading.",
     facts: [
-      ["What I did", "All of it. This one is my own: founder and only builder."],
-      ["Result", "Live and free to start, and still being built"],
+      ["What I built", "All of it. I'm the only builder."],
+      ["Where it is", "Live and free to start, and still being built"],
     ],
   },
 ];
@@ -81,7 +81,7 @@ export const CAREER = [
   {
     role: "Founder",
     period: "Dec 2026 to present",
-    line: "Readwith, my own AI reading companion. Built and run by one person.",
+    line: "Readwith. It began as the app I wanted in the middle of a book.",
   },
 ];
 
