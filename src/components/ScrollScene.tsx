@@ -145,13 +145,15 @@ export default function ScrollScene({ scene, children }: { scene: keyof typeof S
       <div className={ready ? "hidden" : "contents"}>{children}</div>
       <div
         ref={box}
-        className={`pointer-events-none w-full lg:absolute lg:inset-0 ${ready ? "relative h-[104vw] max-h-[78svh]" : "absolute inset-0 opacity-0"} lg:h-full lg:max-h-none`}
+        className={`pointer-events-none w-full lg:absolute lg:inset-0 ${ready ? "relative h-[92vw] max-h-[78svh]" : "absolute inset-0 opacity-0"} lg:h-full lg:max-h-none`}
       >
         <canvas
           ref={canvas}
           role="img"
           aria-label={SCENES[scene].label}
-          className="absolute inset-0 h-full w-full"
+          // Not quite 1: when a later section slides over an untransformed WebGL
+          // canvas, Chromium hides the covered height from the wrong end.
+          className="absolute inset-0 h-full w-full scale-[1.0001]"
         />
       </div>
     </>

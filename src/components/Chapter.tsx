@@ -28,7 +28,7 @@ export default function Chapter({ item, children }: { item: WorkItem; children?:
 
         <p className="title relative px-5 pt-5 text-[clamp(23px,2.25vw,36px)] !leading-[1.12] sm:px-8 lg:absolute lg:bottom-10 lg:left-0 lg:w-[31vw] lg:pt-0">
           {item.line}
-          {children ? <span className="mt-6 flex flex-wrap gap-2.5">{children}</span> : null}
+          {children ? <span className="mt-6 flex flex-wrap gap-2 max-sm:[&_.btn]:px-4 sm:gap-2.5">{children}</span> : null}
         </p>
 
         <ScrollScene scene={item.name === "Readwith" ? "book" : "phone"}>{visual}</ScrollScene>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import {
   BRIEF,
   DECLINE_LINES,
@@ -9,690 +8,323 @@ import {
   OUTRO,
   PERSONA_OPENERS,
   TOPICS,
-  type CrmSection,
   type Persona,
   type TopicId,
 } from "@/lib/script";
-import BharatMark from "./BharatMark";
-import { VoiceBars } from "./ui";
-import VoiceOrb from "./VoiceOrb";
 import { LINKS } from "@/lib/content";
 import { trackGaEvent } from "@/lib/ga-events";
+import VoiceOrb from "./VoiceOrb";
 
 type Msg = { id: number; role: "agent" | "user"; html: string };
-type Choice = {
-  label: string;
-  onPick: () => void;
-  done?: boolean;
-  end?: boolean;
-};
+type Choice = { label: string; onPick: () => void; done?: boolean; end?: boolean };
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const WORD_MS = 62;
 const fmt = (s: number) =>
   `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-/* ---------------- lead file (right column) ---------------- */
-const METRICS = [
-  { to: 500, suffix: "+", label: "businesses served" },
-  { to: 20, prefix: "~", suffix: "%", label: "lower LLM inference cost" },
-  { to: 40, prefix: "~", suffix: "%", label: "fewer cancellations" },
-  { to: 150, suffix: "+", label: "students taught" },
-];
+/** Split a scripted line into words, keeping its bold and highlighted parts. */
+function toWords(html: string) {
+  let tone = "";
+  const words: { text: string; tone: string }[] = [];
+  for (const part of html.match(/<[^>]+>|[^<\s]+\s*|\s+/g) ?? []) {
+    if (part.startsWith("</")) tone = "";
+    else if (part.startsWith("<")) tone = part.includes("hl") ? "text-org" : "";
+    else words.push({ text: part, tone });
+  }
+  return words;
+}
 
-const FILE_PROJECTS = [
-  {
-    n: "Callin.io",
-    t: "Production",
-    d: "Voice pipeline: WebSockets + SIP, multi-LLM orchestration",
-  },
-  {
-    n: "Readwith",
-    t: "Live",
-    d: "His own product: a companion for the book you're reading",
-  },
-  { n: "CondoMail", t: "Live", d: "AI email agents, live with early adopters" },
-  {
-    n: "Realead",
-    t: "Beta",
-    d: "AI qualification calls, the tech behind this demo",
-  },
-];
-
-function FileSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+/** A line of the call. The one being said arrives word by word. */
+function Line({ html, live }: { html: string; live: boolean }) {
+  const words = toWords(html);
+  if (!live) return words.map((w, i) => <span key={i} className={w.tone}>{w.text}</span>);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      data-file-section
-      className="border-b border-hair px-6 py-5 last:border-none"
-    >
-      <h4 className="mb-3 text-[15px] font-medium text-steel">{title}</h4>
-      {children}
-    </motion.div>
+    <>
+      <span className="sr-only">{words.map((w) => w.text).join("")}</span>
+      <span aria-hidden="true">
+        {words.map((w, i) => (
+          <span key={i} className={`said ${w.tone}`} style={{ animationDelay: `${i * WORD_MS}ms` }}>
+            {w.text}
+          </span>
+        ))}
+      </span>
+    </>
   );
 }
 
-function LeadFile({
-  revealed,
-  qualified,
-}: {
-  revealed: CrmSection[];
-  qualified: boolean;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // Scroll the file itself, never the page around it.
-    const nodes = el.querySelectorAll<HTMLElement>("[data-file-section]");
-    const last = nodes[nodes.length - 1];
-    if (last)
-      el.scrollTo({
-        top:
-          el.scrollTop +
-          last.getBoundingClientRect().top -
-          el.getBoundingClientRect().top,
-        behavior: "smooth",
-      });
-  }, [revealed]);
-
-  const has = (s: CrmSection) => revealed.includes(s);
-
-  return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center justify-between px-6 pb-2 pt-5">
-        <h3 className="title text-[18px]">Lead file</h3>
-        <span
-          className={`rounded-full px-3 py-1 text-[14px] font-medium transition-colors duration-500 ${
-            qualified ? "bg-org" : "bg-sand"
-          }`}
-        >
-          {qualified ? "Qualified" : "Qualifying"}
-        </span>
-      </div>
-
-      <div ref={ref} className="thin-scroll min-h-0 flex-1 overflow-y-auto">
-        {has("profile") && (
-          <FileSection title="Candidate">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-coal text-[15px] font-semibold text-white">
-                HT
-              </div>
-              <div>
-                <div className="text-[16px] font-semibold">
-                  Hemendra Tripathi
-                </div>
-                <div className="text-[15px] leading-snug text-steel">
-                  Founding Engineer · Technical Lead
-                </div>
-                <div className="flex flex-wrap items-center gap-x-[0.4em] text-[14px] text-steel">
-                  Udaipur, IN <BharatMark /> · Fully remote
-                </div>
-              </div>
-            </div>
-          </FileSection>
-        )}
-
-        {has("role") && (
-          <FileSection title="Current engagement">
-            {[
-              ["Product", "Callin.io: AI voice SaaS"],
-              ["Role", "Founding Engineer · Technical Lead"],
-              ["Team", "Callin.io engineering"],
-              ["Owns", "Architecture · spend · roadmap"],
-              ["Own product", "Readwith"],
-            ].map(([k, v]) => (
-              <div
-                key={k}
-                className="flex justify-between gap-4 py-1 text-[15px]"
-              >
-                <span className="text-steel">{k}</span>
-                <span className="text-right font-semibold">{v}</span>
-              </div>
-            ))}
-          </FileSection>
-        )}
-
-        {has("metrics") && (
-          <FileSection title="Verified impact">
-            <div className="grid grid-cols-2 gap-2">
-              {METRICS.map((m) => (
-                <div key={m.label} className="rounded-2xl bg-paper p-3.5">
-                  <div className="title text-[25px]">
-                    {m.prefix}
-                    {m.to}
-                    {m.suffix}
-                  </div>
-                  <div className="mt-0.5 text-[14px] leading-snug text-steel">
-                    {m.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </FileSection>
-        )}
-
-        {has("stack") && (
-          <FileSection title="Arsenal">
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                "Multi-LLM orchestration",
-                "Self-hosted LLM analytics",
-                "SIP · WebRTC",
-                "STT · TTS",
-                "React / Next.js",
-                "Node / NestJS",
-                "Stripe billing",
-                "AWS · Docker · Redis",
-              ].map((c) => (
-                <span key={c} className="tag">
-                  {c}
-                </span>
-              ))}
-            </div>
-          </FileSection>
-        )}
-
-        {has("projects") && (
-          <FileSection title="Shipped">
-            {FILE_PROJECTS.map((p) => (
-              <div key={p.n} className="py-2 first:pt-0 last:pb-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[16px] font-semibold">{p.n}</span>
-                  <span className="text-[14px] text-accent">{p.t}</span>
-                </div>
-                <div className="text-[15px] leading-snug text-steel">{p.d}</div>
-              </div>
-            ))}
-          </FileSection>
-        )}
-
-        {has("note") && (
-          <FileSection title="Agent's note">
-            <p className="rounded-2xl bg-sand p-4 text-[15px] leading-snug">
-              Rare profile: a Founding Engineer and Technical Lead who owns the
-              architecture and the infrastructure bill. Ships systems that hold
-              up on real calls.
-            </p>
-          </FileSection>
-        )}
-      </div>
-    </div>
-  );
-}
-
-const FOCUSABLE =
-  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
-
-/* ---------------- main component ---------------- */
 export default function AgentCall() {
-  const [stage, setStage] = useState<"ring" | "call">("ring");
+  const [stage, setStage] = useState<"ring" | "call" | "ended">("ring");
   const [declineIdx, setDeclineIdx] = useState(-1);
   const [messages, setMessages] = useState<Msg[]>([]);
-  const [typing, setTyping] = useState(false);
   const [choices, setChoices] = useState<Choice[]>([]);
-  const [revealed, setRevealed] = useState<CrmSection[]>([]);
-  const [qualified, setQualified] = useState(false);
-  const [showSummary, setShowSummary] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [visitedCount, setVisitedCount] = useState(0);
 
-  const visitedRef = useRef<Set<TopicId>>(new Set());
+  const visited = useRef<Set<TopicId>>(new Set());
   const msgId = useRef(0);
-  const secondsRef = useRef(0);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const rush = useRef(false);
+  const wake = useRef<(() => void) | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const previouslyFocused = useRef<HTMLElement | null>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLHeadingElement>(null);
 
-  function resetCall() {
-    setStage("ring");
-    setDeclineIdx(-1);
-    setMessages([]);
-    setTyping(false);
-    setChoices([]);
-    setRevealed([]);
-    setQualified(false);
-    setShowSummary(false);
-    setSeconds(0);
-    setVisitedCount(0);
-    visitedRef.current = new Set();
-    msgId.current = 0;
-    secondsRef.current = 0;
-  }
-
-  // Answering swaps the big orb for the call, so bring the call into view.
   useEffect(() => {
-    if (stage !== "call") return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    rootRef.current?.scrollIntoView({
-      behavior: calm ? "auto" : "smooth",
-      block: "start",
-    });
+    if (stage === "ring") return;
+    // Bring the call to fill the screen, and hand focus to what happens next.
+    if (stage === "call") {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      rootRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      logRef.current?.focus({ preventScroll: true });
+      const t = setInterval(() => setSeconds((s) => s + 1), 1000);
+      return () => clearInterval(t);
+    }
+    endRef.current?.focus({ preventScroll: true });
   }, [stage]);
 
   useEffect(() => {
-    if (stage !== "call" || qualified) return;
-    const t = setInterval(() => {
-      secondsRef.current += 1;
-      setSeconds(secondsRef.current);
-    }, 1000);
-    return () => clearInterval(t);
-  }, [stage, qualified]);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [messages, typing, choices]);
-
-  useEffect(() => {
-    if (!showSummary) return;
-
-    previouslyFocused.current = document.activeElement as HTMLElement | null;
-    const dialog = dialogRef.current;
-    const focusables = dialog
-      ? Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE))
-      : [];
-    focusables[0]?.focus();
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        resetCall();
-        return;
-      }
-      if (e.key !== "Tab" || !dialog) return;
-      const nodes = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (nodes.length === 0) return;
-      const first = nodes[0];
-      const last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      previouslyFocused.current?.focus();
-    };
-  }, [showSummary]);
+    const el = logRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages, choices]);
 
   const push = (role: Msg["role"], html: string) =>
     setMessages((m) => [...m, { id: ++msgId.current, role, html }]);
 
+  /** Wait, unless the visitor has asked to skip ahead. */
+  const pause = (ms: number) =>
+    rush.current
+      ? Promise.resolve()
+      : new Promise<void>((done) => {
+          const t = setTimeout(done, ms);
+          wake.current = () => {
+            clearTimeout(t);
+            done();
+          };
+        });
+
   async function say(lines: string[]) {
     setChoices([]);
+    setSpeaking(true);
+    rush.current = false;
     for (const html of lines) {
-      setTyping(true);
-      await sleep(Math.min(500 + html.length * 5, 1500));
-      setTyping(false);
       push("agent", html);
-      await sleep(200);
+      await pause(toWords(html).length * WORD_MS + 550);
     }
+    setSpeaking(false);
   }
 
-  const reveal = (s: CrmSection) =>
-    setRevealed((r) => (r.includes(s) ? r : [...r, s]));
+  function skip() {
+    rush.current = true;
+    wake.current?.();
+  }
+
+  function pick(label: string) {
+    push("user", label);
+    logRef.current?.focus({ preventScroll: true });
+  }
 
   function hub() {
-    const visited = visitedRef.current;
-    const list: Choice[] = (
-      Object.entries(TOPICS) as [TopicId, (typeof TOPICS)[TopicId]][]
-    ).map(([id, t]) => ({
-      label: (visited.has(id) ? "✓ " : "") + t.label,
-      done: visited.has(id),
+    const list: Choice[] = (Object.entries(TOPICS) as [TopicId, (typeof TOPICS)[TopicId]][]).map(([id, t]) => ({
+      label: t.label,
+      done: visited.current.has(id),
       onPick: async () => {
-        visited.add(id);
-        setVisitedCount(visited.size);
-        push("user", t.label);
-        reveal(t.crm);
+        visited.current.add(id);
+        pick(t.label);
         await say(t.lines);
         hub();
       },
     }));
     list.push({
-      label: "End call, summarize",
+      label: "End the call",
       end: true,
       onPick: async () => {
-        push("user", "End call, summarize");
+        pick("End the call");
         await say(OUTRO);
-        setQualified(true);
-        trackGaEvent("agent_demo_complete", {
-          topics_visited: visitedRef.current.size,
-        });
-        await sleep(600);
-        setShowSummary(true);
+        trackGaEvent("agent_demo_complete", { topics_visited: visited.current.size });
+        setStage("ended");
       },
     });
     setChoices(list);
   }
 
-  async function afterWho(persona: Persona, label: string) {
-    push("user", label);
-    await say([PERSONA_OPENERS[persona], ...BRIEF]);
-    hub();
-  }
-
   async function answer() {
     setStage("call");
     trackGaEvent("agent_demo_start");
-    await sleep(400);
-    reveal("profile");
     await say(INTRO);
+    const who = (persona: Persona, label: string): Choice => ({
+      label,
+      onPick: async () => {
+        pick(label);
+        await say([PERSONA_OPENERS[persona], ...BRIEF]);
+        hub();
+      },
+    });
     setChoices([
-      {
-        label: "I'm a recruiter",
-        onPick: () => afterWho("recruiter", "I'm a recruiter"),
-      },
-      {
-        label: "Founder / hiring manager",
-        onPick: () => afterWho("founder", "Founder / hiring manager"),
-      },
-      {
-        label: "Just browsing",
-        onPick: () => afterWho("browsing", "Just browsing"),
-      },
+      who("recruiter", "I'm a recruiter"),
+      who("founder", "Founder / hiring manager"),
+      who("browsing", "Just browsing"),
     ]);
   }
 
+  function replay() {
+    setStage("ring");
+    setDeclineIdx(-1);
+    setMessages([]);
+    setChoices([]);
+    setSeconds(0);
+    visited.current = new Set();
+  }
+
   const ringing = stage === "ring";
-  const mood = ringing
-    ? "ringing"
-    : qualified
-      ? "ended"
-      : typing || choices.length === 0
-        ? "speaking"
-        : "listening";
+  const mood = ringing ? "ringing" : stage === "ended" ? "ended" : speaking ? "speaking" : "listening";
+  const lastId = messages.at(-1)?.id;
+  // Everything since the visitor last spoke is the current answer; older turns step back.
+  const turnStart = messages.findLastIndex((m) => m.role === "user");
 
   return (
     <div
       ref={rootRef}
       role="region"
       aria-label="Live AI agent demo"
-      className="flex scroll-mt-20 flex-col items-center [overflow-anchor:none]"
+      className={`relative flex min-h-svh flex-col overflow-hidden [overflow-anchor:none] lg:h-svh lg:min-h-[680px] ${ringing ? "" : "h-svh min-h-[600px]"}`}
     >
       {ringing && (
-        <div className="relative z-10 text-center">
-          <h2 className="display text-[clamp(50px,11vw,200px)]">
-            Talk to my AI.
-          </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[clamp(18px,1.6vw,22px)] text-paper/80">
-            I build voice agents for a living. This one has a single job:
-            convince you to hire me.
-          </p>
+        <h2 className="display relative whitespace-nowrap px-5 pt-14 text-[13.4vw] !leading-[0.9] sm:px-8 lg:pt-10 lg:text-center lg:text-[min(13.6vw,33svh)]">
+          Talk to my AI.
+        </h2>
+      )}
+      {ringing && (
+        <div className="title relative px-5 pt-5 text-[clamp(20px,1.75vw,29px)] !leading-[1.2] sm:px-8 lg:absolute lg:bottom-10 lg:left-0 lg:w-[29vw] lg:pt-0">
+          <p>I build voice agents for a living. This one has a single job: convince you to hire me.</p>
+          <div className="mt-6 flex gap-2.5">
+            <button type="button" onClick={answer} className="btn btn-paper">
+              Answer
+            </button>
+            <button
+              type="button"
+              className="btn btn-glass"
+              onClick={() => setDeclineIdx((v) => Math.min(v + 1, DECLINE_LINES.length - 1))}
+            >
+              Decline
+            </button>
+          </div>
         </div>
       )}
 
-      {/* One orb for the whole call: it answers, then moves up to preside over the transcript. */}
+      {/* One sun for the whole call: it rings, steps aside to talk, and closes up when it is over. */}
       <div
-        className={`relative aspect-square transition-[width,margin] duration-700 ease-smooth motion-reduce:transition-none ${
+        className={`aspect-square shrink-0 transition-[width,left,top] duration-1000 ease-smooth motion-reduce:transition-none max-lg:relative max-lg:mx-auto lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2 ${
           ringing
-            ? "z-0 mt-14 w-[min(66vw,42svh,400px)] min-w-[230px] sm:mt-20"
-            : "z-20 mb-3 w-[92px] lg:-mb-9 lg:w-[168px]"
+            ? "w-[min(74vw,440px)] max-lg:my-12 lg:left-1/2 lg:top-[calc(50%+min(5.6vw,13svh))] lg:w-[min(40vw,60svh)]"
+            : "w-[min(38vw,22svh)] max-lg:mt-20 lg:left-[25%] lg:top-[53%] lg:w-[min(35vw,62svh)]"
         }`}
       >
-        {ringing && (
-          <>
-            <span
-              aria-hidden="true"
-              className="call-ring absolute inset-0 rounded-full bg-org"
-            />
-            <span
-              aria-hidden="true"
-              className="call-ring absolute inset-0 rounded-full bg-org [animation-delay:1.2s]"
-            />
-          </>
-        )}
         <VoiceOrb mood={mood} />
         {ringing && (
           <button
             type="button"
+            tabIndex={-1}
+            aria-hidden="true"
             onClick={answer}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-5 rounded-full text-ink transition-transform duration-500 ease-smooth hover:scale-105 active:scale-95"
-          >
-            <VoiceBars
-              on
-              className="h-[26%] !gap-2.5"
-              barClassName="bg-current !w-2.5"
-            />
-            <span className="title text-[clamp(22px,2vw,28px)]">Answer</span>
-          </button>
+            className="absolute inset-0 cursor-pointer rounded-full"
+          />
         )}
       </div>
 
       {ringing && (
-        <div className="relative z-10 flex flex-col items-center text-center">
-          <button
-            type="button"
-            className="relative mt-14 px-4 py-2 text-[16px] text-paper/70 underline underline-offset-4 hover:text-paper"
-            onClick={() =>
-              setDeclineIdx((v) => Math.min(v + 1, DECLINE_LINES.length - 1))
-            }
-          >
-            Decline
-          </button>
-          <p aria-live="polite" className="mt-3 min-h-14 max-w-md text-[17px]">
-            {declineIdx >= 0 ? DECLINE_LINES[declineIdx] : null}
+        <div className="relative px-5 pb-14 text-[17px] leading-snug sm:px-8 lg:absolute lg:bottom-10 lg:right-8 lg:w-[23vw] lg:p-0 lg:text-[16px]">
+          <p className="text-paper/65">{declineIdx < 0 ? "Incoming call" : "Hemendra\u2019s AI agent"}</p>
+          <p aria-live="polite" className="font-semibold">
+            {declineIdx < 0
+              ? "Hemendra\u2019s AI agent. A scripted demo, no sound: tap to reply."
+              : DECLINE_LINES[declineIdx]}
           </p>
         </div>
       )}
 
-      {stage === "call" && (
-        <div className="card relative w-full max-w-7xl overflow-hidden text-ink">
-          <div className="on-dark flex items-center gap-3 bg-[#262626] px-5 py-3.5 text-white sm:px-6">
-            <span className="flex-1 leading-snug">
-              <span className="title block text-[17px]">
-                Hemendra&rsquo;s AI agent
-              </span>
-              <span className="block text-[14px] text-white/75">
-                {qualified
-                  ? "Call ended"
-                  : mood === "speaking"
-                    ? "Speaking"
-                    : "Listening"}
-              </span>
-            </span>
-            <span
-              className="text-[17px] font-medium tabular-nums"
-              aria-live="off"
-            >
+      {!ringing && (
+        <div className="flex min-h-0 flex-1 flex-col px-5 pb-6 pt-5 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[50vw] lg:pb-10 lg:pl-0 lg:pr-8 lg:pt-24">
+          <p className="flex shrink-0 justify-between text-[16px] text-paper/65">
+            <span>{stage === "ended" ? "Call ended" : speaking ? "Speaking" : "Your turn"}</span>
+            <span className="tabular-nums">
               <span className="sr-only">Call duration </span>
               {fmt(seconds)}
             </span>
-          </div>
+          </p>
 
-          {/* transcript + lead file (stacked below lg) */}
-          <div className="grid grid-cols-1 lg:h-[clamp(440px,calc(100svh-300px),640px)] lg:grid-cols-[1fr_380px]">
-            <div className="flex h-[clamp(430px,calc(100svh-290px),700px)] min-h-0 flex-col lg:h-auto">
+          {stage === "call" ? (
+            <>
               <div
-                ref={scrollRef}
-                className="thin-scroll min-h-0 flex-1 space-y-3 overflow-y-auto bg-paper p-5 sm:p-7"
+                ref={logRef}
+                role="log"
+                aria-label="Conversation"
+                tabIndex={-1}
+                data-lenis-prevent
+                className="call-log mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
               >
-                {messages.map((m) =>
-                  m.role === "agent" ? (
-                    <motion.div
-                      key={m.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="w-fit max-w-[88%] rounded-[18px] rounded-bl-md bg-surface px-5 py-3 sm:max-w-[75%]"
-                    >
-                      <span className="sr-only">Agent: </span>
-                      <div
-                        className="msg-html text-[16px] leading-normal"
-                        dangerouslySetInnerHTML={{ __html: m.html }}
-                      />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key={m.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="ml-auto w-fit max-w-[88%] rounded-[18px] rounded-br-md bg-sand px-5 py-3 text-[16px] leading-normal sm:max-w-[75%]"
-                    >
-                      {m.html}
-                    </motion.div>
-                  ),
-                )}
-                {typing && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="flex w-max items-center gap-1.5 rounded-[18px] rounded-bl-md bg-surface px-5 py-4"
-                  >
-                    <span className="sr-only">Agent is typing</span>
-                    {[0, 1, 2].map((i) => (
-                      <span
-                        key={i}
-                        aria-hidden="true"
-                        className="dot h-2 w-2 rounded-full bg-accent"
-                      />
-                    ))}
-                  </div>
-                )}
+                <div className="mt-auto space-y-4 pt-10 lg:space-y-5">
+                  {messages.map((m, i) =>
+                    m.role === "agent" ? (
+                      <p
+                        key={m.id}
+                        className={`title text-[clamp(20px,1.95vw,32px)] !leading-[1.25] transition-opacity duration-500 ${i < turnStart ? "opacity-50" : ""}`}
+                      >
+                        <span className="sr-only">Agent: </span>
+                        <Line html={m.html} live={speaking && m.id === lastId} />
+                      </p>
+                    ) : (
+                      <p key={m.id} className={`pt-3 text-[17px] font-semibold text-org ${i < turnStart ? "opacity-70" : ""}`}>
+                        You: {m.html}
+                      </p>
+                    ),
+                  )}
+                </div>
               </div>
 
-              <div className="min-h-[92px] shrink-0 border-t border-hair p-4 sm:px-6">
-                {visitedCount > 0 && choices.length > 0 && (
-                  <div className="mb-2.5 text-[14px] text-steel">
-                    {visitedCount}/5 topics. The summary improves as you ask.
-                  </div>
-                )}
-                <div
-                  role="group"
-                  aria-label="Conversation choices"
-                  className="flex flex-wrap gap-2"
-                >
-                  {choices.map((c) => (
+              <div role="group" aria-label="Your reply" className="mt-7 flex min-h-[176px] shrink-0 flex-wrap content-start gap-2 lg:min-h-[112px]">
+                {speaking ? (
+                  <button type="button" onClick={skip} className="btn btn-sm btn-glass">
+                    Skip ahead
+                  </button>
+                ) : (
+                  choices.map((c) => (
                     <button
                       key={c.label}
                       type="button"
                       onClick={c.onPick}
-                      className={`min-h-11 rounded-full px-4.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
-                        c.end
-                          ? "bg-coal text-white hover:bg-org hover:text-ink"
-                          : c.done
-                            ? "bg-ink/5 text-steel hover:bg-ink/10"
-                            : "bg-sand hover:bg-org"
-                      }`}
+                      className={`btn btn-sm ${c.end ? "btn-org" : c.done ? "btn-glass !text-white/60" : "btn-glass"}`}
                     >
                       {c.label}
+                      {c.done ? <span className="sr-only"> (already asked)</span> : null}
                     </button>
-                  ))}
-                  {choices.length === 0 && !typing && (
-                    <span className="text-[15px] text-steel">
-                      Agent is speaking…
-                    </span>
-                  )}
-                </div>
+                  ))
+                )}
               </div>
-            </div>
-
-            <div className="max-h-[380px] min-h-0 border-t border-hair max-lg:flex max-lg:flex-col lg:h-full lg:max-h-none lg:border-l lg:border-t-0">
-              <LeadFile revealed={revealed} qualified={qualified} />
-            </div>
-          </div>
-
-          {/* summary overlay */}
-          <AnimatePresence>
-            {showSummary && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-coal/50 p-4 backdrop-blur-md"
-                onClick={(e) => {
-                  if (e.target === e.currentTarget) resetCall();
-                }}
+            </>
+          ) : (
+            <div className="my-auto py-8">
+              <h3 ref={endRef} tabIndex={-1} className="display text-[clamp(60px,9.4vw,170px)]">
+                Strong hire.
+              </h3>
+              <p className="title mt-6 max-w-[26ch] text-[clamp(20px,1.95vw,32px)] !leading-[1.25]">
+                That&rsquo;s the agent&rsquo;s verdict after {fmt(seconds)}. Get a second opinion in twenty minutes.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                <a href={LINKS.calendar} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
+                  Book 20 minutes
+                </a>
+                <a href={`mailto:${LINKS.email}?subject=Let%27s%20talk%20hiring`} className="btn btn-glass">
+                  Email me
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={replay}
+                className="mt-6 py-2 text-[16px] text-paper/65 underline underline-offset-4 hover:text-paper"
               >
-                <motion.div
-                  ref={dialogRef}
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="call-summary-title"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 26 }}
-                  className="relative m-auto w-full max-w-lg rounded-xl bg-surface p-6 shadow-soft sm:p-8"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="rounded-full bg-org px-3.5 py-1.5 text-[15px] font-semibold">
-                      Strong hire
-                    </span>
-                    <button
-                      type="button"
-                      onClick={resetCall}
-                      className="relative flex h-10 w-10 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-ink/14"
-                      aria-label="Close summary and reset call"
-                    >
-                      <span className="absolute h-0.5 w-4 rotate-45 rounded-full bg-ink" />
-                      <span className="absolute h-0.5 w-4 -rotate-45 rounded-full bg-ink" />
-                    </button>
-                  </div>
-                  <div>
-                    <h3
-                      id="call-summary-title"
-                      className="display mt-4 text-[42px]"
-                    >
-                      Lead qualified.
-                    </h3>
-                    <div className="mt-5 text-[16px]">
-                      {[
-                        ["Candidate", "Hemendra Tripathi"],
-                        ["Role fit", "Founding Engineer · Technical Lead"],
-                        ["Duration", `${fmt(seconds)}, worth every second`],
-                        ["Sentiment", "Extremely interested"],
-                        ["Risk of waiting", "He joins your competitor"],
-                      ].map(([k, v]) => (
-                        <div
-                          key={k}
-                          className="flex justify-between gap-4 border-b border-hair py-2.5"
-                        >
-                          <span className="text-steel">{k}</span>
-                          <span className="text-right font-semibold">{v}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                      <a
-                        href={LINKS.calendar}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary flex-1"
-                      >
-                        Book 20 minutes
-                      </a>
-                      <a
-                        href={`mailto:${LINKS.email}?subject=Let%27s%20talk%20hiring`}
-                        className="btn btn-quiet flex-1"
-                      >
-                        Email Hemendra
-                      </a>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={resetCall}
-                      className="mt-5 w-full text-center text-[15px] text-steel underline-offset-4 hover:text-ink hover:underline"
-                    >
-                      Replay call
-                    </button>
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                Replay the call
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

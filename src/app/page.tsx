@@ -25,7 +25,7 @@ import { SITE, SITE_URL } from "@/lib/site";
 
 const AgentCall = dynamic(() => import("@/components/AgentCall"), {
   loading: () => (
-    <div className="min-h-[560px]" aria-hidden="true" />
+    <div className="min-h-svh" aria-hidden="true" />
   ),
 });
 
@@ -118,7 +118,7 @@ export default function Home() {
         {/* agent */}
         <section
           id="agent"
-          className="on-dark relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-coal px-5 py-24 text-paper sm:px-8"
+          className="on-dark relative isolate overflow-hidden bg-coal text-paper"
         >
           <AgentCall />
         </section>
