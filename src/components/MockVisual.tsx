@@ -51,7 +51,7 @@ function CondoMock() {
       ].map(([title, from, status, draft]) => (
         <div
           key={String(title)}
-          className="flex items-center gap-3 rounded-lg bg-surface px-4 py-4 sm:px-5"
+          className="flex items-center gap-3 rounded-lg bg-paper px-4 py-4 sm:px-5"
         >
           <span className="min-w-0 flex-1 leading-snug">
             <span className="block truncate text-[16px] font-semibold">{title}</span>

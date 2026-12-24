@@ -4,7 +4,7 @@
 
 Not a scroll of pastel cards. A site that says **who, what and how it turned out** within a few seconds: case study, live AI recruiting agent, and numbers that hire.
 
-Orange, cream and black, taken from the portrait. **The orange disc** is the recurring shape: it sits behind the portrait, grows into the story on scroll, and rises again at the end. Tokens and shared classes live in `src/app/globals.css`, shared pieces in `src/components/ui.tsx`.
+Orange, black and white. **The orange disc** is the recurring shape: it sits behind the portrait, grows into the story on scroll, and rises again at the end. Tokens and shared classes live in `src/app/globals.css`, shared pieces in `src/components/ui.tsx`.
 
 ---
 

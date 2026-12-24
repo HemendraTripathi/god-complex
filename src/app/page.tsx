@@ -24,7 +24,6 @@ import {
   jsonLdGraph,
   OPEN_GRAPH_SITE,
   PORTRAIT_BATMAN_PATH,
-  PORTRAIT_PATH,
   profilePageJsonLd,
   SHARE_IMAGE,
 } from "@/lib/seo";
@@ -179,7 +178,7 @@ export default function Home() {
           className={`${SECTION} grid items-center gap-10 md:grid-cols-[minmax(0,380px)_1fr] md:gap-16`}
         >
           <SpotlightPortrait
-            srcA={PORTRAIT_PATH}
+            srcA="/images/hemendra-tripathi-about.webp"
             srcB={PORTRAIT_BATMAN_PATH}
             alt="Hemendra Tripathi, AI Voice Engineer and Technical Lead"
             altB="Hemendra Tripathi in a playful Batman portrait"
@@ -224,8 +223,8 @@ export default function Home() {
             aria-hidden="true"
             className="absolute left-1/2 top-0 -z-10 aspect-square w-[max(190vw,1500px)] -translate-x-1/2 rounded-full bg-org"
           />
-          <div className="mx-auto max-w-4xl px-5 pb-24 pt-40 text-center sm:px-8 sm:pb-36 sm:pt-56">
-            <h2 className="display text-[clamp(72px,15vw,230px)]">Hire me.</h2>
+          <div className="px-5 pb-24 pt-40 text-center sm:px-8 sm:pb-36 sm:pt-56">
+            <h2 className="display whitespace-nowrap text-[clamp(72px,15vw,230px)]">Hire me.</h2>
             <p className="mx-auto mt-8 max-w-xl text-[clamp(18px,1.6vw,22px)] font-medium leading-normal">
               Open to fully remote AI Voice Engineer, applied AI and
               technical-lead roles. Pick a 20-minute slot (timezone is

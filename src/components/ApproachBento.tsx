@@ -37,7 +37,7 @@ function Routing() {
   return (
     <svg viewBox="0 0 640 170" className="w-full overflow-visible text-[34px] sm:text-[18px]">
       <path d={UP} fill="none" stroke="var(--color-org)" strokeWidth="14" strokeLinecap="round" />
-      <path d={DOWN} fill="none" stroke="var(--color-sand)" strokeWidth="14" strokeLinecap="round" />
+      <path d={DOWN} fill="none" stroke="#b8b8b8" strokeWidth="14" strokeLinecap="round" />
       <circle cx="205" cy="85" r="17" fill="var(--color-coal)" />
       {[0, 0.9, 1.8, 2.7].map((delay, i) => (
         <circle

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 
 const Threads = dynamic(() => import("@/components/Threads"), { ssr: false });
 
-/** A field of voice-like threads, orange fraying into cream. */
+/** A field of voice-like threads, orange fraying into white. */
 export default function VoiceField({ className = "" }: { className?: string }) {
   return (
     <div
@@ -13,7 +13,7 @@ export default function VoiceField({ className = "" }: { className?: string }) {
     >
       <Threads
         color="#ff4d00"
-        accentColor="#ece9e2"
+        accentColor="#ffffff"
         lineCount={64}
         amplitude={1.5}
         distance={0.5}

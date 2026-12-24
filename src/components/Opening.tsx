@@ -42,7 +42,7 @@ export default function Opening() {
           </h1>
 
           <Image
-            src="/images/hemendra-tripathi-cutout.webp"
+            src="/images/hemendra-tripathi-portrait-mono.webp"
             alt="Hemendra Tripathi"
             width={1139}
             height={1113}

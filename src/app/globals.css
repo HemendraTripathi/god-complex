@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 /*
-  Orange, cream and black, straight from the portrait.
+  Orange, black and white, built around the portrait.
   The orange disc behind it is the one recurring shape.
 */
 @theme inline {
-  --color-paper: #ece9e2;
-  --color-surface: #f8f6f1;
+  --color-paper: #ffffff;
+  --color-surface: #f4f4f4;
   --color-ink: #161616;
-  --color-steel: #524e45;
+  --color-steel: #555555;
   --color-hair: rgba(22, 22, 22, 0.18);
   --color-accent: #b33600;
   --color-org: #ff4d00;
-  --color-sand: #d6cebd;
+  --color-sand: #dedede;
   --color-coal: #161616;
   --color-hangup: #161616;
 
