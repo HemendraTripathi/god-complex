@@ -37,7 +37,7 @@ export default function Opening() {
   return (
     <header ref={ref} className="opening">
       <div className="opening-stage on-dark bg-coal text-paper">
-        <div className="relative h-svh min-h-[620px] lg:h-full">
+        <div className="relative h-lvh min-h-[620px] lg:h-full">
           <div className="opening-disc" aria-hidden="true" />
 
           <h1 className="opening-fade relative px-5 pt-[84px] sm:px-8 lg:pt-[88px]">

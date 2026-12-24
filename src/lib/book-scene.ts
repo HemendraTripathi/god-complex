@@ -16,11 +16,13 @@ import {
   type Object3D,
   PCFShadowMap,
   PerspectiveCamera,
+  Plane,
   PlaneGeometry,
   RepeatWrapping,
   Scene,
   Shape,
   Texture,
+  Vector3,
   WebGLRenderer,
 } from "three";
 import { mix, print, type ScrollScene, span, spring } from "@/lib/scene-kit";
@@ -42,6 +44,7 @@ const C = 0.03; // cover board
 const LIP = 0.05; // how far the boards pass the paper
 const LEAVES = 6;
 const SEG = 18;
+const UP = new Vector3(0, 1, 0);
 const LEAN = 0.36; // how far the standing cards tip back
 
 /* ---------- printed surfaces ---------- */
@@ -192,6 +195,8 @@ export function createBookScene(canvas: HTMLCanvasElement, font: string): Scroll
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.localClippingEnabled = true;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(26, 1, 0.1, 60);
@@ -307,31 +312,41 @@ export function createBookScene(canvas: HTMLCanvasElement, font: string): Scroll
   // The scene that stands up, back to front.
   const stage = new Group();
   book.add(stage);
-  const pops: { arm: Object3D; from: number; to: number }[] = [];
-  const pop = (z: number, from: number, to: number, ...parts: Mesh[]) => {
+  // Each card slides up out of the page in its own plane, so none can cut
+  // through another. What is still under the page is clipped away.
+  const surface = new Plane();
+  const pops: { arm: Object3D; slide: Object3D; tall: number; from: number; to: number }[] = [];
+  const pop = (z: number, tall: number, from: number, to: number, ...parts: Mesh[]) => {
     const arm = new Group();
-    arm.position.set(0, 0.02, z);
-    arm.add(...parts);
+    const slide = new Group();
+    arm.position.set(0, 0, z);
+    arm.rotation.x = -LEAN;
+    slide.add(...parts);
+    arm.add(slide);
     stage.add(arm);
-    pops.push({ arm, from, to });
-    return arm;
+    for (const part of parts) {
+      const m = part.material as Material;
+      m.clippingPlanes = [surface];
+      m.clipShadows = true;
+    }
+    pops.push({ arm, slide, tall, from, to });
   };
   const rim = card(disc(0.8), new MeshBasicMaterial({ color: ORG }));
   rim.position.y = 0.74;
-  pop(-0.72, 0.5, 0.74, rim);
+  pop(-0.72, 1.56, 0.485, 0.72, rim);
   pop(
-    -0.52, 0.55, 0.77,
+    -0.52, 0.9, 0.52, 0.73,
     card(ridge([[-1.36, 0], [-1.02, 0.5], [-0.62, 0.86], [-0.3, 0.4], [0.05, 0.3], [0.45, 0.52], [0.8, 0.86], [1.1, 0.44], [1.36, 0]]), matte("#d9d9d9")),
   );
   pop(
-    -0.3, 0.6, 0.81,
+    -0.3, 0.65, 0.56, 0.77,
     card(ridge([[-1.3, 0], [-0.94, 0.46], [-0.5, 0.36], [-0.1, 0.18], [0.3, 0.3], [0.72, 0.6], [1.02, 0.42], [1.3, 0]]), matte("#8d8d8d")),
   );
   const person = card(reader(), matte(INK));
-  person.position.set(-0.34, 0.262, 0);
+  person.position.set(-0.34, 0.262, -0.024);
   person.scale.setScalar(1.15);
   pop(
-    -0.08, 0.65, 0.85, person,
+    -0.08, 0.6, 0.61, 0.81, person,
     card(ridge([[-1.22, 0], [-0.8, 0.22], [-0.36, 0.34], [0.05, 0.16], [0.5, 0.1], [0.86, 0.2], [1.22, 0]]), matte("#2b2b2b")),
   );
 
@@ -349,14 +364,29 @@ export function createBookScene(canvas: HTMLCanvasElement, font: string): Scroll
     return { ...b, m };
   });
 
+  // Ready every shader and picture now; left to first sight, each one stutters.
+  renderer.compile(scene, camera);
+  scene.traverse((o) => {
+    const map = o instanceof Mesh && (o.material as MeshStandardMaterial).map;
+    if (map) renderer.initTexture(map);
+  });
+
   let wide = true;
   let fit = 9;
+  let drawn = "";
 
   return {
     resize(width, height, isWide, sharp) {
       wide = isWide;
-      renderer.setPixelRatio(sharp ? Math.min(window.devicePixelRatio, wide ? 2 : 1.75) : 1);
+      renderer.setPixelRatio(sharp ? Math.min(window.devicePixelRatio, 2) : wide ? 1 : 1.5);
       renderer.setSize(width, height, false);
+      const detail = wide ? 1024 : 512;
+      if (sun.shadow.mapSize.x !== detail) {
+        sun.shadow.mapSize.set(detail, detail);
+        sun.shadow.map?.dispose();
+        sun.shadow.map = null;
+      }
+      drawn = "";
       camera.aspect = width / height;
       // Far enough back that the open book takes its share of the screen.
       const half = Math.tan((camera.fov * Math.PI) / 360);
@@ -368,8 +398,8 @@ export function createBookScene(canvas: HTMLCanvasElement, font: string): Scroll
     },
 
     render(p, tiltX, tiltY, time) {
-      const lie = span(p, 0.04, 0.42);
-      const open = span(p, 0.1, 0.46);
+      const lie = span(p, 0.02, 0.36);
+      const open = span(p, 0.04, 0.36);
 
       left.rotation.z = open * Math.PI;
       spineArm.rotation.z = (open * Math.PI) / 2;
@@ -378,17 +408,19 @@ export function createBookScene(canvas: HTMLCanvasElement, font: string): Scroll
 
       leaves.forEach((leaf, i) => {
         // Hidden inside the closed book until the cover is clear of them.
-        const turn = span(p, 0.2 + i * 0.035, 0.42 + i * 0.035);
+        const turn = span(p, 0.12 + i * 0.025, 0.36 + i * 0.025);
         const shown = open > 0.02;
         leaf.front.visible = leaf.back.visible = shown;
         if (shown) bend(leaf, i, Math.min(turn, open));
       });
 
-      pops.forEach(({ arm, from, to }) => {
+      // The last page has settled before the first card shows.
+      pops.forEach(({ arm, slide, tall, from, to }) => {
         const up = spring(p, from, to);
         arm.visible = p > from;
-        // Standing, they lean back a little to meet your eye.
-        arm.rotation.x = -LEAN - (1 - up) * (Math.PI / 2 - LEAN - 0.02);
+        slide.position.y = Math.min(0, up - 1) * tall;
+        // The little overshoot stretches the card; its foot stays in the page.
+        slide.scale.y = Math.max(1, up);
       });
 
       // The closed book faces you; the open one lies down on its back.
@@ -399,22 +431,29 @@ export function createBookScene(canvas: HTMLCanvasElement, font: string): Scroll
         "XYZ",
       );
       book.position.set(mix(-W / 2, 0, open), 0, 0);
-      stage.updateMatrixWorld();
+      book.updateMatrixWorld();
+      surface.set(UP, 0).applyMatrix4(book.matrixWorld);
 
       talk.forEach(({ m, from, x, y, phoneY }, i) => {
         const s = spring(p, from, from + 0.14);
         m.visible = p > from;
         // Phones need the words larger, and pulled in from the edges.
         m.scale.setScalar(Math.max(0.001, s) * (wide ? 1.15 : 1.5));
-        m.position.set(x * (wide ? 1.03 : 0.76), (wide ? y : phoneY) + Math.sin(time * 1.3 + i * 2) * 0.014, 0.22);
+        m.position.set(x * (wide ? 1.03 : 0.73), (wide ? y : phoneY) + Math.sin(time * 1.3 + i * 2) * 0.014, 0.22);
         m.rotation.set(-book.rotation.x, -book.rotation.y, 0);
       });
 
-      camera.position.set(0, 0, fit);
-      const half = Math.tan((camera.fov * Math.PI) / 360) * fit;
+      // On a phone the frame is tight, so step back while the cover swings through.
+      const away = wide ? fit : fit * (1 + 0.24 * Math.sin(open * Math.PI));
+      camera.position.set(0, 0, away);
+      const half = Math.tan((camera.fov * Math.PI) / 360) * away;
       // Where the book sits in the frame: low on a wide screen, centred on a phone.
       const drop = wide ? mix(0.24, 0.4, lie) : mix(0, 0.3, lie);
       camera.position.y = drop * half;
+      // Shadows only move when the paper does.
+      const pose = `${p.toFixed(4)} ${tiltX.toFixed(3)} ${tiltY.toFixed(3)}`;
+      renderer.shadowMap.needsUpdate = pose !== drawn;
+      drawn = pose;
       renderer.render(scene, camera);
     },
 

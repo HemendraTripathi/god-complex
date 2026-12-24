@@ -239,7 +239,8 @@ p {
 .opening-stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  /* lvh: a pinned screen must still fill the phone once its address bar hides. */
+  height: 100lvh;
   min-height: 620px;
   overflow: hidden;
 }
@@ -276,12 +277,13 @@ p {
 }
 @media (max-width: 1023px) {
   .opening-disc {
-    --disc: min(42vw, 22svh);
-    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 54% 78%);
+    --disc: min(42vw, 22lvh);
+    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 54% calc(78% - (100lvh - 100svh) / 2));
   }
   .opening-portrait {
     left: 56%;
-    height: min(47svh, 112vw);
+    /* Taller by what an address bar hides, so his head stays where it was. */
+    height: min(47svh + 100lvh - 100svh, 112vw);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -362,6 +364,23 @@ p {
     position: sticky;
     top: 0;
     min-height: 100svh;
+  }
+}
+
+/* On phones a chapter is taller than the screen, so it stops when its end
+   arrives, with the scene in view, and stays there while the scene plays. */
+@media (max-width: 1023.98px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .chapter-hold {
+    height: 170svh;
+  }
+  .chapter {
+    position: sticky;
+    min-height: 100lvh;
+    top: min(0px, calc(100lvh - var(--chapter-height, 100lvh)));
+  }
+  /* Its words stay clear of the part an address bar pushes off screen. */
+  .chapter > dl {
+    padding-bottom: calc(2rem + 100lvh - 100svh);
   }
 }
 
