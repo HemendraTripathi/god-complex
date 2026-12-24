@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 /*
-  Two voices. Every call has a caller and an agent, so the palette does too:
-  lilac is the caller, green is the agent. Pine is the dark ground they meet on.
+  Orange, cream and black, straight from the portrait.
+  The orange disc behind it is the one recurring shape.
 */
 @theme inline {
-  --color-paper: #f3f6f3;
-  --color-surface: #ffffff;
-  --color-ink: #10241d;
-  --color-steel: #50635b;
-  --color-hair: rgba(16, 36, 29, 0.13);
-  --color-accent: #0b7a53;
-  --color-mint: #8debc4;
-  --color-lilac: #d2c6ff;
-  --color-pine: #0c2b22;
-  --color-hangup: #d8412f;
+  --color-paper: #ece9e2;
+  --color-surface: #f8f6f1;
+  --color-ink: #161616;
+  --color-steel: #524e45;
+  --color-hair: rgba(22, 22, 22, 0.18);
+  --color-accent: #b33600;
+  --color-org: #ff4d00;
+  --color-sand: #d6cebd;
+  --color-coal: #161616;
+  --color-hangup: #161616;
 
-  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgba(12, 43, 34, 0.05), 0 20px 48px -24px rgba(12, 43, 34, 0.22);
+  --shadow-soft: 0 0 0 1px rgba(22, 22, 22, 0.08);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -50,7 +50,7 @@ p {
 }
 
 ::selection {
-  background: var(--color-lilac);
+  background: var(--color-sand);
   color: var(--color-ink);
 }
 
@@ -60,7 +60,7 @@ p {
 }
 
 .on-dark :focus-visible {
-  outline-color: var(--color-mint);
+  outline-color: var(--color-org);
 }
 
 @layer components {
@@ -83,28 +83,29 @@ p {
 
   .display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.022em;
-    line-height: 1.02;
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
   }
 
   .title {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.012em;
+    font-stretch: 104%;
+    letter-spacing: -0.015em;
     line-height: 1.2;
   }
 
-  /* Hugs the viewport edge with a small, even gap. */
   .panel {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: clamp(24px, 3vw, 40px);
+    border-radius: 8px;
   }
 
   .card {
-    border-radius: 28px;
+    border-radius: 12px;
     background: var(--color-surface);
     box-shadow: var(--shadow-soft);
   }
@@ -138,27 +139,40 @@ p {
   }
 
   .btn-primary {
-    background: var(--color-accent);
-    color: white;
+    background: var(--color-coal);
+    color: var(--color-paper);
   }
   .btn-primary:hover {
-    background: var(--color-pine);
+    background: var(--color-org);
+    color: var(--color-ink);
+  }
+  .bg-org .btn-primary:hover {
+    background: var(--color-paper);
   }
 
-  .btn-mint {
-    background: var(--color-mint);
-    color: var(--color-pine);
+  .btn-org {
+    background: var(--color-org);
+    color: var(--color-coal);
   }
-  .btn-mint:hover {
-    background: white;
+  .btn-org:hover {
+    background: var(--color-paper);
   }
 
   .btn-quiet {
-    background: rgba(16, 36, 29, 0.07);
+    background: rgba(22, 22, 22, 0.07);
     color: var(--color-ink);
   }
   .btn-quiet:hover {
-    background: rgba(16, 36, 29, 0.14);
+    background: rgba(22, 22, 22, 0.14);
+  }
+
+  .btn-outline {
+    border: 2px solid currentColor;
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
   }
 
   .btn-glass {
@@ -185,11 +199,98 @@ p {
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
-    background: rgba(16, 36, 29, 0.07);
+    background: rgba(22, 22, 22, 0.07);
     padding: 0.3rem 0.8rem;
     font-size: 14px;
     font-weight: 500;
     line-height: 1.4;
+  }
+}
+
+/*
+  Opening scene. --p is scroll progress (0 to 1), set by Opening.tsx.
+  The disc behind the portrait grows until it is the page.
+*/
+@property --disc {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+.opening {
+  --p: 0;
+  height: 215svh;
+}
+.opening-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+.opening-disc {
+  --disc: min(21vw, 36svh);
+  position: absolute;
+  inset: 0;
+  background: var(--color-org);
+  clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 60% 56%);
+  animation: disc-in 1.1s var(--ease-smooth) backwards;
+}
+@keyframes disc-in {
+  from {
+    --disc: 0px;
+  }
+}
+.opening-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: min(54vw, 100svh - 88px - 8.3vw);
+  width: auto;
+  max-width: none;
+  transform: translate(-50%, calc(clamp(0, var(--p) * 2.8, 1) * 105%));
+}
+.opening-fade {
+  opacity: calc(1 - var(--p) * 5);
+}
+.opening-story {
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, (var(--p) - 0.3) * 6, 1);
+  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.3) * 4, 1)) * 60px));
+}
+@media (max-width: 1023px) {
+  .opening-disc {
+    --disc: min(42vw, 22svh);
+    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 62% 78%);
+  }
+  .opening-portrait {
+    height: min(46svh, 104vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    --p: 0 !important;
+    height: auto;
+  }
+  .opening-stage {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+  .opening-story {
+    position: relative;
+    background: var(--color-org);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Project chapters: on roomy screens each one slides over the last. */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .chapter {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
   }
 }
 
@@ -323,7 +424,7 @@ p {
 
 .thin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(16, 36, 29, 0.25) transparent;
+  scrollbar-color: rgba(22, 22, 22, 0.25) transparent;
 }
 
 /* writing / portable text */
@@ -347,8 +448,8 @@ p {
 }
 
 .writing-quote {
-  border-radius: 24px;
-  background: var(--color-lilac);
+  border-radius: 8px;
+  background: var(--color-sand);
   padding: 1.5rem 1.75rem;
   font-family: var(--font-display);
   font-size: clamp(20px, 2.2vw, 24px);
@@ -403,7 +504,7 @@ p {
   bottom: calc(100% + 2px);
   transform: translateX(-50%);
   border-radius: 999px;
-  background: var(--color-lilac);
+  background: var(--color-sand);
   padding: 6px 12px;
   font-size: 14px;
   font-weight: 600;

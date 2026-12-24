@@ -94,7 +94,7 @@ export default function ZoomableImage({
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-pine/85 backdrop-blur-md p-4 sm:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-coal/85 backdrop-blur-md p-4 sm:p-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -112,7 +112,7 @@ export default function ZoomableImage({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ type: "spring", stiffness: 280, damping: 26 }}
-            className="relative flex max-h-full w-full max-w-[min(96vw,1120px)] flex-col overflow-hidden rounded-[28px] bg-white"
+            className="relative flex max-h-full w-full max-w-[min(96vw,1120px)] flex-col overflow-hidden rounded-lg bg-surface"
           >
             <div className="flex shrink-0 items-center justify-between py-2 pl-6 pr-2">
               <p
@@ -178,7 +178,7 @@ export default function ZoomableImage({
           priority={priority}
         />
         <span
-          className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white px-3.5 py-1.5 text-[15px] font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-surface px-3.5 py-1.5 text-[15px] font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
           aria-hidden="true"
         >
           View

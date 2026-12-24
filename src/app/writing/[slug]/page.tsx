@@ -170,7 +170,7 @@ export default async function WritingPostPage({ params }: Props) {
 
           {coverSrc ? (
             <div className="mx-auto max-w-7xl px-5 sm:px-8">
-              <figure className="overflow-hidden rounded-[32px]">
+              <figure className="overflow-hidden rounded-lg">
                 <ZoomableImage
                   src={coverSrc}
                   fullSrc={coverFullSrc ?? coverSrc}

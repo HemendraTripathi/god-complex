@@ -10,7 +10,7 @@ export default function MockVisual({
   alt,
   ready = false,
 }: {
-  kind: "condo" | "realead";
+  kind: "callin" | "condo" | "realead";
   src: string;
   alt: string;
   ready?: boolean;
@@ -24,7 +24,7 @@ export default function MockVisual({
         height={900}
         loading="lazy"
         decoding="async"
-        className="aspect-[4/3] w-full rounded-[28px] object-cover"
+        className="aspect-[4/3] w-full rounded-lg object-cover"
       />
     );
   }
@@ -33,7 +33,7 @@ export default function MockVisual({
     <div
       role="img"
       aria-label={`Illustration of ${alt}`}
-      className={`flex aspect-square items-center overflow-hidden rounded-[28px] p-5 sm:aspect-[4/3] sm:p-10 ${kind === "condo" ? "bg-lilac" : "bg-mint"}`}
+      className="w-full"
     >
       {kind === "condo" ? <CondoMock /> : <RealeadMock />}
     </div>
@@ -51,14 +51,14 @@ function CondoMock() {
       ].map(([title, from, status, draft]) => (
         <div
           key={String(title)}
-          className="flex items-center gap-3 rounded-[20px] bg-white px-4 py-3 transition-transform duration-500 ease-smooth odd:group-hover:translate-x-2 even:group-hover:-translate-x-2 sm:px-5"
+          className="flex items-center gap-3 rounded-lg bg-surface px-4 py-4 sm:px-5"
         >
           <span className="min-w-0 flex-1 leading-snug">
             <span className="block truncate text-[16px] font-semibold">{title}</span>
             <span className="block text-[14px] text-steel">{from}</span>
           </span>
           <span
-            className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-medium ${draft ? "bg-mint" : "bg-ink/7"}`}
+            className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-medium ${draft ? "bg-org" : "bg-ink/7"}`}
           >
             {status}
           </span>
@@ -70,9 +70,9 @@ function CondoMock() {
 
 function RealeadMock() {
   return (
-    <div className="mx-auto w-full max-w-sm rounded-[28px] bg-white p-5 transition-transform duration-500 ease-smooth group-hover:-translate-y-2 sm:p-6">
+    <div className="w-full rounded-xl bg-surface p-6 shadow-soft sm:p-8">
       <div className="flex items-center gap-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-lilac font-semibold">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sand font-semibold">
           JH
         </span>
         <span className="leading-snug">
@@ -88,7 +88,7 @@ function RealeadMock() {
         ].map(([label, value, done]) => (
           <li key={String(label)} className="flex items-center gap-3">
             <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full ${done ? "bg-accent text-white" : "border-2 border-accent"}`}
+              className={`flex h-6 w-6 items-center justify-center rounded-full ${done ? "bg-org" : "border-2 border-ink"}`}
             >
               {done ? (
                 <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

@@ -63,7 +63,7 @@ export default function WritingToc({ items }: { items: WritingTocItem[] }) {
                 href={`#${item.id}`}
                 aria-current={active ? "location" : undefined}
                 className={`block rounded-2xl px-4 py-2.5 text-[15px] font-medium leading-snug transition-colors duration-300 ${
-                  active ? "bg-mint" : "hover:bg-ink/6"
+                  active ? "bg-org" : "hover:bg-ink/6"
                 }`}
               >
                 {item.title}

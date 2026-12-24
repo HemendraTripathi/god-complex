@@ -17,7 +17,7 @@ import {
   jsonLdGraph,
   webPageJsonLd,
 } from "@/lib/seo";
-import { FAQS, HIRE, LINKS } from "@/lib/content";
+import { FAQS, HIRE, LINKS, PRINCIPLES } from "@/lib/content";
 import { SITE, SITE_URL } from "@/lib/site";
 
 const HIRE_FAQS = FAQS.filter((item) =>
@@ -73,7 +73,7 @@ export default function HirePage() {
       />
 
       <main id="main">
-        <PageHero tone="lilac" kicker={HIRE.eyebrow} title="Hire an AI Voice Engineer">
+        <PageHero tone="sand" kicker={HIRE.eyebrow} title="Hire an AI Voice Engineer">
           <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
             {HIRE.lede}
           </p>
@@ -107,7 +107,19 @@ export default function HirePage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
-          <div className="panel reveal bg-mint p-7 sm:p-14">
+          <SectionHead title="How I think about voice AI" />
+          <ol className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2">
+            {PRINCIPLES.map((p) => (
+              <li key={p.n} className="reveal border-t-2 border-ink pt-5">
+                <h3 className="display text-[clamp(26px,2.8vw,38px)]">{p.title}</h3>
+                <p className="mt-4 max-w-lg text-steel">{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
+          <div className="panel reveal bg-org p-7 sm:p-14">
             <h2 className="display text-[clamp(34px,5vw,60px)]">Proof, not a deck</h2>
             <p className="mt-5 max-w-2xl text-[clamp(17px,1.5vw,20px)]">
               The Callin.io case study is the résumé: a platform serving 500+
@@ -119,7 +131,7 @@ export default function HirePage() {
               <Link href={CASE_PATH} className="btn btn-primary">
                 Read the case study
               </Link>
-              <Link href="/#agent" className="btn btn-quiet">
+              <Link href="/#agent" className="btn btn-outline">
                 Call the agent
               </Link>
             </div>
@@ -145,8 +157,8 @@ export default function HirePage() {
           <Faq items={HIRE_FAQS} />
         </section>
 
-        <section className="px-2 pt-28 sm:px-3 sm:pt-36">
-          <div className="panel on-dark bg-pine text-white">
+        <section className="pt-28 sm:pt-36">
+          <div className="relative isolate overflow-hidden on-dark bg-coal text-white">
             <VoiceField className="[mask-image:radial-gradient(closest-side,transparent_45%,black)]" />
             <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
               <h2 className="display text-[clamp(44px,8vw,104px)]">Book 20 minutes.</h2>
@@ -160,7 +172,7 @@ export default function HirePage() {
                   href={LINKS.calendar}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-mint"
+                  className="btn btn-org"
                 >
                   Book 20 minutes
                 </a>

@@ -12,7 +12,7 @@ export default function WritingCover({
 }) {
   return (
     <div
-      className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-[28px] ${src ? "bg-ink/6" : "bg-mint"}`}
+      className={`relative flex aspect-video items-center justify-center overflow-hidden rounded-lg ${src ? "bg-ink/6" : "bg-org"}`}
       aria-hidden="true"
     >
       {src ? (
@@ -25,7 +25,7 @@ export default function WritingCover({
           className="object-contain transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
         />
       ) : (
-        <VoiceBars className="h-1/3 !gap-2.5" barClassName="bg-pine !w-2.5" />
+        <VoiceBars className="h-1/3 !gap-2.5" barClassName="bg-coal !w-2.5" />
       )}
     </div>
   );

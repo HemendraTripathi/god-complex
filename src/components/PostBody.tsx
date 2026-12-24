@@ -94,7 +94,7 @@ function buildComponents(tocByKey: Map<string, WritingTocItem>): PortableTextCom
         const fullSrc = urlFor(value).width(2400).fit("max").url();
         const alt = value.alt || "";
         return (
-          <figure className="mt-10 overflow-hidden rounded-[24px]">
+          <figure className="mt-10 overflow-hidden rounded-lg">
             <ZoomableImage
               src={src}
               fullSrc={fullSrc}

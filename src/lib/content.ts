@@ -11,48 +11,80 @@ export const LINKS = {
 };
 
 export const NAV = [
-  ["Case study", "/work/callin-io"],
   ["Work", "/#work"],
+  ["Ask my agent", "/#agent"],
   ["Experience", "/#experience"],
   ["Writing", "/writing"],
   ["Hire", "/hire"],
-  ["Contact", "/#contact"],
 ] as const;
 
 export type WorkItem = {
-  idx: string;
   name: string;
-  role: string;
-  desc: string;
+  /** The whole project in one plain sentence. */
+  line: string;
+  /** Same three questions for every project. */
+  facts: [string, string][];
   stack: string;
-  status: string;
+  visual: "callin" | "condo" | "realead";
+  /** Real screenshot, used instead of the drawing when `ready` is true. */
   img: string;
-  visual: "condo" | "realead";
-  href?: string;
+  ready?: boolean;
 };
 
-/** Supporting work only — Callin.io lives in the featured CASE object. */
 export const WORK: WorkItem[] = [
   {
-    idx: "01",
-    name: "CondoMail",
-    role: "Product architecture: multi-provider email sync",
-    desc: "AI agents that sort, draft, and auto-reply across providers. Live with early adopters running real inbox workflows on it.",
-    stack: "React / Node.js / Supabase / Stripe / Firebase",
-    status: "Production",
-    img: "/images/work-condomail.png",
-    visual: "condo",
+    name: "Callin.io",
+    line: "AI agents that handle a business's phone calls.",
+    facts: [
+      [
+        "What it is",
+        "A voice AI platform. Businesses in healthcare and real estate build their own phone agents on it.",
+      ],
+      [
+        "What I did",
+        "Built it from the ground up as an engineer. Now I lead it: call path, model routing, architecture and infrastructure spend.",
+      ],
+      [
+        "Result",
+        "500+ businesses served, roughly 20% lower LLM cost and roughly 40% fewer cancellations.",
+      ],
+    ],
+    stack: "React / Node.js / Supabase / Stripe / Redis",
+    visual: "callin",
+    img: "/images/work-callin.png",
   },
   {
-    idx: "02",
+    name: "CondoMail",
+    line: "An inbox that sorts and answers itself.",
+    facts: [
+      [
+        "What it is",
+        "AI agents that sort, draft and auto-reply to email across providers.",
+      ],
+      ["What I did", "Product architecture and the multi-provider email sync."],
+      ["Result", "In production, with early adopters running real inboxes on it."],
+    ],
+    stack: "React / Node.js / Supabase / Stripe / Firebase",
+    visual: "condo",
+    img: "/images/work-condomail.png",
+  },
+  {
     name: "Realead",
-    role: "Full-stack · mobile · AI calling flows",
-    desc: "Connects lead sources, builds a business profile, and places AI qualification + follow-up calls for property leads. Final beta ahead of release, and the conversational model behind the agent demo.",
+    line: "AI that calls property leads and finds the serious ones.",
+    facts: [
+      [
+        "What it is",
+        "Connects a business's lead sources, then places AI qualification and follow-up calls.",
+      ],
+      ["What I did", "Full-stack and mobile build, plus the AI calling flows."],
+      [
+        "Result",
+        "In final beta ahead of release. My agent below uses the same conversational model.",
+      ],
+    ],
     stack: "React Native / NestJS / Supabase / Stripe",
-    status: "Beta",
-    img: "/images/work-realead.png",
     visual: "realead",
-    href: "#agent",
+    img: "/images/work-realead.png",
   },
 ];
 

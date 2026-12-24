@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import GaClickTracker from "@/components/GaClickTracker";
 import JsonLd from "@/components/JsonLd";
 import { LINKS } from "@/lib/content";
@@ -10,14 +10,10 @@ import { jsonLdGraph, personJsonLd, SAME_AS, SHARE_IMAGE, websiteJsonLd } from "
 import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const funnelDisplay = Funnel_Display({
+const mona = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-funnel-display",
-});
-
-const funnelSans = Funnel_Sans({
-  subsets: ["latin"],
-  variable: "--font-funnel-sans",
+  axes: ["wdth"],
+  variable: "--font-mona",
 });
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -98,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${funnelDisplay.variable} ${funnelSans.variable}`}
+      className={mona.variable}
     >
       <head>
         {SAME_AS.map((href) => (

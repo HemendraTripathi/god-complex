@@ -92,7 +92,7 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
             rel="noopener noreferrer"
             aria-label="Share on X"
             onClick={() => trackShare("twitter")}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-mint"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-org"
           >
             <XIcon className="h-3.5 w-3.5" />
           </a>
@@ -102,7 +102,7 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
             rel="noopener noreferrer"
             aria-label="Share on LinkedIn"
             onClick={() => trackShare("linkedin")}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-mint"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-org"
           >
             <LinkedInIcon className="h-3.5 w-3.5" />
           </a>
@@ -110,7 +110,7 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
             type="button"
             onClick={copyLink}
             aria-label={copied ? "Link copied" : "Copy link"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-mint"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-org"
           >
             <LinkIcon className="h-3.5 w-3.5" />
           </button>

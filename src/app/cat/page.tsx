@@ -107,7 +107,7 @@ export default function CatPage() {
       />
 
       <main id="main">
-        <PageHero tone="lilac" kicker="A tiny story, extremely canon" title="The Arcade Cat">
+        <PageHero tone="sand" kicker="A tiny story, extremely canon" title="The Arcade Cat">
           <p className="mt-7 max-w-xl text-[clamp(18px,1.8vw,22px)] leading-normal">
             It doesn’t work here. It just lives here — black pixels, orange
             eyes, professional napper.
@@ -140,7 +140,7 @@ export default function CatPage() {
                 key={scene.n}
                 className={`card reveal p-7 sm:p-9 ${i < 4 ? "md:col-span-3" : "md:col-span-6"}`}
               >
-                <span className="inline-block rounded-full rounded-bl-md bg-mint px-4 py-1.5 font-medium">
+                <span className="inline-block rounded-full rounded-bl-md bg-org px-4 py-1.5 font-medium">
                   {scene.meow}
                 </span>
                 <h3 className="title mt-6 text-[28px]">{scene.title}</h3>
@@ -151,9 +151,9 @@ export default function CatPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
-          <div className="panel grid gap-8 bg-pine p-7 text-white sm:p-14 lg:grid-cols-2">
+          <div className="panel grid gap-8 bg-coal p-7 text-white sm:p-14 lg:grid-cols-2">
             <h2 className="display text-[clamp(34px,5vw,60px)]">How to be a good guest</h2>
-            <ol className="list-decimal space-y-4 pl-6 text-[19px] marker:text-mint">
+            <ol className="list-decimal space-y-4 pl-6 text-[19px] marker:text-org">
               <li>Look down. That’s not a bug — that’s staff.</li>
               <li>Hover softly. Tap once. Celebrate the meow.</li>
               <li>Double-click the cat to return to this page.</li>

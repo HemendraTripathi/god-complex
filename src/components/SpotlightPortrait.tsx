@@ -94,7 +94,7 @@ export default function SpotlightPortrait({
   return (
     <div
       ref={frameRef}
-      className={`relative aspect-square w-full overflow-hidden rounded-[32px] touch-pan-y ${
+      className={`relative aspect-square w-full overflow-hidden rounded-lg touch-pan-y ${
         enabled ? "cursor-crosshair" : ""
       } ${className}`}
       onPointerDown={onPointerDown}

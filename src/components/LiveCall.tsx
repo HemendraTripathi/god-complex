@@ -75,7 +75,7 @@ export default function LiveCall() {
     <figure ref={ref} className="card w-full overflow-hidden text-ink">
       <figcaption className="flex items-center gap-3 px-5 pb-3 pt-5 sm:px-6">
         <span
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${phase === 0 ? "bg-lilac" : "bg-mint"}`}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${phase === 0 ? "bg-sand" : "bg-org"}`}
         >
           <VoiceBars on={running && phase !== 1} className="h-4" />
         </span>
@@ -121,12 +121,12 @@ export default function LiveCall() {
                 {on ? (
                   <motion.span
                     layoutId="lane"
-                    className="absolute inset-0 rounded-2xl bg-mint"
+                    className="absolute inset-0 rounded-2xl bg-org"
                     transition={{ type: "spring", stiffness: 320, damping: 32 }}
                   />
                 ) : null}
                 <span className="relative block text-[15px] font-semibold">{lane.name}</span>
-                <span className="relative block text-[14px] text-ink/75">{lane.use}</span>
+                <span className="relative block text-[14px]">{lane.use}</span>
               </div>
             );
           })}
@@ -154,8 +154,8 @@ function Bubble({
       aria-hidden={!shown}
       className={`w-fit max-w-[86%] px-4 py-2.5 text-[15.5px] leading-snug transition-all duration-500 ease-smooth ${
         side === "caller"
-          ? "rounded-[20px] rounded-bl-md bg-lilac"
-          : "ml-auto rounded-[20px] rounded-br-md bg-pine text-white"
+          ? "rounded-[20px] rounded-bl-md bg-sand"
+          : "ml-auto rounded-[20px] rounded-br-md bg-coal text-white"
       } ${shown ? "" : "translate-y-2 !bg-ink/4 !text-transparent"}`}
     >
       <span className="sr-only">{side === "caller" ? "Caller: " : "Agent: "}</span>

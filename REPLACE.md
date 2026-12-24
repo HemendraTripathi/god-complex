@@ -11,10 +11,11 @@ Update if your real handles differ:
 
 ## Images (`public/images/`)
 
-Drop real PNGs/JPGs, then set `ready={true}` on the matching `<MockVisual />` in `src/app/page.tsx`:
+Drop real PNGs/JPGs, then set `ready: true` on the matching project in `WORK` (`src/lib/content.ts`):
 
 | File | Used for |
 |------|----------|
+| `work-callin.png` | Callin.io (replaces the example call) |
 | `work-condomail.png` | CondoMail |
 | `work-realead.png` | Realead |
 | `hemendra-tripathi-technical-lead.png` | Off the record |

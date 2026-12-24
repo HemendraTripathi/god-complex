@@ -38,15 +38,14 @@ export function PageHero({
   title,
   children,
 }: {
-  tone: "mint" | "lilac";
+  tone: "org" | "sand";
   kicker: string;
   title: string;
   children: ReactNode;
 }) {
   return (
-    <div className="p-2 sm:p-3">
-      <header className={`panel ${tone === "mint" ? "bg-mint" : "bg-lilac"}`}>
-        <div className="mx-auto max-w-7xl px-5 pb-14 pt-32 sm:px-8 sm:pb-20 sm:pt-44">
+    <header className={`${tone === "org" ? "bg-org" : "bg-sand"}`}>
+        <div className="mx-auto max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pb-20 sm:pt-40">
           <p className="text-[17px] font-medium">{kicker}</p>
           <h1 className="display mt-4 max-w-5xl text-[clamp(42px,7.4vw,100px)]">
             <RiseText text={title} />
@@ -54,7 +53,6 @@ export function PageHero({
           {children}
         </div>
       </header>
-    </div>
   );
 }
 
@@ -70,7 +68,7 @@ export function Metrics() {
           <dt className="mt-2 text-[17px] text-steel first-letter:uppercase">
             {m.label}
           </dt>
-          <dd className="display text-[clamp(56px,8vw,104px)] tabular-nums">
+          <dd className="display text-[clamp(56px,8vw,104px)]">
             {formatMetricValue(m)}
           </dd>
         </div>

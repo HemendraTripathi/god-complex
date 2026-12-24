@@ -56,7 +56,7 @@ export default function ArchitectureFlow() {
               ) : null}
               <span
                 className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-all duration-500 ease-smooth ${
-                  on ? "scale-110 bg-mint" : "bg-surface shadow-soft"
+                  on ? "scale-110 bg-org" : "bg-surface shadow-soft"
                 }`}
               >
                 <svg

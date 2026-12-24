@@ -15,8 +15,8 @@ export default function ApproachBento() {
           <SpotlightCard
             key={item.title}
             theme="light"
-            spotlightColor="#8debc4"
-            className={`reveal flex flex-col !rounded-[28px] !p-6 sm:!p-8 ${SPANS[i] ?? ""}`}
+            spotlightColor="#ff4d00"
+            className={`reveal flex flex-col !border-hair !bg-surface !shadow-none !rounded-lg !p-6 sm:!p-8 ${SPANS[i] ?? ""}`}
           >
             <div className="flex h-44 items-center" aria-hidden="true">
               {Diagram ? <Diagram /> : null}
@@ -36,9 +36,9 @@ const DOWN = "M20 85 H190 C250 85 250 135 310 135 H470";
 function Routing() {
   return (
     <svg viewBox="0 0 640 170" className="w-full overflow-visible text-[34px] sm:text-[18px]">
-      <path d={UP} fill="none" stroke="var(--color-mint)" strokeWidth="14" strokeLinecap="round" />
-      <path d={DOWN} fill="none" stroke="var(--color-lilac)" strokeWidth="14" strokeLinecap="round" />
-      <circle cx="205" cy="85" r="17" fill="var(--color-pine)" />
+      <path d={UP} fill="none" stroke="var(--color-org)" strokeWidth="14" strokeLinecap="round" />
+      <path d={DOWN} fill="none" stroke="var(--color-sand)" strokeWidth="14" strokeLinecap="round" />
+      <circle cx="205" cy="85" r="17" fill="var(--color-coal)" />
       {[0, 0.9, 1.8, 2.7].map((delay, i) => (
         <circle
           key={delay}
@@ -62,10 +62,10 @@ function Budget() {
     <div className="w-full text-[14px] font-medium">
       <div className="flex h-14 gap-1">
         {[
-          ["Hear", 24, "bg-lilac"],
+          ["Hear", 24, "bg-sand"],
           ["Route", 14, "bg-ink/10"],
-          ["Think", 30, "bg-mint"],
-          ["Speak", 20, "bg-mint/50"],
+          ["Think", 30, "bg-org"],
+          ["Speak", 20, "bg-org/50"],
         ].map(([label, width, tone]) => (
           <span
             key={label}
@@ -95,7 +95,7 @@ function Providers() {
       {rows.map((row) => (
         <div
           key={row.name}
-          className={`flex h-[72px] items-center gap-5 rounded-[20px] px-5 ${row.picked ? "bg-mint" : "bg-ink/6 text-steel"}`}
+          className={`flex h-[72px] items-center gap-5 rounded-[20px] px-5 ${row.picked ? "bg-org" : "bg-ink/6 text-steel"}`}
         >
           <span className="title w-4 text-[19px]">{row.name}</span>
           <span className="flex h-9 flex-1 items-center gap-[5px]">
@@ -118,11 +118,11 @@ function Insights() {
   const line = "M10 105 C70 105 80 60 130 65 S200 135 260 125 S340 40 400 45 S520 60 630 20";
   return (
     <svg viewBox="0 0 640 170" className="w-full overflow-visible text-[34px] sm:text-[18px]">
-      <path d={`${line} V165 H10 Z`} fill="var(--color-mint)" opacity="0.35" />
+      <path d={`${line} V165 H10 Z`} fill="var(--color-org)" opacity="0.35" />
       <path d={line} fill="none" stroke="var(--color-accent)" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="245" cy="127" r="10" fill="var(--color-lilac)" stroke="var(--color-pine)" strokeWidth="4" />
+      <circle cx="245" cy="127" r="10" fill="var(--color-sand)" stroke="var(--color-coal)" strokeWidth="4" />
       <text x="245" y="163" textAnchor="middle" fill="var(--color-ink)" fontWeight="600">Key moment</text>
-      <circle cx="400" cy="45" r="10" fill="var(--color-mint)" stroke="var(--color-pine)" strokeWidth="4" />
+      <circle cx="400" cy="45" r="10" fill="var(--color-org)" stroke="var(--color-coal)" strokeWidth="4" />
       <text x="400" y="22" textAnchor="middle" fill="var(--color-ink)" fontWeight="600">Goal met</text>
     </svg>
   );

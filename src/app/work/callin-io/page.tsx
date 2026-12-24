@@ -64,7 +64,7 @@ export default function CallinCaseStudyPage() {
 
       <main id="main">
         <PageHero
-          tone="mint"
+          tone="org"
           kicker={`${CASE.product}, production voice AI`}
           title={`${CASE.product} voice AI case study`}
         >
@@ -81,7 +81,7 @@ export default function CallinCaseStudyPage() {
             >
               Visit callin.io
             </a>
-            <Link href={HIRE_PATH} className="btn btn-quiet">
+            <Link href={HIRE_PATH} className="btn btn-outline">
               Hire this lead
             </Link>
           </div>
@@ -113,7 +113,7 @@ export default function CallinCaseStudyPage() {
         <CaseChapters />
 
         <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
-          <div className="panel reveal bg-lilac p-7 sm:p-14">
+          <div className="panel reveal bg-sand p-7 sm:p-14">
             <p className="display max-w-3xl text-[clamp(28px,3.8vw,46px)] !leading-[1.1]">
               {CALLIN_CASE.close}
             </p>

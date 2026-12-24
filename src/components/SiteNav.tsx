@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
@@ -8,7 +8,15 @@ import { LINKS, NAV } from "@/lib/content";
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [hidden, setHidden] = useState(false);
   const panelId = useId();
+  const { scrollY } = useScroll();
+
+  // Out of the way while reading down, back as soon as you scroll up.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    if (Math.abs(y - prev) > 2) setHidden(y > prev && y > 120);
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -26,14 +34,14 @@ export default function SiteNav() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 top-4 z-40 px-4 sm:top-6 sm:px-8"
+      className={`fixed inset-x-0 top-0 z-40 bg-paper transition-transform duration-500 ease-smooth focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : ""}`}
     >
-      <div className="mx-auto max-w-6xl rounded-[30px] bg-white/94 shadow-soft backdrop-blur-xl">
-        <div className="flex items-center justify-between gap-3 py-2 pl-4 pr-2 sm:pl-5">
+      <div>
+        <div className="flex items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
           <Link
             href="/"
             prefetch={false}
-            className="title min-w-0 truncate text-[16px] sm:text-[18px]"
+            className="title min-w-0 truncate text-[15px] sm:text-[18px]"
             onClick={() => setOpen(false)}
           >
             Hemendra Tripathi
@@ -76,7 +84,7 @@ export default function SiteNav() {
               href={LINKS.calendar}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm btn-primary max-sm:px-4"
+              className="btn btn-sm btn-primary max-sm:px-3.5"
             >
               Book 20 min
             </a>
@@ -105,7 +113,7 @@ export default function SiteNav() {
           inert={!open}
           className={`grid transition-[grid-template-rows] duration-400 ease-smooth lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
         >
-          <ul className="overflow-hidden px-2">
+          <ul className="overflow-hidden px-2 sm:px-5">
             {NAV.map(([label, href]) => (
               <li key={href}>
                 <Link

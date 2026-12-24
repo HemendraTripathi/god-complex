@@ -65,7 +65,7 @@ export default async function WritingIndexPage() {
       />
 
       <main id="main">
-        <PageHero tone="lilac" kicker="Essays and notes" title="Writing">
+        <PageHero tone="sand" kicker="Essays and notes" title="Writing">
           <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
             {DESCRIPTION}
           </p>

@@ -83,7 +83,7 @@ function LeadFile({
         <h3 className="title text-[18px]">Lead file</h3>
         <span
           className={`rounded-full px-3 py-1 text-[14px] font-medium transition-colors duration-500 ${
-            qualified ? "bg-mint" : "bg-lilac"
+            qualified ? "bg-org" : "bg-sand"
           }`}
         >
           {qualified ? "Qualified" : "Qualifying"}
@@ -94,7 +94,7 @@ function LeadFile({
         {has("profile") && (
           <FileSection title="Candidate">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pine text-[15px] font-semibold text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-coal text-[15px] font-semibold text-white">
                 HT
               </div>
               <div>
@@ -194,7 +194,7 @@ function LeadFile({
 
         {has("note") && (
           <FileSection title="Agent's note">
-            <p className="rounded-2xl bg-lilac p-4 text-[15px] leading-snug">
+            <p className="rounded-2xl bg-sand p-4 text-[15px] leading-snug">
               Rare profile: an AI Voice Engineer and Technical Lead who owns the
               architecture and the infrastructure bill. Ships systems that hold
               up on real calls.
@@ -220,7 +220,7 @@ function CallButton({
   return (
     <button type="button" onClick={onClick} className="group text-[16px] font-medium">
       <span
-        className={`mb-2.5 flex h-18 w-18 items-center justify-center rounded-full text-white transition-transform duration-300 ease-smooth group-hover:scale-110 group-active:scale-95 ${tone}`}
+        className={`mb-2.5 flex h-18 w-18 items-center justify-center rounded-full transition-transform duration-300 ease-smooth group-hover:scale-110 group-active:scale-95 ${tone}`}
       >
         <svg viewBox="0 0 24 24" className={`h-7 w-7 ${iconClass}`} fill="currentColor" aria-hidden="true">
           <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" />
@@ -397,8 +397,8 @@ export default function AgentCall() {
       aria-label="Live AI agent demo"
     >
       {stage === "call" && (
-        <div className="on-dark flex items-center gap-3 bg-pine px-5 py-3.5 text-white sm:px-6">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mint text-pine">
+        <div className="on-dark flex items-center gap-3 bg-coal px-5 py-3.5 text-white sm:px-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-org text-coal">
             <VoiceBars on={typing} className="h-4" />
           </span>
           <span className="flex-1 leading-snug">
@@ -416,11 +416,11 @@ export default function AgentCall() {
 
       {/* ring */}
       {stage === "ring" && (
-        <div className="flex min-h-[560px] flex-col items-center justify-center bg-lilac px-6 py-16 text-center">
+        <div className="flex min-h-[560px] flex-col items-center justify-center bg-sand px-6 py-16 text-center">
           <div className="relative mb-9 h-28 w-28">
-            <span className="call-ring absolute inset-0 rounded-full bg-white/70" />
-            <span className="call-ring absolute inset-0 rounded-full bg-white/70 [animation-delay:1.2s]" />
-            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-pine text-mint">
+            <span className="call-ring absolute inset-0 rounded-full bg-org" />
+            <span className="call-ring absolute inset-0 rounded-full bg-org [animation-delay:1.2s]" />
+            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-org text-ink">
               <VoiceBars on className="h-9 !gap-[5px]" barClassName="bg-current !w-[5px]" />
             </div>
           </div>
@@ -435,11 +435,11 @@ export default function AgentCall() {
           <div className="mt-10 flex items-start gap-14">
             <CallButton
               label="Decline"
-              tone="bg-hangup"
+              tone="bg-coal text-paper"
               iconClass="rotate-[135deg]"
               onClick={() => setDeclineIdx((i) => Math.min(i + 1, DECLINE_LINES.length - 1))}
             />
-            <CallButton label="Answer" tone="bg-accent" onClick={answer} />
+            <CallButton label="Answer" tone="bg-org text-ink" onClick={answer} />
           </div>
           <AnimatePresence>
             {declineIdx >= 0 && (
@@ -447,7 +447,7 @@ export default function AgentCall() {
                 key={declineIdx}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-8 max-w-sm rounded-[20px] bg-white px-5 py-3.5 text-[16px] leading-snug"
+                className="mt-8 max-w-sm rounded-[20px] bg-surface px-5 py-3.5 text-[16px] leading-snug"
               >
                 {DECLINE_LINES[declineIdx]}
               </motion.p>
@@ -468,7 +468,7 @@ export default function AgentCall() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="w-fit max-w-[88%] rounded-[22px] rounded-bl-md bg-white px-5 py-3 sm:max-w-[75%]"
+                    className="w-fit max-w-[88%] rounded-[18px] rounded-bl-md bg-surface px-5 py-3 sm:max-w-[75%]"
                   >
                     <span className="sr-only">Agent: </span>
                     <div
@@ -482,7 +482,7 @@ export default function AgentCall() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="ml-auto w-fit max-w-[88%] rounded-[22px] rounded-br-md bg-lilac px-5 py-3 text-[16px] leading-normal sm:max-w-[75%]"
+                    className="ml-auto w-fit max-w-[88%] rounded-[18px] rounded-br-md bg-sand px-5 py-3 text-[16px] leading-normal sm:max-w-[75%]"
                   >
                     {m.html}
                   </motion.div>
@@ -492,7 +492,7 @@ export default function AgentCall() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex w-max items-center gap-1.5 rounded-[22px] rounded-bl-md bg-white px-5 py-4"
+                  className="flex w-max items-center gap-1.5 rounded-[18px] rounded-bl-md bg-surface px-5 py-4"
                 >
                   <span className="sr-only">Agent is typing</span>
                   {[0, 1, 2].map((i) => (
@@ -524,10 +524,10 @@ export default function AgentCall() {
                     onClick={c.onPick}
                     className={`min-h-11 rounded-full px-4.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
                       c.end
-                        ? "bg-pine text-white hover:bg-accent"
+                        ? "bg-coal text-white hover:bg-org hover:text-ink"
                         : c.done
                           ? "bg-ink/5 text-steel hover:bg-ink/10"
-                          : "bg-mint hover:bg-lilac"
+                          : "bg-sand hover:bg-org"
                     }`}
                   >
                     {c.label}
@@ -554,7 +554,7 @@ export default function AgentCall() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-pine/50 p-4 backdrop-blur-md"
+            className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-coal/50 p-4 backdrop-blur-md"
             onClick={(e) => {
               if (e.target === e.currentTarget) resetCall();
             }}
@@ -567,10 +567,10 @@ export default function AgentCall() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
-              className="relative m-auto w-full max-w-lg rounded-[28px] bg-white p-6 shadow-soft sm:p-8"
+              className="relative m-auto w-full max-w-lg rounded-xl bg-surface p-6 shadow-soft sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="rounded-full bg-mint px-3.5 py-1.5 text-[15px] font-semibold">
+                <span className="rounded-full bg-org px-3.5 py-1.5 text-[15px] font-semibold">
                   Strong hire
                 </span>
                 <button

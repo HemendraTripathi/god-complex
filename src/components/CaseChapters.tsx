@@ -74,7 +74,7 @@ export default function CaseChapters() {
                   {i === active ? (
                     <motion.span
                       layoutId="chapter-pill"
-                      className="absolute inset-0 rounded-full bg-mint"
+                      className="absolute inset-0 rounded-full bg-org"
                       transition={{ type: "spring", stiffness: 380, damping: 36 }}
                     />
                   ) : null}
