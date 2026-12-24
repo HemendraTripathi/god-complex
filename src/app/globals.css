@@ -293,6 +293,19 @@ p {
   }
 }
 
+/* The sunset has no top edge: its sky fades up out of the white page. */
+.sunrise-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 0 0 / 0.06) 7%,
+    rgb(0 0 0 / 0.24) 15%,
+    rgb(0 0 0 / 0.55) 24%,
+    rgb(0 0 0 / 0.84) 33%,
+    #000 44%
+  );
+}
+
 /* Hire page opening: the home opening's sibling, him on the right. */
 .hire-hero {
   position: relative;

@@ -100,16 +100,18 @@ export default function Home() {
         <Climb />
 
         {/* off the record: the real sunset, before the disc rises again */}
-        <section className="relative h-[calc(100svh+2rem)] min-h-[720px] overflow-hidden text-ink lg:h-[calc(100svh+14.2vw)] lg:text-paper">
-          <Image
-            src="/images/hemendra-tripathi-sunset.jpg"
-            alt="Hemendra Tripathi from behind, watching the sun set over the hills"
-            fill
-            sizes="(min-width: 1024px) 100vw, 130vw"
-            className="sunset object-cover object-[64%_46%]"
-          />
-          <div className="relative px-5 pt-16 sm:px-8 lg:absolute lg:bottom-[calc(14.2vw+2.5rem)] lg:w-[46vw] lg:pt-0">
-            <h2 className="display text-[clamp(52px,7.6vw,150px)] lg:text-[min(7.6vw,13.5svh)]">
+        <section className="relative -mt-20 h-[calc(100svh+7rem)] min-h-[880px] text-ink lg:min-h-[800px] lg:-mt-28 lg:h-[calc(100svh+14.2vw+7rem)] lg:text-paper">
+          <div className="sunrise-fade pointer-events-none absolute inset-0 overflow-hidden">
+            <Image
+              src="/images/hemendra-tripathi-sunset.jpg"
+              alt="Hemendra Tripathi from behind, watching the sun set over the hills"
+              fill
+              sizes="(min-width: 1024px) 100vw, 130vw"
+              className="sunset object-cover object-[46%_46%] lg:object-[64%_46%]"
+            />
+          </div>
+          <div className="relative px-5 pt-32 sm:px-8 lg:absolute lg:bottom-[calc(14.2vw+2.5rem)] lg:w-[46vw] lg:pt-0">
+            <h2 className="display text-[clamp(44px,12.6vw,96px)] lg:text-[min(7.6vw,13.5svh)]">
               Off the record
             </h2>
             <p className="title mt-5 max-w-[34ch] text-[clamp(18px,1.7vw,28px)] !leading-[1.3] lg:mt-7">
