@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CASE_URL, HIRE_URL, PORTRAIT_URL } from "@/lib/seo";
+import { CASE_URL, HIRE_URL, PORTRAIT_URL, READWITH_URL } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { getPostsForSitemap } from "@/sanity/lib/fetch";
 
@@ -37,6 +37,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: READWITH_URL,
+      lastModified: "2026-12-24",
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: HIRE_URL,

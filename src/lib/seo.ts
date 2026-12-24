@@ -1,3 +1,4 @@
+import { READWITH_STORY } from "@/lib/readwith-story";
 import { FAQS, LINKS } from "@/lib/content";
 import { SITE, SITE_HOST, SITE_URL } from "@/lib/site";
 
@@ -7,6 +8,8 @@ export const PROFILE_PATH = "/";
 export const PROFILE_URL = SITE_URL;
 export const CASE_PATH = "/work/callin-io";
 export const CASE_URL = `${SITE_URL}${CASE_PATH}`;
+export const READWITH_PATH = "/work/readwith";
+export const READWITH_URL = `${SITE_URL}${READWITH_PATH}`;
 export const HIRE_PATH = "/hire";
 export const HIRE_URL = `${SITE_URL}${HIRE_PATH}`;
 export const PORTRAIT_PATH = "/images/hemendra-tripathi-technical-lead.webp";
@@ -196,6 +199,25 @@ export function caseStudyJsonLd() {
     },
     keywords:
       "AI Voice Engineer, voice AI case study, multi-LLM orchestration, Callin.io, usage-based billing",
+  };
+}
+
+export function readwithStoryJsonLd() {
+  return {
+    "@type": "Article",
+    "@id": `${READWITH_URL}#article`,
+    headline: READWITH_STORY.pageTitle,
+    description: READWITH_STORY.description,
+    url: READWITH_URL,
+    inLanguage: "en",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": READWITH_URL },
+    isPartOf: { "@id": WEBSITE_ID },
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/opengraph-image.jpg`,
+    },
   };
 }
 

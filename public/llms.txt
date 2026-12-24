@@ -8,6 +8,7 @@ This is the official website of Hemendra Tripathi, the AI Voice Engineer, not ot
 
 - [Home](https://hemendra.readwith.io/): Portfolio, live agent demo, FAQ
 - [Voice AI case study](https://hemendra.readwith.io/work/callin-io): How Callin.io cut LLM cost roughly 20% while serving 500+ businesses.
+- [Why I built Readwith](https://hemendra.readwith.io/work/readwith): The story of an AI reading companion built by one person, and why its voice was built twice.
 - [Hire an AI Voice Engineer](https://hemendra.readwith.io/hire): Roles, fit, and how to book 20 minutes
 - [FAQ](https://hemendra.readwith.io/hire#faq): Who he is, what an AI Voice Engineer does, stack, availability
 - [Contact](https://cal.com/hemendratripathi/hiring): Book a 20-minute hiring conversation
