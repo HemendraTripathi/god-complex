@@ -277,12 +277,13 @@ p {
 }
 @media (max-width: 1023px) {
   .opening-disc {
-    --disc: min(42vw, 22svh);
-    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 54% 78%);
+    --disc: min(42vw, 22lvh);
+    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 54% calc(78% - (100lvh - 100svh) / 2));
   }
   .opening-portrait {
     left: 56%;
-    height: min(47svh, 112vw);
+    /* Taller by what an address bar hides, so his head stays where it was. */
+    height: min(47svh + 100lvh - 100svh, 112vw);
   }
 }
 @media (prefers-reduced-motion: reduce) {
