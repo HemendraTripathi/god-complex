@@ -14,7 +14,7 @@ This is the official website of Hemendra Tripathi, the AI Voice Engineer, not ot
 
 ## Writing
 
-- [How We Cut LLM Inference Cost ~20% on a Voice Platform That Scaled Past 1,500 Paying Customers](https://hemendra.readwith.io/writing/cut-llm-inference-cost-20-percent-voice-platform-1500-customers): The routing, caching, and billing architecture behind the Callin.io case study
+- [How We Cut LLM Inference Cost ~20% on a Voice Platform Serving 500+ Businesses](https://hemendra.readwith.io/writing/cut-llm-inference-cost-20-percent-voice-platform-1500-customers): The routing, caching, and billing architecture behind the Callin.io case study
 - [Email Agents: Put Organize/Sort/Score on a Decision Layer, Not a Chat LLM](https://hemendra.readwith.io/writing/email-agent-jev-decision-layer-cost-architecture): Splitting decision work from generation instead of finding a cheaper chat model
 - [Surviving Gartner's 'AI Inference Paradox': How to Build High-Margin Voice AI Products](https://hemendra.readwith.io/writing/surviving-gartners-ai-inference-paradox): Architecting voice AI so revenue grows faster than infrastructure costs
 - [Gemini 3.8 Live vs Extended Thinking: Cost Architecture for Live Calls](https://hemendra.readwith.io/writing/gemini-3-8-live-extended-thinking-cost-architecture): Routing models that share audio rates but not latency budgets
