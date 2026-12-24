@@ -318,6 +318,10 @@ p {
       animation-timeline: --chapter;
       animation-range: entry 20% entry 100%;
     }
+    .sunset {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
     .climb {
       animation: climb-in linear both;
       animation-timeline: view();
@@ -333,6 +337,11 @@ p {
 @keyframes disc-grow {
   from {
     scale: 0.35;
+  }
+}
+@keyframes drift {
+  from {
+    scale: 1.14;
   }
 }
 @keyframes climb-in {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import Chapter from "@/components/Chapter";
 import Climb from "@/components/Climb";
@@ -8,7 +9,6 @@ import Magnet from "@/components/Magnet";
 import Opening from "@/components/Opening";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
-import SpotlightPortrait from "@/components/SpotlightPortrait";
 import {
   LINKS,
   WORK,
@@ -99,28 +99,24 @@ export default function Home() {
 
         <Climb />
 
-        {/* off the record: ground matches the portrait's backdrop */}
-        <section className="relative overflow-hidden bg-[#e6e6e6] lg:h-svh lg:min-h-[680px]">
-          <div className="relative z-10 px-5 pt-20 sm:px-8 lg:flex lg:h-full lg:w-[52vw] lg:flex-col lg:justify-center lg:pt-0">
-            <h2 className="display text-[clamp(52px,8.4vw,150px)]">
+        {/* off the record: the real sunset, before the disc rises again */}
+        <section className="relative h-[calc(100svh+2rem)] min-h-[720px] overflow-hidden text-ink lg:h-[calc(100svh+14.2vw)] lg:text-paper">
+          <Image
+            src="/images/hemendra-tripathi-sunset.jpg"
+            alt="Hemendra Tripathi from behind, watching the sun set over the hills"
+            fill
+            sizes="(min-width: 1024px) 100vw, 130vw"
+            className="sunset object-cover object-[64%_46%]"
+          />
+          <div className="relative px-5 pt-16 sm:px-8 lg:absolute lg:bottom-[calc(14.2vw+2.5rem)] lg:w-[46vw] lg:pt-0">
+            <h2 className="display text-[clamp(52px,7.6vw,150px)] lg:text-[min(7.6vw,13.5svh)]">
               Off the record
             </h2>
-            <p className="title mt-7 max-w-[34ch] text-[clamp(20px,1.9vw,30px)] !leading-[1.3]">
+            <p className="title mt-5 max-w-[34ch] text-[clamp(18px,1.7vw,28px)] !leading-[1.3] lg:mt-7">
               I like systems that are fast, boring and profitable. I&rsquo;m
               drawn to how people think and decide, which shapes how I design
               agents that talk to them.
             </p>
-          </div>
-          <div className="mt-8 lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[min(56vw,100svh)]">
-            <SpotlightPortrait
-              srcA="/images/hemendra-tripathi-about.webp"
-              srcB="/images/hemendra-tripathi-about-batman.webp"
-              alt="Hemendra Tripathi, AI Voice Engineer and Technical Lead"
-              altB="Hemendra Tripathi in a playful Batman portrait"
-              width={960}
-              height={960}
-              className="!rounded-none"
-            />
           </div>
         </section>
 
