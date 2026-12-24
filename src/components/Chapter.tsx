@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import MockVisual from "@/components/MockVisual";
-import PopUpBook from "@/components/PopUpBook";
+import ScrollScene from "@/components/ScrollScene";
 import type { WorkItem } from "@/lib/content";
 
 const TONES: Record<WorkItem["name"], { ground: string; quiet: string }> = {
@@ -31,7 +31,7 @@ export default function Chapter({ item, children }: { item: WorkItem; children?:
           {children ? <span className="mt-6 flex flex-wrap gap-2.5">{children}</span> : null}
         </p>
 
-        {item.name === "Readwith" ? <PopUpBook>{visual}</PopUpBook> : visual}
+        <ScrollScene scene={item.name === "Readwith" ? "book" : "phone"}>{visual}</ScrollScene>
 
         <dl className={`relative space-y-4 px-5 py-10 text-[17px] leading-snug sm:px-8 lg:absolute lg:bottom-10 lg:right-8 lg:w-[23vw] lg:p-0 lg:text-[16px] ${tone.ground}`}>
           {item.facts.map(([k, v]) => (
@@ -42,7 +42,7 @@ export default function Chapter({ item, children }: { item: WorkItem; children?:
           ))}
         </dl>
       </article>
-      <div aria-hidden="true" className={`chapter-hold ${item.name === "Readwith" ? "chapter-hold-long" : ""}`} />
+      <div aria-hidden="true" className="chapter-hold" />
     </>
   );
 }

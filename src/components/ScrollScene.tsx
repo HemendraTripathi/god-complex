@@ -2,11 +2,24 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+const SCENES = {
+  book: {
+    load: () => import("@/lib/book-scene").then((m) => m.createBookScene),
+    label:
+      "A pop-up book opening. An orange sun and paper hills stand up from its pages, with someone reading on a hill. One bubble asks: Why does she leave? The other answers: She's afraid he'll ask her to stay.",
+  },
+  phone: {
+    load: () => import("@/lib/phone-scene").then((m) => m.createPhoneScene),
+    label:
+      "A phone coming apart into five layers. The call: a caller asks to see a doctor this week and the agent offers Thursday at 2:40. The voice: moving sound bars. The model: a small one for simple turns, a large one for hard turns. The bill: every call metered. The line: phone and web calls.",
+  },
+};
+
 /**
- * Readwith as a pop-up book that opens with the scroll. `children` is the
- * still picture, shown until the book is ready and wherever 3D can't run.
+ * A 3D scene inside a chapter, driven by the scroll. `children` is the still
+ * picture, shown until the scene is ready and wherever 3D can't run.
  */
-export default function PopUpBook({ children }: { children: ReactNode }) {
+export default function ScrollScene({ scene, children }: { scene: keyof typeof SCENES; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -22,11 +35,11 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
     let cleanup = () => {};
 
     const start = async () => {
-      const [{ createBookScene }] = await Promise.all([import("@/lib/book-scene"), document.fonts.ready]);
+      const [create] = await Promise.all([SCENES[scene].load(), document.fonts.ready]);
       if (cancelled) return;
-      let book: ReturnType<typeof createBookScene>;
+      let view: ReturnType<typeof create>;
       try {
-        book = createBookScene(cv, getComputedStyle(document.body).fontFamily);
+        view = create(cv, getComputedStyle(document.body).fontFamily);
       } catch {
         return; // No WebGL: the picture stays.
       }
@@ -43,7 +56,7 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
       let last = 0;
       let slow = 0;
 
-      /** 0 as the book arrives, 1 with a little of its stay left to look at it. */
+      /** 0 as the chapter arrives, 1 with a little of its stay left to look at it. */
       const progress = () => {
         const vh = window.innerHeight;
         const stay = hold.getBoundingClientRect();
@@ -60,20 +73,22 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
         shown = shown < 0 ? target : shown + (target - shown) * 0.14;
         mx += (tx - mx) * 0.06;
         my += (ty - my) * 0.06;
-        book.render(shown, mx, my, now / 1000);
         // Half a second of dropped frames, and it draws fewer pixels instead.
+        // Resizing clears the canvas, so this comes before the draw.
         slow = last && now - last > 28 ? slow + 1 : Math.max(0, slow - 1);
         last = now;
         if (sharp && slow > 20) {
           sharp = false;
           size();
         }
+        view.render(shown, mx, my, now / 1000);
         raf = requestAnimationFrame(frame);
       };
 
       const size = () => {
-        book.resize(el.clientWidth, el.clientHeight, roomy.matches, sharp);
-        if (still) book.render(1, 0, 0, 0);
+        view.resize(el.clientWidth, el.clientHeight, roomy.matches, sharp);
+        if (still) view.render(1, 0, 0, 0);
+        else if (shown >= 0) view.render(shown, mx, my, last / 1000);
       };
       const ro = new ResizeObserver(size);
       ro.observe(el);
@@ -85,7 +100,7 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
         ty = (e.clientY / window.innerHeight) * 2 - 1;
       };
 
-      // Draw only while the book is on screen.
+      // Draw only while the scene is on screen.
       const seen = new IntersectionObserver(([e]) => {
         cancelAnimationFrame(raf);
         if (e.isIntersecting && !still) {
@@ -103,7 +118,7 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
         ro.disconnect();
         seen.disconnect();
         window.removeEventListener("pointermove", onMove);
-        book.dispose();
+        view.dispose();
       };
     };
 
@@ -123,7 +138,7 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
       near.disconnect();
       cleanup();
     };
-  }, []);
+  }, [scene]);
 
   return (
     <>
@@ -135,7 +150,7 @@ export default function PopUpBook({ children }: { children: ReactNode }) {
         <canvas
           ref={canvas}
           role="img"
-          aria-label="A pop-up book opening. An orange sun and paper hills stand up from its pages, with someone reading on a hill. One bubble asks: Why does she leave? The other answers: She's afraid he'll ask her to stay."
+          aria-label={SCENES[scene].label}
           className="absolute inset-0 h-full w-full"
         />
       </div>

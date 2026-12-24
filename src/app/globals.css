@@ -354,11 +354,8 @@ p {
 /* Project chapters: on roomy screens each one stays put for a while,
    then the next slides over it. */
 @media (min-width: 1024px) and (min-height: 680px) {
+  /* Each 3D scene needs scroll to play out and be looked at. */
   .chapter-hold {
-    height: 70svh;
-  }
-  /* The book needs scroll to open and be looked at. */
-  .chapter-hold-long {
     height: 170svh;
   }
   .chapter {

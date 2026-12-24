@@ -2,7 +2,6 @@ import {
   BackSide,
   BoxGeometry,
   BufferAttribute,
-  CanvasTexture,
   Color,
   DirectionalLight,
   DoubleSide,
@@ -21,10 +20,10 @@ import {
   RepeatWrapping,
   Scene,
   Shape,
-  SRGBColorSpace,
   Texture,
   WebGLRenderer,
 } from "three";
+import { mix, print, type ScrollScene, span, spring } from "@/lib/scene-kit";
 
 /**
  * A pop-up book. Everything is a function of one number, `p`: 0 is the closed
@@ -45,32 +44,7 @@ const LEAVES = 6;
 const SEG = 18;
 const LEAN = 0.36; // how far the standing cards tip back
 
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
-/** Progress of `p` through [a, b], eased at both ends. */
-const span = (p: number, a: number, b: number) => {
-  const t = clamp((p - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
-/** The same, overshooting a little, like card springing up. */
-const spring = (p: number, a: number, b: number) => {
-  const t = clamp((p - a) / (b - a)) - 1;
-  return 1 + 2.3 * t * t * t + 1.3 * t * t;
-};
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-
 /* ---------- printed surfaces ---------- */
-
-function print(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const c = canvas.getContext("2d")!;
-  draw(c);
-  const t = new CanvasTexture(canvas);
-  t.colorSpace = SRGBColorSpace;
-  t.anisotropy = 8;
-  return t;
-}
 
 const PASSAGE = [
   "The lamp had not been lit in eleven years, and still",
@@ -213,14 +187,7 @@ function reader() {
 
 /* ---------- scene ---------- */
 
-export type BookScene = {
-  render: (p: number, tiltX: number, tiltY: number, time: number) => void;
-  /** `sharp` false trades crispness for speed on a struggling device. */
-  resize: (width: number, height: number, wide: boolean, sharp: boolean) => void;
-  dispose: () => void;
-};
-
-export function createBookScene(canvas: HTMLCanvasElement, font: string): BookScene {
+export function createBookScene(canvas: HTMLCanvasElement, font: string): ScrollScene {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
