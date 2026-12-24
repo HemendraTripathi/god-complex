@@ -20,17 +20,14 @@ export const NAV = [
 ] as const;
 
 export type WorkItem = {
-  name: string;
+  name: "Callin.io" | "Readwith";
   /** The whole project in one plain sentence. */
   line: string;
-  /** Same two questions for every project. */
+  /** Same two questions for both. */
   facts: [string, string][];
-  visual: "callin" | "condo" | "realead" | "readwith";
-  /** Real screenshot, used instead of the drawing when `ready` is true. */
-  img: string;
-  ready?: boolean;
 };
 
+/** The two that get a full screen each. */
 export const WORK: WorkItem[] = [
   {
     name: "Callin.io",
@@ -39,38 +36,28 @@ export const WORK: WorkItem[] = [
       ["What I did", "Built it from the ground up. Now I lead its engineering."],
       ["Result", "500+ businesses, ~9,700 calls a month, ~20% lower LLM cost, ~40% fewer cancellations"],
     ],
-    visual: "callin",
-    img: "/images/work-callin.png",
   },
+  {
+    name: "Readwith",
+    line: "An AI companion to talk to about the book you're reading.",
+    facts: [
+      ["What I did", "All of it. This one is my own: founder and only builder."],
+      ["Result", "Live and free to start, and still being built"],
+    ],
+  },
+];
+
+/** Real, but not the headline: a short list under the two above. */
+export const ALSO_BUILT = [
   {
     name: "CondoMail",
     line: "An inbox that sorts and answers itself.",
-    facts: [
-      ["What I did", "Product architecture and the multi-provider email sync"],
-      ["Result", "In production, with early adopters running real inboxes on it"],
-    ],
-    visual: "condo",
-    img: "/images/work-condomail.png",
+    status: "In production with early adopters",
   },
   {
     name: "Realead",
     line: "AI that calls property leads and finds the serious ones.",
-    facts: [
-      ["What I did", "Full-stack and mobile build, plus the AI calling flows"],
-      ["Result", "In final beta, ahead of release"],
-    ],
-    visual: "realead",
-    img: "/images/work-realead.png",
-  },
-  {
-    name: "Readwith",
-    line: "A companion for the book you're reading.",
-    facts: [
-      ["What I did", "My own product. I'm the founder and builder."],
-      ["Result", "Live at readwith.io, and still being built"],
-    ],
-    visual: "readwith",
-    img: "/images/work-readwith.webp",
+    status: "In final beta",
   },
 ];
 
@@ -90,6 +77,11 @@ export const CAREER = [
     role: "Founding Engineer",
     period: "Jan 2025 to present",
     line: "Also Technical Lead since February 2026. I own the call path, the architecture and the infrastructure bill.",
+  },
+  {
+    role: "Founder",
+    period: "Dec 2026 to present",
+    line: "Readwith, my own AI reading companion. Built and run by one person.",
   },
 ];
 
@@ -158,7 +150,7 @@ export function formatMetricValue(m: (typeof CASE.metrics)[number]) {
 export const HIRE = {
   eyebrow: "Open to fully remote roles · Remote from India, working with APAC time zones",
   lede:
-    "I take real-time voice agents from architecture to production: telephony, model routing, latency and cost. Open to fully remote Applied AI, voice-agent and forward-deployed engineering roles.",
+    "I take real-time voice agents from architecture to production: telephony, model routing, latency and cost. On my own, I built and launched Readwith, an AI reading companion. Open to fully remote Applied AI, voice-agent and forward-deployed engineering roles.",
   fits: [
     {
       title: "Voice agents in production",
@@ -218,7 +210,7 @@ export const EXPERIENCE = [
     period: "Dec 2026 to present",
     title: "Founder & Builder",
     org: "Readwith · Self-employed",
-    points: ["Building Readwith, a companion for the book you're reading: ask about a passage, listen to a conversation about it, and keep your notes with the book. Live at readwith.io."],
+    points: ["Designed, built and launched Readwith alone: an AI companion, grounded in your own copy of a book, that you can talk to by text or voice. Live at readwith.io."],
   },
   {
     period: "Oct 2024 to Jan 2026",
@@ -289,12 +281,12 @@ export const FAQS = [
   {
     question: "Who is Hemendra?",
     answer:
-      "Hemendra is Hemendra Tripathi, a Founding Engineer and Technical Lead based in Udaipur, India. He leads engineering on Callin.io, a voice AI platform serving 500+ businesses, and works fully remotely.",
+      "Hemendra is Hemendra Tripathi, a Founding Engineer and Technical Lead based in Udaipur, India. He leads engineering on Callin.io, a voice AI platform serving 500+ businesses, and is the founder of Readwith, an AI reading companion. He works fully remotely.",
   },
   {
     question: "Who is Hemendra Tripathi?",
     answer:
-      "Hemendra Tripathi is a Founding Engineer and Technical Lead who builds real-time voice agents. At Appspundit Infotech he joined Callin.io as a Software Engineer in October 2024, became Founding Engineer for voice AI in January 2025 and Technical Lead in February 2026. He holds a BCA from Mohanlal Sukhadia University.",
+      "Hemendra Tripathi is a Founding Engineer and Technical Lead who builds AI people can talk to. At Appspundit Infotech he joined Callin.io as a Software Engineer in October 2024, became Founding Engineer for voice AI in January 2025 and Technical Lead in February 2026. He also founded and built Readwith. He holds a BCA from Mohanlal Sukhadia University.",
   },
   {
     question: "What is an AI Voice Engineer?",
@@ -319,7 +311,7 @@ export const FAQS = [
   {
     question: "What does Hemendra work on?",
     answer:
-      "Real-time voice systems (SIP/VoIP and WebRTC, speech-to-text and text-to-speech, latency budgets), multi-LLM routing and post-call analytics, plus the React, Node.js, Supabase and Stripe platform around them.",
+      "Two products: Callin.io, a voice AI platform for businesses, and Readwith, his own AI reading companion. That means real-time voice systems (SIP/VoIP and WebRTC, speech-to-text and text-to-speech, latency budgets), multi-LLM routing and post-call analytics, plus the React, Node.js, Supabase and Stripe platform around them.",
   },
   {
     question: "What results did the Callin.io voice AI platform achieve?",

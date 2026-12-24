@@ -1,9 +1,10 @@
 import { CAREER, LINKS } from "@/lib/content";
 
 const SIZES = [
-  "text-[clamp(34px,5vw,84px)]",
-  "text-[clamp(44px,7.6vw,140px)]",
-  "text-[clamp(52px,10.4vw,220px)]",
+  "text-[clamp(30px,4.2vw,76px)]",
+  "text-[clamp(38px,6.2vw,116px)]",
+  "text-[clamp(46px,8.6vw,168px)]",
+  "text-[clamp(76px,15vw,290px)]",
 ];
 
 /** The career, set so the type grows with the role. */

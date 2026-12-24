@@ -14,7 +14,7 @@ Orange, black and white. **The orange disc** is the recurring shape: it sits beh
 |--------|------|
 | **Case study** | Callin.io — 500+ businesses, ~20% lower LLM cost, ~40% fewer cancellations |
 | **Agent demo** | Interactive voice-agent console that qualifies *you* as a hiring lead |
-| **Selected work** | Callin · CondoMail · Realead · Readwith · Sunria / FinTech |
+| **Selected work** | Callin.io and Readwith first, then CondoMail and Realead |
 | **How I think** | Latency, routing, billing, P&L ownership |
 | **Signal** | What people say |
 

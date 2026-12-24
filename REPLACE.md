@@ -11,13 +11,12 @@ Update if your real handles differ:
 
 ## Images (`public/images/`)
 
-Drop real PNGs/JPGs, then set `ready: true` on the matching project in `WORK` (`src/lib/content.ts`):
+Replace the file, keeping the same name and shape:
 
 | File | Used for |
 |------|----------|
-| `work-callin.png` | Callin.io (replaces the example call) |
-| `work-condomail.png` | CondoMail |
-| `work-realead.png` | Realead |
+| `work-readwith.webp` (1600×1075) | Readwith screenshot, desktop |
+| `work-readwith-phone.webp` (780×1200) | Readwith screenshot, phone |
 | `hemendra-tripathi-technical-lead.png` | Off the record |
 
 ## Quotes

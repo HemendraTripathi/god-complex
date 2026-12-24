@@ -1,6 +1,6 @@
 # Hemendra Tripathi
 
-> Hemendra is Hemendra Tripathi, a Founding Engineer and Technical Lead based in Udaipur, Rajasthan, India. He leads engineering on Callin.io at Appspundit Infotech, a voice AI platform serving 500+ businesses, and works fully remotely. Callin.io is pre-incubated by I3P, the incubator of Politecnico di Torino.
+> Hemendra is Hemendra Tripathi, a Founding Engineer and Technical Lead based in Udaipur, Rajasthan, India. He leads engineering on Callin.io at Appspundit Infotech, a voice AI platform serving 500+ businesses, and is the founder and only builder of Readwith, an AI reading companion. He works fully remotely. Callin.io is pre-incubated by I3P, the incubator of Politecnico di Torino.
 
 This is the official website of Hemendra Tripathi, the AI Voice Engineer, not other people who share the name.
 
@@ -29,6 +29,7 @@ This is the official website of Hemendra Tripathi, the AI Voice Engineer, not ot
 - [GitHub](https://github.com/hemendratripathi)
 - [X / Twitter](https://x.com/hemendra_tr)
 - [Callin.io](https://callin.io)
+- [Readwith](https://readwith.io)
 
 ## Facts
 

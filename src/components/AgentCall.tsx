@@ -35,9 +35,9 @@ const METRICS = [
 
 const FILE_PROJECTS = [
   { n: "Callin.io", t: "Production", d: "Voice pipeline: WebSockets + SIP, multi-LLM orchestration" },
+  { n: "Readwith", t: "Live", d: "His own product: a companion for the book you're reading" },
   { n: "CondoMail", t: "Live", d: "AI email agents, live with early adopters" },
   { n: "Realead", t: "Beta", d: "AI qualification calls, the tech behind this demo" },
-  { n: "Readwith", t: "Live", d: "His own product: a companion for the book you're reading" },
 ];
 
 function FileSection({
@@ -118,7 +118,7 @@ function LeadFile({
               ["Role", "Founding Engineer · Technical Lead"],
               ["Team", "Callin.io engineering"],
               ["Owns", "Architecture · spend · roadmap"],
-              ["Suite", "+ CondoMail · + Realead"],
+              ["Own product", "Readwith"],
             ].map(([k, v]) => (
               <div
                 key={k}

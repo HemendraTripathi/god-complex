@@ -2,16 +2,14 @@ import type { ReactNode } from "react";
 import MockVisual from "@/components/MockVisual";
 import type { WorkItem } from "@/lib/content";
 
-const TONES: Record<WorkItem["visual"], { ground: string; disc: string; quiet: string }> = {
-  callin: { ground: "bg-paper", disc: "bg-org", quiet: "text-steel" },
-  condo: { ground: "on-dark bg-coal text-paper", disc: "bg-org", quiet: "text-paper/65" },
-  readwith: { ground: "bg-paper", disc: "bg-org", quiet: "text-steel" },
-  realead: { ground: "bg-org", disc: "bg-coal", quiet: "text-ink" },
+const TONES: Record<WorkItem["name"], { ground: string; quiet: string }> = {
+  "Callin.io": { ground: "bg-paper", quiet: "text-steel" },
+  Readwith: { ground: "on-dark bg-coal text-paper", quiet: "text-paper/65" },
 };
 
 /** One project, one screen, composed like the opening: name, object, one sentence. */
 export default function Chapter({ item, children }: { item: WorkItem; children?: ReactNode }) {
-  const tone = TONES[item.visual];
+  const tone = TONES[item.name];
   return (
     <article className={`chapter relative overflow-hidden lg:h-svh lg:min-h-[680px] ${tone.ground}`}>
       <h3 className="display relative whitespace-nowrap px-5 pt-14 text-[17vw] !leading-[0.86] sm:px-8 lg:pt-9 lg:text-center lg:text-[17vw]">
@@ -24,9 +22,9 @@ export default function Chapter({ item, children }: { item: WorkItem; children?:
       </p>
 
       <div className="relative mt-12 flex justify-center lg:absolute lg:inset-x-0 lg:top-[calc(17vw+8px)] lg:mt-0">
-        <div aria-hidden="true" className={`chapter-disc absolute left-[54%] top-[8%] aspect-square w-[min(92vw,560px)] -translate-x-1/2 rounded-full lg:top-[4svh] lg:w-[min(46vw,66svh)] ${tone.disc}`} />
+        <div aria-hidden="true" className="chapter-disc absolute left-[54%] top-[8%] aspect-square w-[min(92vw,560px)] -translate-x-1/2 rounded-full bg-org lg:top-[4svh] lg:w-[min(46vw,66svh)]" />
         <div className="chapter-object relative min-[1700px]:[zoom:1.3]">
-          <MockVisual item={item} />
+          <MockVisual name={item.name} />
         </div>
       </div>
 

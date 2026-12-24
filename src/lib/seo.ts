@@ -192,7 +192,7 @@ export function caseStudyJsonLd() {
     isPartOf: { "@id": WEBSITE_ID },
     image: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/work-callin.png`,
+      url: `${SITE_URL}/opengraph-image.jpg`,
     },
     keywords:
       "AI Voice Engineer, voice AI case study, multi-LLM orchestration, Callin.io, usage-based billing",

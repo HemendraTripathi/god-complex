@@ -10,6 +10,7 @@ import Opening from "@/components/Opening";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
 import {
+  ALSO_BUILT,
   LINKS,
   WORK,
 } from "@/lib/content";
@@ -65,12 +66,12 @@ export default function Home() {
       <main id="main">
         <Opening />
 
-        {/* work: one screen each */}
+        {/* work: a screen each for the two that matter most, a list for the rest */}
         <section id="work">
           <h2 className="sr-only">Work</h2>
             {WORK.map((item) => (
               <Chapter key={item.name} item={item}>
-                {item.visual === "callin" ? (
+                {item.name === "Callin.io" ? (
                   <>
                     <Link href={CASE_PATH} className="btn btn-primary">
                       Read the case study
@@ -85,18 +86,33 @@ export default function Home() {
                     </a>
                   </>
                 ) : null}
-                {item.visual === "readwith" ? (
+                {item.name === "Readwith" ? (
                   <a
                     href={LINKS.readwith}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary"
+                    className="btn btn-paper"
                   >
                     Visit readwith.io
                   </a>
                 ) : null}
               </Chapter>
             ))}
+          <div className="relative bg-paper px-5 py-20 sm:px-8 sm:py-28">
+            <h3 className="title text-[clamp(20px,1.9vw,29px)] text-steel">Also built</h3>
+            <ul className="mt-6 border-b border-ink/15">
+              {ALSO_BUILT.map((p) => (
+                <li
+                  key={p.name}
+                  className="grid gap-x-10 gap-y-1.5 border-t border-ink/15 py-7 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:items-baseline"
+                >
+                  <h4 className="display text-[clamp(30px,3.6vw,60px)]">{p.name}</h4>
+                  <p className="title text-[clamp(18px,1.7vw,27px)] !leading-[1.25]">{p.line}</p>
+                  <p className="text-[16px] text-steel lg:text-right">{p.status}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* agent */}

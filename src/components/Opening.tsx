@@ -53,7 +53,7 @@ export default function Opening() {
 
           <div className="opening-fade relative px-5 pt-5 sm:px-8 lg:absolute lg:bottom-10 lg:left-0 lg:w-[27vw] lg:pt-0">
             <p className="title max-w-[22ch] text-[clamp(23px,2.25vw,36px)] !leading-[1.12]">
-              I build AI that answers real phone calls for businesses.
+              I build AI that people can talk to.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 lg:mt-7">
               <a href="#work" className="btn btn-paper">
@@ -72,9 +72,9 @@ export default function Opening() {
 
           <dl className="opening-fade absolute bottom-10 right-8 hidden w-[17vw] space-y-4 text-[16px] leading-snug lg:block">
             {[
-              ["Now", "Founding Engineer and Technical Lead, Callin.io"],
+              ["Founding Engineer", "Callin.io, voice AI for businesses"],
+              ["Founder", "Readwith, an AI reading companion"],
               ["Based in", "Udaipur, India. Fully remote."],
-              ["Open to", "AI Voice Engineer and technical-lead roles"],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-paper/65">{k}</dt>
@@ -86,21 +86,24 @@ export default function Opening() {
 
         <div className="opening-story pointer-events-none text-ink flex flex-col justify-center gap-12 px-5 py-20 sm:px-8 lg:gap-20">
           <p className="display max-w-[19ch] text-[clamp(36px,6.1vw,104px)]">
-            I helped take a voice AI platform from first commit to 500+
-            businesses.
+            I helped take Callin.io from first commit to 500+ businesses. Now
+            I&rsquo;m building Readwith, too.
           </p>
-          <dl aria-label="Verified impact" className="grid gap-x-10 gap-y-5 sm:grid-cols-3">
-            {CASE.metrics.map((m) => (
-              <div key={m.label} className="flex items-baseline gap-4 border-t-2 border-ink pt-4 sm:block">
-                <dt className="order-2 text-[18px] font-medium first-letter:uppercase sm:mt-1">
-                  {m.label}
-                </dt>
-                <dd className="display text-[clamp(38px,5vw,80px)]">
-                  {formatMetricValue(m)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div>
+            <h2 className="title mb-4 text-[clamp(18px,1.7vw,27px)]">At Callin.io</h2>
+            <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-3">
+              {CASE.metrics.map((m) => (
+                <div key={m.label} className="flex items-baseline gap-4 border-t-2 border-ink pt-4 sm:block">
+                  <dt className="order-2 text-[18px] font-medium first-letter:uppercase sm:mt-1">
+                    {m.label}
+                  </dt>
+                  <dd className="display text-[clamp(38px,5vw,80px)]">
+                    {formatMetricValue(m)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </header>
