@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
+import { PageHero } from "@/components/ui";
 import WritingIndex from "@/components/WritingIndex";
 import {
   OPEN_GRAPH_SITE,
@@ -64,39 +65,21 @@ export default async function WritingIndexPage() {
       />
 
       <main id="main">
-        <header className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
-          <p className="eyebrow mb-6">Essays & notes</p>
-          <h1 className="display text-[clamp(40px,8vw,96px)]">
-            Writing
-            <span className="mt-1 block text-org">.</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-[clamp(18px,2.4vw,24px)] font-medium leading-snug tracking-tight text-steel">
+        <PageHero tone="sand" kicker="Essays and notes" title="Writing">
+          <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
             {DESCRIPTION}
           </p>
-        </header>
+        </PageHero>
 
-        <section className="mx-auto mt-16 max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32">
-          <div className="flex items-baseline justify-between border-b-2 border-ink pb-3">
-            <div className="flex items-baseline gap-4">
-              <span className="font-mono text-[11px] font-bold text-org">
-                (01)
-              </span>
-              <h2 className="display text-[clamp(26px,4vw,44px)]">Index</h2>
-            </div>
-            <span className="eyebrow hidden sm:block">
-              {posts.length === 0
-                ? "Coming soon"
-                : `${String(posts.length).padStart(2, "0")} posts`}
-            </span>
-          </div>
-
+        <section className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
+          <h2 className="sr-only">All essays</h2>
           {posts.length === 0 ? (
-            <p className="mt-10 max-w-xl text-[17px] leading-relaxed text-steel">
+            <p className="max-w-xl text-[20px] text-steel">
               First piece is on the way. Meanwhile,{" "}
               <Link
                 href="/#contact"
                 prefetch={false}
-                className="font-medium text-org underline decoration-org/40 underline-offset-4 hover:decoration-org"
+                className="link"
               >
                 say hello
               </Link>

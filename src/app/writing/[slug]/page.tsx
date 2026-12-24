@@ -8,6 +8,7 @@ import PostShare from "@/components/PostShare";
 import ZoomableImage from "@/components/ZoomableImage";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
+import { RiseText } from "@/components/ui";
 import WritingAdjacent from "@/components/WritingAdjacent";
 import WritingEssayRail from "@/components/WritingEssayRail";
 import WritingToc from "@/components/WritingToc";
@@ -141,56 +142,35 @@ export default async function WritingPostPage({ params }: Props) {
 
       <main id="main">
         <article>
-          <header className="border-b-2 border-ink">
-            <div className="mx-auto max-w-7xl px-5 pt-28 pb-12 sm:px-8 sm:pt-36 sm:pb-16">
-              <Link
-                href="/writing"
-                className="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-steel transition-colors hover:text-org"
-              >
-                <span aria-hidden="true">←</span> Writing
-              </Link>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em]">
-                <time dateTime={post.publishedAt} className="text-org">
-                  {formatDate(post.publishedAt)}
-                </time>
-                <span className="text-hair" aria-hidden="true">
-                  /
+          <header className="mx-auto max-w-7xl px-5 pb-12 pt-32 sm:px-8 sm:pb-16 sm:pt-44">
+            <Link href="/writing" className="link">
+              All writing
+            </Link>
+            <h1 className="display mt-6 max-w-5xl text-[clamp(38px,6vw,80px)]">
+              <RiseText text={post.title} />
+            </h1>
+            {post.excerpt ? (
+              <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal text-steel">
+                {post.excerpt}
+              </p>
+            ) : null}
+            <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-steel">
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              <span>{minutes} min read</span>
+              {post.tags?.slice(0, 4).map((tag) => (
+                <span key={tag} className="tag">
+                  {tag}
                 </span>
-                <span className="text-steel">{minutes} min read</span>
-                {post.tags?.length ? (
-                  <>
-                    <span className="text-hair" aria-hidden="true">
-                      /
-                    </span>
-                    <ul className="flex flex-wrap gap-x-3 gap-y-1 text-steel">
-                      {post.tags.slice(0, 4).map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-              </div>
-
-              <h1 className="display mt-6 max-w-4xl text-[clamp(32px,6.5vw,68px)]">
-                {post.title}
-              </h1>
-
-              {post.excerpt ? (
-                <p className="mt-8 max-w-2xl border-l-2 border-org pl-5 text-[clamp(18px,2.2vw,22px)] font-medium leading-snug tracking-tight text-steel">
-                  {post.excerpt}
-                </p>
-              ) : null}
-
-              <div className="mt-10 lg:hidden">
-                <PostShare url={postUrl} title={shareTitle} />
-              </div>
+              ))}
+            </div>
+            <div className="mt-8 lg:hidden">
+              <PostShare url={postUrl} title={shareTitle} />
             </div>
           </header>
 
           {coverSrc ? (
-            <div className="border-b-2 border-ink">
-              <figure className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+              <figure className="overflow-hidden rounded-lg">
                 <ZoomableImage
                   src={coverSrc}
                   fullSrc={coverFullSrc ?? coverSrc}
@@ -224,18 +204,18 @@ export default async function WritingPostPage({ params }: Props) {
 
               <PostBody value={post.body} toc={toc} />
 
-              <footer className="mt-16 border-t-2 border-ink pt-8">
-                <p className="text-[15px] leading-relaxed text-steel">
+              <footer className="mt-16 border-t border-hair pt-8">
+                <p className="text-steel">
                   Looking for the case study or to hire me? See{" "}
                   <Link
                     href={CASE_PATH}
-                    className="font-medium text-org underline decoration-org/35 underline-offset-[3px] transition-colors hover:decoration-org"
+                    className="link"
                   >
                     Callin.io
                   </Link>{" "}
                   and <Link
                     href={HIRE_PATH}
-                    className="font-medium text-org underline decoration-org/35 underline-offset-[3px] transition-colors hover:decoration-org"
+                    className="link"
                   >Hire</Link>.
                 </p>
 
@@ -251,13 +231,13 @@ export default async function WritingPostPage({ params }: Props) {
 
                 <div className="mt-10 flex flex-col gap-6 border-t border-hair pt-8 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-org">
+                    <p className="text-[15px] text-steel">
                       Author
                     </p>
-                    <p className="mt-2 text-lg font-bold tracking-tight">
+                    <p className="title mt-1 text-[22px]">
                       {SITE.name}
                     </p>
-                    <p className="mt-1 max-w-sm text-[14px] leading-relaxed text-steel">
+                    <p className="mt-1 max-w-sm text-[15px] leading-relaxed text-steel">
                       Technical lead and AI engineer. Builds voice systems that
                       stay up in production.
                     </p>
@@ -265,13 +245,13 @@ export default async function WritingPostPage({ params }: Props) {
                   <div className="flex flex-wrap gap-3">
                     <Link
                       href="/writing"
-                      className="inline-flex h-10 items-center border-2 border-ink px-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-ink hover:text-paper"
+                      className="btn btn-sm btn-quiet"
                     >
                       All writing
                     </Link>
                     <Link
                       href="/hire"
-                      className="inline-flex h-10 items-center border-2 border-ink bg-ink px-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-paper transition-colors hover:border-org hover:bg-org"
+                      className="btn btn-sm btn-primary"
                     >
                       Hire me
                     </Link>

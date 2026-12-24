@@ -3,151 +3,88 @@
 import { useEffect, useRef, useState } from "react";
 import { CASE } from "@/lib/content";
 
-const HOP_MS = 720;
-const HOLD_MS = 1400;
+const HOP_MS = 1100;
 
-/** Horizontal (desktop) / stacked (mobile) voice pipeline for the case study. */
+const ICONS: Record<string, string> = {
+  call: "M7 3.5 9.5 8 7.8 10a12 12 0 0 0 6.2 6.2l2-1.7 4.5 2.5v3c0 .6-.4 1-1 1A16.5 16.5 0 0 1 3 4.5c0-.6.4-1 1-1Z",
+  tel: "M4 18v-3M8.5 18v-6M13 18V9M17.5 18V5",
+  orch: "M4 12h5l4-6h7M9 12l4 6h7M17.5 3.5 20 6l-2.5 2.5M17.5 15.5 20 18l-2.5 2.5",
+  runtime: "M7 7h10v10H7zM10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5",
+  voice: "M4 19.5h16M5 15l4-5 4 3 6-8",
+};
+
+/** The production voice path, one stop at a time. */
 export default function ArchitectureFlow() {
   const hops = CASE.architecture;
   const ref = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  const [active, setActive] = useState(-1);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const [active, setActive] = useState(0);
+  const [running, setRunning] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduceMotion(mq.matches);
-    const onChange = () => setReduceMotion(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "-12% 0px", threshold: 0 },
+    const observer = new IntersectionObserver(([entry]) =>
+      setRunning(Boolean(entry?.isIntersecting)),
     );
-
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduceMotion) {
-      setActive(hops.length - 1);
-      return;
-    }
-
-    let hop = 0;
-    setActive(0);
-    let timer: ReturnType<typeof setTimeout>;
-
-    const tick = () => {
-      hop += 1;
-      if (hop < hops.length) {
-        setActive(hop);
-        timer = setTimeout(tick, HOP_MS);
-      } else {
-        timer = setTimeout(() => {
-          hop = 0;
-          setActive(0);
-          timer = setTimeout(tick, HOP_MS);
-        }, HOLD_MS);
-      }
-    };
-
-    timer = setTimeout(tick, HOP_MS);
-    return () => clearTimeout(timer);
-  }, [inView, reduceMotion, hops.length]);
-
-  const litThrough = reduceMotion ? hops.length - 1 : active;
+    if (!running) return;
+    const timer = setInterval(() => setActive((n) => (n + 1) % hops.length), HOP_MS);
+    return () => clearInterval(timer);
+  }, [running, hops.length]);
 
   return (
-    <figure ref={ref} className="border-2 border-ink bg-paper">
-      <figcaption className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 text-paper sm:px-5">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]">
-          Production voice path
-        </span>
-        <span className="font-mono text-[9.5px] uppercase tracking-wider text-paper/55">
-          Callin.io · live turn
-        </span>
-      </figcaption>
-
-      <ol className="grid sm:grid-cols-[repeat(5,minmax(0,1fr))]">
+    <figure ref={ref}>
+      <ol className="grid md:grid-cols-5">
         {hops.map((hop, i) => {
-          const isActive = i === active && !reduceMotion;
-          const isPast = i < litThrough || (reduceMotion && i <= litThrough);
-          const isLit = isActive || isPast;
-
+          const on = i === active;
+          const first = i === 0;
           return (
             <li
               key={hop.id}
-              className={`relative flex flex-col justify-between gap-3 border-hair p-4 transition-[background-color,color] duration-300 sm:p-5 ${
-                i > 0 ? "border-t sm:border-t-0 sm:border-l" : ""
-              } ${isActive ? "bg-ink text-paper" : isPast ? "bg-ink/[0.04]" : "bg-paper"}`}
+              className="relative flex gap-5 pb-8 last:pb-0 md:block md:pb-0 md:pr-6"
             >
-              <div className="flex items-center justify-between gap-2">
+              {!first ? (
                 <span
-                  className={`font-mono text-[9px] font-bold uppercase tracking-[0.2em] ${
-                    isLit ? "text-org" : "text-steel"
-                  }`}
+                  aria-hidden="true"
+                  className="absolute -top-8 left-7 h-8 w-0.5 bg-ink/15 md:left-auto md:right-full md:top-7 md:h-0.5 md:w-[calc(100%-5rem)] md:mr-3"
+                />
+              ) : null}
+              <span
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-all duration-500 ease-smooth ${
+                  on ? "scale-110 bg-org" : "bg-surface shadow-soft"
+                }`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {i < hops.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className={`font-mono text-[11px] sm:hidden ${
-                      isActive ? "hop-arrow text-org" : isLit ? "text-org" : "text-steel"
-                    }`}
-                  >
-                    ↓
-                  </span>
-                )}
-                {i < hops.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 bg-paper px-0.5 font-mono text-[12px] sm:block ${
-                      isActive ? "hop-arrow text-org" : isLit ? "text-org" : "text-steel"
-                    }`}
-                  >
-                    →
-                  </span>
-                )}
-              </div>
-              <div>
-                <div
-                  className={`text-[14px] font-bold tracking-tight ${
-                    isActive ? "text-paper" : "text-ink"
-                  }`}
-                >
-                  {hop.label}
-                </div>
-                <div
-                  className={`mt-1 font-mono text-[10px] uppercase tracking-wider ${
-                    isActive ? "text-paper/55" : "text-steel"
-                  }`}
-                >
+                  <path d={ICONS[hop.id]} />
+                </svg>
+              </span>
+              <span className="block pt-1 md:pt-5">
+                <span className="title block text-[19px]">{hop.label}</span>
+                <span className="mt-1 block text-[15px] leading-snug text-steel">
                   {hop.detail}
-                </div>
-              </div>
+                </span>
+              </span>
             </li>
           );
         })}
       </ol>
-
-      <p className="border-t-2 border-ink px-4 py-3 font-mono text-[10px] leading-relaxed uppercase tracking-wider text-steel sm:px-5">
+      <figcaption className="mt-10 text-[16px] text-steel">
         We own the path end to end. Cost and latency are visible on every turn.
-      </p>
+      </figcaption>
     </figure>
   );
 }

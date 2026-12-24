@@ -25,7 +25,7 @@ export const PERSONA_OPENERS: Record<Persona, string> = {
 };
 
 export const BRIEF: string[] = [
-  "The ten-second version: <b>Hemendra Tripathi</b>. AI Voice Engineer and Technical Lead. He runs engineering for a voice AI platform from design to production: real-time voice agents, multi-LLM routing, and post-call analytics.",
+  "The ten-second version: <b>Hemendra Tripathi</b>. Founding Engineer and Technical Lead. He runs engineering for a voice AI platform from design to production: real-time voice agents, multi-LLM routing, and post-call analytics. He also founded and built <b>Readwith</b>, on his own.",
   "His full file is loaded. What do you want to know?",
 ];
 
@@ -39,7 +39,8 @@ export const TOPICS: Record<
     lines: [
       "He leads engineering on <b>Callin.io</b>: AI voice agents that make real phone calls, multilingual, and wired into Google Calendar so they book meetings <i>mid-conversation</i>.",
       "He owns the architecture, the infrastructure bill and the roadmap.",
-      "Same engine, two more products: <span class='hl'>CondoMail</span> (AI email management, live with early adopters) and <span class='hl'>Realead</span> (AI qualification calls for real-estate leads). Which is, incidentally, my day job.",
+      "And <b>Readwith</b>, his own product: an AI companion you can talk to about the book you're reading. Founder, designer and only engineer. It's live, and still being built.",
+      "He has also worked on <span class='hl'>CondoMail</span> (AI email) and <span class='hl'>Realead</span> (AI calls to property leads). The second one is, incidentally, my day job.",
     ],
   },
   numbers: {
@@ -47,7 +48,7 @@ export const TOPICS: Record<
     crm: "metrics",
     lines: [
       "Pulling the file. Here's what I'd flag to any hiring committee:",
-      "<b>500+ businesses</b> served by a platform he helped build from the first commit, across healthcare and real estate.",
+      "<b>500+ businesses</b> served by a platform he helped build from the first commit, across healthcare and real estate. That's about <b>9,700 calls a month</b>.",
       "<b>Roughly 20% lower LLM inference cost</b> by routing each turn to the right-sized model: large models for hard reasoning, light models for routine turns.",
       "<b>Roughly 40% fewer cancellations</b> after the platform work he led.",
     ],
@@ -66,6 +67,7 @@ export const TOPICS: Record<
     crm: "projects",
     lines: [
       "<b>Callin.io</b>: the platform itself. Real-time voice agents with the multi-LLM orchestration layer he helped design.",
+      "<b>Readwith</b>: his own product, an AI companion for the book you're reading. Live at readwith.io, and still being built.",
       "<b>CondoMail</b>: AI agents that sort, draft and auto-reply to email across providers. In production today.",
       "<b>Realead</b>: AI qualification and follow-up calls for property leads, in final beta. You're inside a live demo of the concept right now.",
       "Before Callin.io he taught <b>150+ students</b> Python, Django, MERN and Flutter, and built web apps across several stacks.",
@@ -100,7 +102,7 @@ export const MARQUEE_ITEMS: string[] = [
   "~20% LOWER LLM COST",
   "MULTI-LLM ORCHESTRATION",
   "SIP · WEBRTC · STT/TTS",
-  "TECHNICAL LEAD",
+  "FOUNDING ENGINEER",
   "STRIPE USAGE-BASED BILLING",
   "POST-CALL ANALYTICS",
 ];

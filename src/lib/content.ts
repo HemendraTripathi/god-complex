@@ -5,66 +5,83 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/hemendratripathi",
   twitter: "https://x.com/hemendra_tr",
   reddit: "https://www.reddit.com/u/hemendra_tripathi",
+  readwith: "https://readwith.io",
   callin: "https://callin.io",
   /** 20-minute hiring conversation. */
   calendar: "https://cal.com/hemendratripathi/hiring",
 };
 
 export const NAV = [
-  ["About", "/"],
-  ["Writing", "/writing"],
-  ["Case", "/work/callin-io"],
   ["Work", "/#work"],
+  ["Ask my agent", "/#agent"],
   ["Experience", "/#experience"],
+  ["Writing", "/writing"],
   ["Hire", "/hire"],
-  ["Contact", "/#contact"],
 ] as const;
 
-export const TICKER = [
-  "AI VOICE ENGINEER",
-  "REAL-TIME VOICE AI",
-  "MULTI-LLM ORCHESTRATION",
-  "USAGE-BASED BILLING",
-  "SIP · WEBRTC · STT/TTS",
-  "SELF-HOSTED LLM ANALYTICS",
-  "HEALTHCARE · REAL ESTATE",
-  "FULLY REMOTE FROM INDIA",
-];
-
 export type WorkItem = {
-  idx: string;
-  name: string;
-  role: string;
-  desc: string;
-  stack: string;
-  status: string;
-  img: string;
-  visual: "callin" | "condo" | "realead" | "sunria";
-  href?: string;
+  name: "Callin.io" | "Readwith";
+  /** The whole project in one plain sentence. */
+  line: string;
+  /** Same two questions for both. */
+  facts: [string, string][];
 };
 
-/** Supporting work only — Callin.io lives in the featured CASE object. */
+/** The two that get a full screen each. */
 export const WORK: WorkItem[] = [
   {
-    idx: "01",
-    name: "CondoMail",
-    role: "Product architecture: multi-provider email sync",
-    desc: "AI agents that sort, draft, and auto-reply across providers. Live with early adopters running real inbox workflows on it.",
-    stack: "React / Node.js / Supabase / Stripe / Firebase",
-    status: "Production",
-    img: "/images/work-condomail.png",
-    visual: "condo",
+    name: "Callin.io",
+    line: "AI agents that handle a business's phone calls.",
+    facts: [
+      ["What I built", "The voice agents, model routing, phone integrations and usage billing"],
+      ["Where it is", "In production, across healthcare and real estate"],
+    ],
   },
   {
-    idx: "02",
+    name: "Readwith",
+    line: "An AI companion to talk to about the book you're reading.",
+    facts: [
+      ["What I built", "All of it. I'm the only builder."],
+      ["Where it is", "Live and free to start, and still being built"],
+    ],
+  },
+];
+
+/** Real, but not the headline: a short list under the two above. */
+export const ALSO_BUILT = [
+  {
+    name: "CondoMail",
+    line: "An inbox that sorts and answers itself.",
+    status: "In production with early adopters",
+  },
+  {
     name: "Realead",
-    role: "Full-stack · mobile · AI calling flows",
-    desc: "Connects lead sources, builds a business profile, and places AI qualification + follow-up calls for property leads. Final beta ahead of release, and the conversational model behind the agent demo.",
-    stack: "React Native / NestJS / Supabase / Stripe",
-    status: "Beta",
-    img: "/images/work-realead.png",
-    visual: "realead",
-    href: "#agent",
+    line: "AI that calls property leads and finds the serious ones.",
+    status: "In final beta",
+  },
+];
+
+/** The short version, for the home page. EXPERIENCE has the detail. */
+export const CAREER = [
+  {
+    role: "Developer and teacher",
+    period: "2021 to 2024",
+    line: "Built 10+ web apps and taught 150+ students to code.",
+  },
+  {
+    role: "Software Engineer",
+    period: "Oct 2024 to Jan 2026",
+    line: "Built Callin.io from the ground up.",
+  },
+  {
+    role: "Founding Engineer",
+    period: "Jan 2025 to present",
+    line: "Also Technical Lead since February 2026. I own the call path, the architecture and the infrastructure bill.",
+  },
+  {
+    role: "Founder",
+    period: "Dec 2026 to present",
+    line: "Readwith. It began as the app I wanted in the middle of a book.",
   },
 ];
 
@@ -133,7 +150,7 @@ export function formatMetricValue(m: (typeof CASE.metrics)[number]) {
 export const HIRE = {
   eyebrow: "Open to fully remote roles · Remote from India, working with APAC time zones",
   lede:
-    "I take real-time voice agents from architecture to production: telephony, model routing, latency and cost. Open to fully remote Applied AI, voice-agent and forward-deployed engineering roles.",
+    "I take real-time voice agents from architecture to production: telephony, model routing, latency and cost. On my own, I built and launched Readwith, an AI reading companion. Open to fully remote Applied AI, voice-agent and forward-deployed engineering roles.",
   fits: [
     {
       title: "Voice agents in production",
@@ -180,17 +197,23 @@ export const PRINCIPLES = [
 
 export const EXPERIENCE = [
   {
-    period: "FEB 2026 to PRESENT",
-    title: "Technical Lead, AI Voice Platform",
+    period: "Founding Engineer since Jan 2025, Technical Lead since Feb 2026",
+    title: "Founding Engineer and Technical Lead",
     org: "Appspundit Infotech · Callin.io",
     points: [
       "Own the call path, multi-LLM routing, self-hosted Qwen for post-call analytics, and the AI-agent ticket pipeline.",
-      "Own architecture decisions and infrastructure spend for a platform serving 500+ businesses across healthcare and real estate.",
+      "Own architecture decisions and infrastructure spend for a platform serving 500+ businesses and ~9,700 calls a month across healthcare and real estate.",
       "Cut LLM inference cost roughly 20% by routing each request by complexity.",
     ],
   },
   {
-    period: "OCT 2024 to JAN 2026",
+    period: "Dec 2026 to present",
+    title: "Founder & Builder",
+    org: "Readwith · Self-employed",
+    points: ["Designed, built and launched Readwith alone: an AI companion, grounded in your own copy of a book, that you can talk to by text or voice. Live at readwith.io."],
+  },
+  {
+    period: "Oct 2024 to Jan 2026",
     title: "Software Engineer, AI Voice Platform",
     org: "Appspundit Infotech · Callin.io",
     points: [
@@ -199,11 +222,16 @@ export const EXPERIENCE = [
     ],
   },
   {
-    period: "2021 to 2024",
-    title: "Earlier: engineering and teaching",
+    period: "Jan 2022 to Aug 2024",
+    title: "Full Stack Developer",
+    org: "Freelance",
+    points: ["Shipped 10+ production web applications end to end across MERN, Django, Flask and Laravel."],
+  },
+  {
+    period: "Jul 2021 to Jul 2023",
+    title: "Technical Instructor",
     org: "Aimers Institute",
     points: [
-      "Built 10+ web applications across MERN, Django, Flask and Laravel.",
       "Taught 150+ students Python, Django, MERN and Flutter through project-based learning.",
     ],
   },
@@ -253,12 +281,12 @@ export const FAQS = [
   {
     question: "Who is Hemendra?",
     answer:
-      "Hemendra is Hemendra Tripathi, an AI Voice Engineer and Technical Lead based in Udaipur, India. He leads engineering on Callin.io, a voice AI platform serving 500+ businesses, and works fully remotely.",
+      "Hemendra is Hemendra Tripathi, a Founding Engineer and Technical Lead based in Udaipur, India. He leads engineering on Callin.io, a voice AI platform serving 500+ businesses, and is the founder of Readwith, an AI reading companion. He works fully remotely.",
   },
   {
     question: "Who is Hemendra Tripathi?",
     answer:
-      "Hemendra Tripathi is an AI Voice Engineer and Technical Lead who builds real-time voice agents. At Appspundit Infotech he joined Callin.io as a Software Engineer in October 2024 and became Technical Lead in February 2026. He holds a BCA from Mohanlal Sukhadia University.",
+      "Hemendra Tripathi is a Founding Engineer and Technical Lead who builds AI people can talk to. At Appspundit Infotech he joined Callin.io as a Software Engineer in October 2024, became Founding Engineer for voice AI in January 2025 and Technical Lead in February 2026. He also founded and built Readwith. He holds a BCA from Mohanlal Sukhadia University.",
   },
   {
     question: "What is an AI Voice Engineer?",
@@ -283,7 +311,7 @@ export const FAQS = [
   {
     question: "What does Hemendra work on?",
     answer:
-      "Real-time voice systems (SIP/VoIP and WebRTC, speech-to-text and text-to-speech, latency budgets), multi-LLM routing and post-call analytics, plus the React, Node.js, Supabase and Stripe platform around them.",
+      "Two products: Callin.io, a voice AI platform for businesses, and Readwith, his own AI reading companion. That means real-time voice systems (SIP/VoIP and WebRTC, speech-to-text and text-to-speech, latency budgets), multi-LLM routing and post-call analytics, plus the React, Node.js, Supabase and Stripe platform around them.",
   },
   {
     question: "What results did the Callin.io voice AI platform achieve?",

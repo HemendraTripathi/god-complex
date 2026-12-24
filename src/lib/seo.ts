@@ -11,13 +11,12 @@ export const HIRE_PATH = "/hire";
 export const HIRE_URL = `${SITE_URL}${HIRE_PATH}`;
 export const PORTRAIT_PATH = "/images/hemendra-tripathi-technical-lead.webp";
 export const PORTRAIT_URL = `${SITE_URL}${PORTRAIT_PATH}`;
-export const PORTRAIT_BATMAN_PATH = "/images/hemendra-tripathi-batman.webp";
 
 export const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Hemendra Tripathi, AI Voice Engineer and Technical Lead. Builds voice AI that ships, scales, and makes money.",
+  alt: "Hemendra Tripathi, Founding Engineer and Technical Lead, in black and white against an orange disc.",
 } as const;
 
 export const CAT_SHARE_IMAGE = {
@@ -56,7 +55,7 @@ export function personJsonLd() {
       "@type": "ImageObject",
       url: PORTRAIT_URL,
       contentUrl: PORTRAIT_URL,
-      caption: "Hemendra Tripathi, technical lead and AI engineer in Udaipur",
+      caption: "Hemendra Tripathi, founding engineer and technical lead in Udaipur",
     },
     jobTitle: SITE.jobTitle,
     description: SITE.description,
@@ -105,8 +104,8 @@ export function personJsonLd() {
     },
     hasOccupation: {
       "@type": "Occupation",
-      name: "Technical Lead",
-      alternateName: ["AI Engineer", "AI Voice Engineer", "Voice AI Technical Lead"],
+      name: "Founding Engineer",
+      alternateName: ["Technical Lead", "AI Engineer", "AI Voice Engineer", "Voice AI Technical Lead"],
       description:
         "Technical lead and AI engineer: architecture, billing, hiring, and multi-LLM voice agents as an AI Voice Engineer.",
     },
@@ -193,7 +192,7 @@ export function caseStudyJsonLd() {
     isPartOf: { "@id": WEBSITE_ID },
     image: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/work-callin.png`,
+      url: `${SITE_URL}/opengraph-image.jpg`,
     },
     keywords:
       "AI Voice Engineer, voice AI case study, multi-LLM orchestration, Callin.io, usage-based billing",

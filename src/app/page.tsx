@@ -1,40 +1,23 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import BharatMark from "@/components/BharatMark";
-import CaseStudy, { SectionHead } from "@/components/CaseStudy";
+import Image from "next/image";
+import Link from "next/link";
+import Chapter from "@/components/Chapter";
+import Climb from "@/components/Climb";
 import JsonLd from "@/components/JsonLd";
-import MockVisual from "@/components/MockVisual";
+import Magnet from "@/components/Magnet";
+import Opening from "@/components/Opening";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
-import SocialLink from "@/components/SocialLink";
-import SpotlightPortrait from "@/components/SpotlightPortrait";
 import {
-  ContactMagnet,
-  ContactTitle,
-  FadeIn,
-  HeroCtas,
-  HeroEyebrow,
-  HeroFocus,
-  HeroMetrics,
-  HeroName,
-} from "@/components/WowBits";
-import {
-  CAPABILITIES,
-  EXPERIENCE,
-  FAQS,
+  ALSO_BUILT,
   LINKS,
-  PRINCIPLES,
-  TICKER,
   WORK,
 } from "@/lib/content";
 import {
   CASE_PATH,
-  faqJsonLd,
   jsonLdGraph,
   OPEN_GRAPH_SITE,
-  PORTRAIT_BATMAN_PATH,
-  PORTRAIT_PATH,
-  PROFILE_PATH,
   profilePageJsonLd,
   SHARE_IMAGE,
 } from "@/lib/seo";
@@ -42,10 +25,7 @@ import { SITE, SITE_URL } from "@/lib/site";
 
 const AgentCall = dynamic(() => import("@/components/AgentCall"), {
   loading: () => (
-    <div
-      className="min-h-[420px] border-2 border-ink bg-paper"
-      aria-hidden="true"
-    />
+    <div className="min-h-[560px]" aria-hidden="true" />
   ),
 });
 
@@ -76,400 +56,130 @@ export default function Home() {
         Skip to content
       </a>
 
-      <SiteNav />
+      <SiteNav overDark nameInOpening />
       <JsonLd
         data={jsonLdGraph([
-          faqJsonLd(),
           profilePageJsonLd(SITE_URL, `${SITE_URL}#webpage`),
         ])}
       />
 
-      {/* hero */}
       <main id="main">
-      <div className="plate-survey flex min-h-dvh flex-col">
-      <header className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-5 pt-20 sm:px-8 sm:pb-8 sm:pt-24">
-        <HeroEyebrow />
-        <HeroName />
-        <HeroFocus />
+        <Opening />
 
-        <div className="mt-4 grid gap-6 border-t-2 border-ink pt-4 sm:mt-6 sm:gap-8 sm:pt-6 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-16">
-          <div>
-            <p className="max-w-2xl text-[clamp(18px,2.4vw,26px)] font-medium leading-snug tracking-tight">
-              I build real-time voice AI that works on actual phone calls. I
-              lead engineering for Callin.io, a voice platform serving 500+
-              businesses across healthcare and real estate,{" "}
-              <span className="text-org">
-                and I own everything from the call path to the infrastructure
-                bill.
-              </span>{" "}
-              Callin.io is pre-incubated by I3P, the incubator of Politecnico di Torino.
-            </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-[0.4em] font-mono text-[11px] uppercase tracking-wider text-steel">
-              Udaipur, IN <BharatMark /> · Remote from India, working with APAC time zones · Callin.io Tech Lead
-            </p>
-          </div>
-          <HeroMetrics />
-        </div>
-
-        <HeroCtas />
-      </header>
-      </div>
-
-      {/* ticker */}
-      <div
-        aria-hidden="true"
-        className="overflow-hidden border-y-2 border-ink bg-ink py-2.5"
-      >
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-paper">
-          {[...TICKER, ...TICKER].map((t, i) => (
-            <span key={i} className="flex items-center gap-10">
-              {t} <span className="text-org">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <FadeIn>
-        <CaseStudy permalink />
-      </FadeIn>
-
-      {/* supporting work */}
-      <section
-        id="work"
-        className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8"
-      >
-        <SectionHead
-          idx="02"
-          title="More AI Product Work"
-          right="Supporting systems, not full case studies"
-        />
-        <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-ink/70">
-          Callin.io is the deep dive above. These are related suite products and
-          earlier shipped work. Shorter notes, same bar for outcomes.
-        </p>
-        <div>
-          {WORK.map((w) => (
-            <article
-              key={w.name}
-              className="grid gap-6 border-b border-hair py-10 last:border-none md:grid-cols-[56px_1fr_280px] md:gap-10"
-            >
-              <div className="font-mono text-[12px] font-bold text-org">
-                {w.idx}
-              </div>
-              <div>
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <h3 className="display text-[clamp(22px,2.8vw,30px)]">
-                    {w.name}
-                  </h3>
-                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-org">
-                    {w.status}
-                  </span>
-                </div>
-                <div className="eyebrow mt-2">{w.role}</div>
-                <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-ink/80">
-                  {w.desc}
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-4">
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-steel">
-                    {w.stack}
-                  </span>
-                  {w.href && (
+        {/* work: a screen each for the two that matter most, a list for the rest */}
+        <section id="work">
+          <h2 className="sr-only">Work</h2>
+            {WORK.map((item) => (
+              <Chapter key={item.name} item={item}>
+                {item.name === "Callin.io" ? (
+                  <>
+                    <Link href={CASE_PATH} className="btn btn-primary">
+                      Read the case study
+                    </Link>
                     <a
-                      href={w.href}
-                      className="font-mono text-[10px] font-bold uppercase tracking-widest text-org hover:underline"
+                      href={LINKS.callin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-quiet"
                     >
-                      {w.href === "#agent" ? "See the demo →" : "Learn more →"}
+                      Visit callin.io
                     </a>
-                  )}
-                </div>
-              </div>
-              <MockVisual
-                kind={w.visual}
-                src={w.img}
-                alt={`${w.name}: ${w.role}`}
-              />
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* experience — early for recruiter scan */}
-      <section
-        id="experience"
-        className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8"
-      >
-        <SectionHead idx="03" title="Experience" right="2021 to Present" />
-        <div>
-          {EXPERIENCE.map((e) => (
-            <div
-              key={e.title}
-              className="grid gap-4 border-b border-hair py-9 last:border-none md:grid-cols-[220px_1fr] md:gap-10"
-            >
-              <div className="font-mono text-[11px] font-bold tracking-wider text-org">
-                {e.period}
-              </div>
-              <div>
-                <h3 className="text-[19px] font-bold tracking-tight">
-                  {e.title}
-                  <span className="ml-3 font-mono text-[11px] font-normal uppercase tracking-wider text-steel">
-                    {e.org}
-                  </span>
-                </h3>
-                <ul className="mt-4 max-w-2xl space-y-2.5">
-                  {e.points.map((p) => (
-                    <li
-                      key={p}
-                      className="flex gap-3 text-[13.5px] leading-relaxed text-ink/80"
-                    >
-                      <span className="mt-[9px] h-px w-4 shrink-0 bg-org" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-x-10 gap-y-2 border-t-2 border-ink pt-5 font-mono text-[10px] uppercase tracking-wider text-steel">
-          <span>BCA, Mohanlal Sukhadia University (2022)</span>
-          <span>English: fluent · Hindi: native</span>
-        </div>
-      </section>
-
-      {/* agent */}
-      <section
-        id="agent"
-        className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8"
-      >
-        <SectionHead
-          idx="04"
-          title="The Demo Is the Résumé"
-          right="Live, interactive"
-        />
-        <div className="grid gap-8 pt-10 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-14">
-          <div>
-            <p className="text-[15px] leading-relaxed text-ink/80">
-              I build AI voice agents that make real phone calls for a living. This
-              one runs on the same conversational patterns as production
-              voice agents, except its lead-qualification target is{" "}
-              <span className="font-bold text-org">you</span>.
-            </p>
-            <p className="mt-4 text-[13px] leading-relaxed text-steel">
-              Prefer the short path?{" "}
-              <a href={CASE_PATH} className="font-semibold text-ink underline-offset-2 hover:underline">
-                Read the case study
-              </a>
-              . Prefer proof? Answer the call. The lead file builds as you ask.
-            </p>
-            <ul className="mt-6 space-y-2 font-mono text-[10px] uppercase tracking-wider text-steel">
-              <li className="flex gap-2">
-                <span className="text-org">→</span> Same patterns as production
-                qualification agents
-              </li>
-              <li className="flex gap-2">
-                <span className="text-org">→</span> Finish the call. Get the
-                summary. Email if it lands.
-              </li>
+                  </>
+                ) : null}
+                {item.name === "Readwith" ? (
+                  <a
+                    href={LINKS.readwith}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-paper"
+                  >
+                    Visit readwith.io
+                  </a>
+                ) : null}
+              </Chapter>
+            ))}
+          <div className="relative bg-paper px-5 py-20 sm:px-8 sm:py-28">
+            <h3 className="title text-[clamp(20px,1.9vw,29px)] text-steel">Also built</h3>
+            <ul className="mt-6 border-b border-ink/15">
+              {ALSO_BUILT.map((p) => (
+                <li
+                  key={p.name}
+                  className="grid gap-x-10 gap-y-1.5 border-t border-ink/15 py-7 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:items-baseline"
+                >
+                  <h4 className="display text-[clamp(30px,3.6vw,60px)]">{p.name}</h4>
+                  <p className="title text-[clamp(18px,1.7vw,27px)] !leading-[1.25]">{p.line}</p>
+                  <p className="text-[16px] text-steel lg:text-right">{p.status}</p>
+                </li>
+              ))}
             </ul>
           </div>
+        </section>
+
+        {/* agent */}
+        <section
+          id="agent"
+          className="on-dark relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-coal px-5 py-24 text-paper sm:px-8"
+        >
           <AgentCall />
-        </div>
-      </section>
+        </section>
 
-      {/* thinking */}
-      <FadeIn blur>
-      <section
-        id="thinking"
-        className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8"
-      >
-        <SectionHead
-          idx="05"
-          title="How I Think About Voice AI"
-          right="Operating principles"
-        />
-        <div className="grid gap-0 border-2 border-t-0 border-ink sm:grid-cols-2">
-          {PRINCIPLES.map((p, i) => (
-            <div
-              key={p.n}
-              className={`border-hair p-6 sm:p-8 ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "border-t" : ""}`}
-            >
-              <div className="font-mono text-[11px] font-bold text-org">
-                {p.n}
-              </div>
-              <h3 className="mt-2 text-[18px] font-bold tracking-tight">
-                {p.title}
-              </h3>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-ink/75">
-                {p.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-      </FadeIn>
+        <Climb />
 
-      {/* capabilities */}
-      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-        <SectionHead
-          idx="06"
-          title="AI & Engineering Capabilities"
-          right="Full surface area, one person"
-        />
-        <div className="grid border-2 border-t-0 border-ink sm:grid-cols-2 lg:grid-cols-4">
-          {CAPABILITIES.map((c, i) => (
-            <div
-              key={c.title}
-              className={`border-hair p-6 ${i > 0 ? "sm:border-l" : ""} ${i >= 2 ? "max-lg:border-t" : ""} max-sm:border-t max-sm:first:border-t-0`}
-            >
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-                {c.title}
-              </h3>
-              <ul className="mt-5 space-y-3">
-                {c.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-2.5 text-[12.5px] leading-relaxed text-ink/75"
-                  >
-                    <span className="mt-[8px] h-px w-3 shrink-0 bg-org" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* about */}
-      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-        <SectionHead idx="07" title="Off the Record" />
-        <div className="grid gap-10 py-10 md:grid-cols-[240px_1fr] md:items-center">
-          <SpotlightPortrait
-            srcA={PORTRAIT_PATH}
-            srcB={PORTRAIT_BATMAN_PATH}
-            alt="Hemendra Tripathi, AI Voice Engineer and Technical Lead"
-            altB="Hemendra Tripathi in a playful Batman portrait"
-            width={960}
-            height={960}
-          />
-          <div>
-            <p className="max-w-2xl text-[clamp(17px,2vw,22px)] font-medium leading-normal tracking-tight">
-              Based in Udaipur. Remote from India, working with APAC time
-              zones. I got here by teaching{" "}
-              <span className="text-org">150+ students</span> to code and
-              rebuilding a voice AI platform until{" "}
-              <span className="text-org">500+ businesses</span> relied on it.
-              I like systems that are fast, boring and profitable, and I&rsquo;m
+        {/* off the record: the real sunset, before the disc rises again */}
+        <section className="relative -mt-20 h-[calc(100svh+7rem)] min-h-[880px] text-ink lg:min-h-[800px] lg:-mt-28 lg:h-[calc(100svh+14.2vw+7rem)] lg:text-paper">
+          <div className="sunrise-fade pointer-events-none absolute inset-0 overflow-hidden">
+            <Image
+              src="/images/hemendra-tripathi-sunset.jpg"
+              alt="Hemendra Tripathi from behind, watching the sun set over the hills"
+              fill
+              sizes="(min-width: 1024px) 100vw, 130vw"
+              className="sunset object-cover object-[46%_46%] lg:object-[64%_46%]"
+            />
+          </div>
+          <div className="relative px-5 pt-32 sm:px-8 lg:absolute lg:bottom-[calc(14.2vw+2.5rem)] lg:w-[46vw] lg:pt-0">
+            <h2 className="display text-[clamp(44px,12.6vw,96px)] lg:text-[min(7.6vw,13.5svh)]">
+              Off the record
+            </h2>
+            <p className="title mt-5 max-w-[34ch] text-[clamp(18px,1.7vw,28px)] !leading-[1.3] lg:mt-7">
+              I like systems that are fast, boring and profitable. I&rsquo;m
               drawn to how people think and decide, which shapes how I design
               agents that talk to them.
             </p>
-            <div className="mt-6 flex flex-wrap gap-6 font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-              <SocialLink network="github" className="text-[16px] text-ink hover:text-org" />
-              <SocialLink network="linkedin" className="text-[16px] text-ink hover:text-org" />
-              <SocialLink network="twitter" className="text-[16px] text-ink hover:text-org" />
-              <a
-                href={PROFILE_PATH}
-                className="text-ink hover:text-org"
-              >
-                Full profile →
-              </a>
-              <a href={LINKS.resume} download className="text-ink hover:text-org">
-                Résumé ↓
+          </div>
+        </section>
+
+        {/* contact: the disc again, rising */}
+        <section id="contact" className="relative z-10 -mt-8 overflow-hidden md:-mt-[14.2vw]">
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-0 -z-10 aspect-square w-[max(190vw,1500px)] -translate-x-1/2 rounded-full bg-org"
+          />
+          <div className="px-5 pb-24 pt-40 text-center sm:px-8 sm:pb-36 sm:pt-56">
+            <h2 className="display whitespace-nowrap text-[clamp(72px,15vw,230px)]">Hire me.</h2>
+            <p className="mx-auto mt-8 max-w-xl text-[clamp(18px,1.6vw,22px)] font-medium leading-normal">
+              Open to fully remote AI Voice Engineer, applied AI and
+              technical-lead roles. Pick a 20-minute slot (timezone is
+              converted for you). Replies within 24 hours.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Magnet padding={50} magnetStrength={5}>
+                <a
+                  href={LINKS.calendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary hover:!bg-paper"
+                >
+                  Book 20 minutes
+                </a>
+              </Magnet>
+              <a href={LINKS.resume} download className="btn btn-outline">
+                Download résumé
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* FAQ — hire-intent + expertise answers */}
-      <FadeIn>
-      <section
-        id="faq"
-        className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8"
-      >
-        <SectionHead
-          idx="08"
-          title="FAQ"
-          right="Hire a technical lead · AI engineer"
-        />
-        <div className="divide-y-2 divide-ink border-2 border-t-0 border-ink">
-          {FAQS.map((item) => (
-            <details
-              key={item.question}
-              className="group border-hair px-5 py-5 open:bg-paper sm:px-7"
-            >
-              <summary className="cursor-pointer list-none font-bold tracking-tight text-[clamp(15px,1.8vw,18px)] marker:content-none [&::-webkit-details-marker]:hidden">
-                <span className="flex items-start justify-between gap-4">
-                  <h3 className="pr-2 text-[clamp(15px,1.8vw,18px)] font-bold tracking-tight">
-                    {item.question}
-                  </h3>
-                  <span
-                    aria-hidden
-                    className="mt-1 shrink-0 font-mono text-[12px] font-bold text-org transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </span>
-              </summary>
-              <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-ink/80">
-                {item.answer}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-      </FadeIn>
-
-      {/* contact */}
-      <section id="contact" className="plate-laid mt-24 scroll-mt-20 border-t-2 border-ink">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-          <div className="eyebrow mb-6">(09) Contact</div>
-          <ContactTitle />
-          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-ink/75">
-            Open to fully remote AI Voice Engineer, applied AI and
-            technical-lead roles. Pick a 20-minute slot (timezone is converted
-            for you). Replies within 24 hours.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <ContactMagnet>
-              <a
-                href={LINKS.calendar}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block border-2 border-ink bg-ink px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-paper shadow-brutal transition-colors hover:border-org hover:bg-org"
-              >
-                Book 20 minutes
-              </a>
-            </ContactMagnet>
-          </div>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-steel">
-            Remote from India, working with APAC time zones
-          </p>
-          <div className="mt-10 flex flex-wrap gap-8 font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-steel">
-            <SocialLink network="github" className="text-[14px] transition-colors hover:text-org" />
-            <SocialLink network="linkedin" className="text-[14px] transition-colors hover:text-org" />
-            <SocialLink network="twitter" className="text-[14px] transition-colors hover:text-org" />
-            <a
-              href={PROFILE_PATH}
-              className="transition-colors hover:text-org"
-            >
-              Full profile →
-            </a>
-            <a
-              href={LINKS.resume}
-              download
-              className="transition-colors hover:text-org"
-            >
-              Résumé ↓
-            </a>
-            <a href={CASE_PATH} className="transition-colors hover:text-org">
-              Case study ↑
-            </a>
-          </div>
-        </div>
-        <SiteFooter />
-      </section>
+        </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

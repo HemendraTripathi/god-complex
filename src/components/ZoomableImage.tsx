@@ -94,7 +94,7 @@ export default function ZoomableImage({
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/88 p-4 sm:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-coal/85 backdrop-blur-md p-4 sm:p-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -112,12 +112,12 @@ export default function ZoomableImage({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ type: "spring", stiffness: 280, damping: 26 }}
-            className="relative flex max-h-full w-full max-w-[min(96vw,1120px)] flex-col overflow-hidden border-2 border-ink bg-paper shadow-brutal"
+            className="relative flex max-h-full w-full max-w-[min(96vw,1120px)] flex-col overflow-hidden rounded-lg bg-surface"
           >
-            <div className="flex shrink-0 items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5">
+            <div className="flex shrink-0 items-center justify-between py-2 pl-6 pr-2">
               <p
                 id={labelId}
-                className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-paper"
+                className="title text-[17px]"
               >
                 Image
               </p>
@@ -125,13 +125,13 @@ export default function ZoomableImage({
                 type="button"
                 data-close
                 onClick={() => setOpen(false)}
-                className="ml-4 inline-flex h-11 shrink-0 items-center font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-paper/70 transition-colors hover:text-org"
+                className="btn btn-sm btn-quiet"
               >
                 Close ✕
               </button>
             </div>
 
-            <figure className="flex min-h-0 flex-1 flex-col bg-ink">
+            <figure className="flex min-h-0 flex-1 flex-col">
               <div className="min-h-0 flex-1 overflow-auto">
                 <Image
                   src={viewerSrc}
@@ -145,7 +145,7 @@ export default function ZoomableImage({
               {alt ? (
                 <figcaption
                   id={captionId}
-                  className="shrink-0 border-t-2 border-ink bg-paper px-4 py-3 text-[13px] leading-relaxed text-steel"
+                  className="shrink-0 px-6 py-4 text-[15px] leading-relaxed text-steel"
                 >
                   {alt}
                 </figcaption>
@@ -178,7 +178,7 @@ export default function ZoomableImage({
           priority={priority}
         />
         <span
-          className="pointer-events-none absolute bottom-3 right-3 border-2 border-ink bg-paper px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink opacity-0 shadow-brutal-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-surface px-3.5 py-1.5 text-[15px] font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
           aria-hidden="true"
         >
           View

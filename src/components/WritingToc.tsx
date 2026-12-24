@@ -53,10 +53,8 @@ export default function WritingToc({ items }: { items: WritingTocItem[] }) {
 
   return (
     <nav aria-label="On this page" className="writing-toc">
-      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-org">
-        On this page
-      </p>
-      <ol className="mt-4 space-y-0 border-l-2 border-ink">
+      <p className="px-4 text-[15px] text-steel">On this page</p>
+      <ol className="mt-2">
         {items.map((item) => {
           const active = item.id === activeId;
           return (
@@ -64,32 +62,11 @@ export default function WritingToc({ items }: { items: WritingTocItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={active ? "location" : undefined}
-                className={`group relative flex gap-3 border-b border-hair py-3 pl-4 pr-1 transition-colors ${
-                  active
-                    ? "bg-ink/[0.05] text-org"
-                    : "text-ink hover:bg-ink/[0.03] hover:text-org"
+                className={`block rounded-2xl px-4 py-2.5 text-[15px] font-medium leading-snug transition-colors duration-300 ${
+                  active ? "bg-org" : "hover:bg-ink/6"
                 }`}
               >
-                <span
-                  className={`absolute -left-0.5 top-0 h-full w-0.5 transition-colors ${
-                    active ? "bg-org" : "bg-transparent"
-                  }`}
-                  aria-hidden="true"
-                />
-                <span
-                  className={`shrink-0 font-mono text-[10px] font-bold ${
-                    active ? "text-org" : "text-steel group-hover:text-org"
-                  }`}
-                >
-                  ({String(item.index).padStart(2, "0")})
-                </span>
-                <span
-                  className={`text-[13px] font-medium leading-snug tracking-tight ${
-                    active ? "text-org" : "text-ink group-hover:text-org"
-                  }`}
-                >
-                  {item.title}
-                </span>
+                {item.title}
               </a>
             </li>
           );

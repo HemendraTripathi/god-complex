@@ -13,7 +13,7 @@ export default function BharatMark() {
         alt=""
         width={18}
         height={12}
-        className="block h-[0.9em] w-[1.35em] shrink-0 border border-ink object-cover"
+        className="block h-[0.9em] w-[1.35em] shrink-0 rounded-[2px] object-cover"
         aria-hidden="true"
       />
     </span>

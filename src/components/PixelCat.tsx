@@ -205,7 +205,12 @@ export default function PixelCat() {
     let cancelled = false;
     idleUntilRef.current = performance.now() + rand(4000, 8000);
 
-    const maxX = () => Math.max(EDGE, window.innerWidth - DISPLAY - EDGE);
+    const maxX = () => Math.max(
+        EDGE,
+        (buttonRef.current?.parentElement?.clientWidth ?? window.innerWidth) -
+          DISPLAY -
+          EDGE,
+      );
 
     const drawFrame = (index: number, flip: boolean) => {
       const canvas = canvasRef.current;
