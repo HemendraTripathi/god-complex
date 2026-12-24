@@ -69,8 +69,7 @@ export default function CallinCaseStudyPage() {
           title={`${CASE.product} voice AI case study`}
         >
           <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
-            {SITE.caseDescription} 9M+ conversation minutes processed (per
-            Callin.io).
+            {SITE.caseDescription}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
