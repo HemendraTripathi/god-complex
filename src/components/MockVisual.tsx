@@ -1,106 +1,82 @@
-/**
- * Product stand-ins. To use a real screenshot, add the file at `src`
- * and set `ready`; the drawing is only a stand-in until then.
- */
-/* eslint-disable @next/next/no-img-element */
+import { PhoneCall } from "@/components/LiveCall";
+import Phone from "@/components/Phone";
+import { VoiceBars } from "@/components/ui";
+import type { WorkItem } from "@/lib/content";
 
-export default function MockVisual({
-  kind,
-  src,
-  alt,
-  ready = false,
-}: {
-  kind: "callin" | "condo" | "realead";
-  src: string;
-  alt: string;
-  ready?: boolean;
-}) {
-  if (ready) {
+/**
+ * The object at the centre of a project screen. Drawings stand in for real
+ * screenshots: add the file at `img` and set `ready` in content.ts to swap.
+ */
+export default function MockVisual({ item }: { item: WorkItem }) {
+  if (item.ready) {
     return (
-      <img
-        src={src}
-        alt={alt}
-        width={1200}
-        height={900}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[4/3] w-full rounded-lg object-cover"
-      />
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={item.img} alt={`${item.name} screenshot`} loading="lazy" className="w-[min(88vw,760px)] rounded-xl" />
     );
   }
-
-  return (
-    <div
-      role="img"
-      aria-label={`Illustration of ${alt}`}
-      className="w-full"
-    >
-      {kind === "condo" ? <CondoMock /> : <RealeadMock />}
-    </div>
-  );
+  if (item.visual === "callin") {
+    return (
+      <Phone>
+        <PhoneCall />
+      </Phone>
+    );
+  }
+  return item.visual === "condo" ? <MailPile /> : <LeadCall />;
 }
 
-function CondoMock() {
+const MAIL = [
+  { from: "A resident", subject: "Return dispute", status: "Drafted", hot: true, tilt: -4, x: -14 },
+  { from: "Promotions", subject: "Newsletters", status: "Archived", hot: false, tilt: 3, x: 26 },
+  { from: "A new lead", subject: "Partnership inquiry", status: "Drafted", hot: true, tilt: -2, x: -30 },
+  { from: "Finance", subject: "Receipts", status: "Sorted", hot: false, tilt: 4, x: 18 },
+];
+
+function MailPile() {
   return (
-    <div className="w-full space-y-2.5">
-      {[
-        ["Return dispute", "Customer", "Draft ready", true],
-        ["Newsletters", "Promotions", "Archived", false],
-        ["Partnership inquiry", "Lead", "Draft ready", true],
-        ["Receipts", "Finance", "Sorted", false],
-      ].map(([title, from, status, draft]) => (
+    <div role="img" aria-label="Illustration: four emails, already sorted or answered" className="w-[min(80vw,500px)] pb-16 lg:w-[min(36vw,500px)] lg:pb-0 lg:pt-[4svh]">
+      {MAIL.map((m, i) => (
         <div
-          key={String(title)}
-          className="flex items-center gap-3 rounded-lg bg-paper px-4 py-4 sm:px-5"
+          key={m.subject}
+          className="mail relative -mt-3 rounded-xl bg-paper px-6 pb-8 pt-7 text-ink shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]"
+          style={{ rotate: `${m.tilt}deg`, translate: `${m.x}px`, zIndex: i }}
         >
-          <span className="min-w-0 flex-1 leading-snug">
-            <span className="block truncate text-[16px] font-semibold">{title}</span>
-            <span className="block text-[14px] text-steel">{from}</span>
-          </span>
-          <span
-            className={`shrink-0 rounded-full px-3 py-1 text-[14px] font-medium ${draft ? "bg-org" : "bg-ink/7"}`}
-          >
-            {status}
-          </span>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[15px] text-steel">{m.from}</p>
+              <p className="title mt-0.5 text-[clamp(20px,1.8vw,26px)]">{m.subject}</p>
+            </div>
+            <span className={`mt-1 shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-semibold ${m.hot ? "bg-org" : "bg-ink/8"}`}>
+              {m.status}
+            </span>
+          </div>
         </div>
       ))}
     </div>
   );
 }
 
-function RealeadMock() {
+function LeadCall() {
   return (
-    <div className="w-full rounded-xl bg-surface p-6 shadow-soft sm:p-8">
-      <div className="flex items-center gap-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sand font-semibold">
-          JH
-        </span>
-        <span className="leading-snug">
-          <span className="title block text-[18px]">Jordan Hale</span>
-          <span className="block text-[15px] text-steel">3 bed, downtown</span>
-        </span>
-      </div>
-      <ul className="mt-5 space-y-2.5 text-[15.5px]">
-        {[
-          ["Budget", "Confirmed", true],
-          ["Move-in date", "Confirmed", true],
-          ["Viewing", "Asking now", false],
-        ].map(([label, value, done]) => (
-          <li key={String(label)} className="flex items-center gap-3">
-            <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full ${done ? "bg-org" : "border-2 border-ink"}`}
-            >
-              {done ? (
-                <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m4 10.5 4 4 8-9" />
-                </svg>
-              ) : null}
-            </span>
-            <span className="flex-1 font-medium">{label}</span>
-            <span className="text-steel">{value}</span>
-          </li>
-        ))}
-      </ul>
+    <div role="img" aria-label="Illustration: the AI on a call with a property lead, checking budget, move-in date and viewing">
+      <Phone dark>
+        <div className="text-center">
+          <p className="text-[15px] text-paper/70">Calling a lead</p>
+          <p className="title mt-1 text-[30px]">Jordan Hale</p>
+          <VoiceBars on className="mx-auto mt-6 h-12 w-fit !gap-2" barClassName="bg-org !w-2" />
+        </div>
+        <ul className="mt-8 space-y-2.5">
+          {[
+            ["Budget", "Confirmed"],
+            ["Move-in date", "Confirmed"],
+            ["Viewing", "Asking now"],
+          ].map(([k, v], i) => (
+            <li key={k} className={`flex justify-between rounded-2xl px-4 py-3.5 text-[16px] ${i < 2 ? "bg-paper/10" : "bg-org font-semibold text-ink"}`}>
+              <span>{k}</span>
+              <span className={i < 2 ? "text-paper/70" : ""}>{v}</span>
+            </li>
+          ))}
+        </ul>
+      </Phone>
     </div>
   );
 }

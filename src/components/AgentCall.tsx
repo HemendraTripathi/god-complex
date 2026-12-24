@@ -206,31 +206,6 @@ function LeadFile({
   );
 }
 
-function CallButton({
-  label,
-  tone,
-  iconClass = "",
-  onClick,
-}: {
-  label: string;
-  tone: string;
-  iconClass?: string;
-  onClick: () => void;
-}) {
-  return (
-    <button type="button" onClick={onClick} className="group text-[16px] font-medium">
-      <span
-        className={`mb-2.5 flex h-18 w-18 items-center justify-center rounded-full transition-transform duration-300 ease-smooth group-hover:scale-110 group-active:scale-95 ${tone}`}
-      >
-        <svg viewBox="0 0 24 24" className={`h-7 w-7 ${iconClass}`} fill="currentColor" aria-hidden="true">
-          <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" />
-        </svg>
-      </span>
-      {label}
-    </button>
-  );
-}
-
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
@@ -390,9 +365,41 @@ export default function AgentCall() {
     ]);
   }
 
+  if (stage === "ring") {
+    return (
+      <div role="region" aria-label="Live AI agent demo" className="flex flex-col items-center text-center">
+        <h2 className="display text-[clamp(50px,11vw,200px)]">Talk to my AI.</h2>
+        <p className="mt-5 max-w-lg text-[clamp(18px,1.6vw,22px)] text-paper/80">
+          I build voice agents for a living. This one has a single job:
+          convince you to hire me.
+        </p>
+        <button
+          type="button"
+          onClick={answer}
+          className="group relative mt-14 flex aspect-square w-[min(66vw,42svh,400px)] min-w-[230px] flex-col items-center justify-center gap-5 rounded-full bg-org text-ink transition-transform duration-500 ease-smooth hover:scale-105 active:scale-95 sm:mt-20"
+        >
+          <span aria-hidden="true" className="call-ring absolute inset-0 -z-10 rounded-full bg-org" />
+          <span aria-hidden="true" className="call-ring absolute inset-0 -z-10 rounded-full bg-org [animation-delay:1.2s]" />
+          <VoiceBars on className="h-[26%] !gap-2.5" barClassName="bg-current !w-2.5" />
+          <span className="title text-[clamp(22px,2vw,28px)]">Answer</span>
+        </button>
+        <button
+          type="button"
+          className="relative mt-14 px-4 py-2 text-[16px] text-paper/70 underline underline-offset-4 hover:text-paper"
+          onClick={() => setDeclineIdx((v) => Math.min(v + 1, DECLINE_LINES.length - 1))}
+        >
+          Decline
+        </button>
+        <p aria-live="polite" className="mt-3 min-h-14 max-w-md text-[17px]">
+          {declineIdx >= 0 ? DECLINE_LINES[declineIdx] : null}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div
-      className="card relative overflow-hidden"
+      className="card relative mx-auto max-w-7xl overflow-hidden text-ink"
       role="region"
       aria-label="Live AI agent demo"
     >
@@ -411,48 +418,6 @@ export default function AgentCall() {
             <span className="sr-only">Call duration </span>
             {fmt(seconds)}
           </span>
-        </div>
-      )}
-
-      {/* ring */}
-      {stage === "ring" && (
-        <div className="flex min-h-[560px] flex-col items-center justify-center bg-sand px-6 py-16 text-center">
-          <div className="relative mb-9 h-28 w-28">
-            <span className="call-ring absolute inset-0 rounded-full bg-org" />
-            <span className="call-ring absolute inset-0 rounded-full bg-org [animation-delay:1.2s]" />
-            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-org text-ink">
-              <VoiceBars on className="h-9 !gap-[5px]" barClassName="bg-current !w-[5px]" />
-            </div>
-          </div>
-          <p className="text-[17px] font-medium">Incoming call</p>
-          <h3 className="display mt-1 text-[clamp(34px,4.4vw,54px)]">
-            Hemendra&rsquo;s AI agent
-          </h3>
-          <p className="mt-4 max-w-sm text-[17px]">
-            Built on the same stack as his production voice agents. Its only
-            job: qualify you as a hiring lead.
-          </p>
-          <div className="mt-10 flex items-start gap-14">
-            <CallButton
-              label="Decline"
-              tone="bg-coal text-paper"
-              iconClass="rotate-[135deg]"
-              onClick={() => setDeclineIdx((i) => Math.min(i + 1, DECLINE_LINES.length - 1))}
-            />
-            <CallButton label="Answer" tone="bg-org text-ink" onClick={answer} />
-          </div>
-          <AnimatePresence>
-            {declineIdx >= 0 && (
-              <motion.p
-                key={declineIdx}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-8 max-w-sm rounded-[20px] bg-surface px-5 py-3.5 text-[16px] leading-snug"
-              >
-                {DECLINE_LINES[declineIdx]}
-              </motion.p>
-            )}
-          </AnimatePresence>
         </div>
       )}
 

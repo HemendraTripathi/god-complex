@@ -37,9 +37,8 @@ const LANES: { id: Lane; name: string; use: string }[] = [
   { id: "large", name: "Large model", use: "Hard reasoning" },
 ];
 
-/** A scripted call that shows the actual idea: every turn is routed by complexity. */
-export default function LiveCall() {
-  const ref = useRef<HTMLElement>(null);
+function useCallScript<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -69,6 +68,12 @@ export default function LiveCall() {
   const phase = step % 3;
   const turn = TURNS[Math.floor(step / 3)]!;
   const running = visible && !paused;
+  return { ref, step, phase, turn, running, paused, setPaused };
+}
+
+/** A scripted call that shows the actual idea: every turn is routed by complexity. */
+export default function LiveCall() {
+  const { ref, step, phase, turn, running, paused, setPaused } = useCallScript<HTMLElement>();
   const speaker = phase === 0 ? "Caller speaking" : phase === 1 ? "Choosing a model" : "Agent speaking";
 
   return (
@@ -140,19 +145,62 @@ export default function LiveCall() {
   );
 }
 
+/** The same script on a phone, one turn at a time, big enough to read at a glance. */
+export function PhoneCall() {
+  const { ref, step, phase, turn, running, paused, setPaused } = useCallScript<HTMLDivElement>();
+  return (
+    <div ref={ref}>
+      <div className="flex items-center gap-3">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-org">
+          <VoiceBars on={running && phase !== 1} className="h-4.5" />
+        </span>
+        <span className="flex-1 leading-snug">
+          <span className="title block text-[18px]">Clinic front desk</span>
+          <span className="block text-[14px] text-steel">Example call</span>
+        </span>
+        <button
+          type="button"
+          onClick={() => setPaused((v) => !v)}
+          className="rounded-full bg-ink/8 px-3.5 py-2 text-[14px] font-semibold hover:bg-ink/15"
+          aria-label={paused ? "Play example call" : "Pause example call"}
+        >
+          {paused ? "Play" : "Pause"}
+        </button>
+      </div>
+      <div key={Math.floor(step / 3)} className="mt-7 flex min-h-[250px] flex-col gap-4">
+        <Bubble shown side="caller" big>
+          {turn.caller}
+        </Bubble>
+        <p
+          className={`flex items-center justify-between rounded-full px-4 py-2 text-[14px] font-semibold transition-colors duration-300 ${phase > 0 ? "bg-org" : "bg-ink/5 text-transparent"}`}
+          aria-hidden={phase === 0}
+        >
+          <span>{turn.lane === "small" ? "Small model" : "Large model"}</span>
+          <span>{turn.lane === "small" ? "Fast and cheap" : "Hard reasoning"}</span>
+        </p>
+        <Bubble shown={phase === 2} side="agent" big>
+          {turn.agent}
+        </Bubble>
+      </div>
+    </div>
+  );
+}
+
 function Bubble({
   shown,
   side,
+  big = false,
   children,
 }: {
   shown: boolean;
   side: "caller" | "agent";
+  big?: boolean;
   children: string;
 }) {
   return (
     <p
       aria-hidden={!shown}
-      className={`w-fit max-w-[86%] px-4 py-2.5 text-[15.5px] leading-snug transition-all duration-500 ease-smooth ${
+      className={`w-fit max-w-[86%] px-4 leading-snug ${big ? "py-3 text-[18px]" : "py-2.5 text-[15.5px]"} transition-all duration-500 ease-smooth ${
         side === "caller"
           ? "rounded-[20px] rounded-bl-md bg-sand"
           : "ml-auto rounded-[20px] rounded-br-md bg-coal text-white"

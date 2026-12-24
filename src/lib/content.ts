@@ -22,9 +22,8 @@ export type WorkItem = {
   name: string;
   /** The whole project in one plain sentence. */
   line: string;
-  /** Same three questions for every project. */
+  /** Same two questions for every project. */
   facts: [string, string][];
-  stack: string;
   visual: "callin" | "condo" | "realead";
   /** Real screenshot, used instead of the drawing when `ready` is true. */
   img: string;
@@ -36,20 +35,9 @@ export const WORK: WorkItem[] = [
     name: "Callin.io",
     line: "AI agents that handle a business's phone calls.",
     facts: [
-      [
-        "What it is",
-        "A voice AI platform. Businesses in healthcare and real estate build their own phone agents on it.",
-      ],
-      [
-        "What I did",
-        "Built it from the ground up as an engineer. Now I lead it: call path, model routing, architecture and infrastructure spend.",
-      ],
-      [
-        "Result",
-        "500+ businesses served, roughly 20% lower LLM cost and roughly 40% fewer cancellations.",
-      ],
+      ["What I did", "Built it from the ground up. Now I lead its engineering."],
+      ["Result", "500+ businesses, ~20% lower LLM cost, ~40% fewer cancellations"],
     ],
-    stack: "React / Node.js / Supabase / Stripe / Redis",
     visual: "callin",
     img: "/images/work-callin.png",
   },
@@ -57,14 +45,9 @@ export const WORK: WorkItem[] = [
     name: "CondoMail",
     line: "An inbox that sorts and answers itself.",
     facts: [
-      [
-        "What it is",
-        "AI agents that sort, draft and auto-reply to email across providers.",
-      ],
-      ["What I did", "Product architecture and the multi-provider email sync."],
-      ["Result", "In production, with early adopters running real inboxes on it."],
+      ["What I did", "Product architecture and the multi-provider email sync"],
+      ["Result", "In production, with early adopters running real inboxes on it"],
     ],
-    stack: "React / Node.js / Supabase / Stripe / Firebase",
     visual: "condo",
     img: "/images/work-condomail.png",
   },
@@ -72,19 +55,30 @@ export const WORK: WorkItem[] = [
     name: "Realead",
     line: "AI that calls property leads and finds the serious ones.",
     facts: [
-      [
-        "What it is",
-        "Connects a business's lead sources, then places AI qualification and follow-up calls.",
-      ],
-      ["What I did", "Full-stack and mobile build, plus the AI calling flows."],
-      [
-        "Result",
-        "In final beta ahead of release. My agent below uses the same conversational model.",
-      ],
+      ["What I did", "Full-stack and mobile build, plus the AI calling flows"],
+      ["Result", "In final beta, ahead of release"],
     ],
-    stack: "React Native / NestJS / Supabase / Stripe",
     visual: "realead",
     img: "/images/work-realead.png",
+  },
+];
+
+/** The short version, for the home page. EXPERIENCE has the detail. */
+export const CAREER = [
+  {
+    role: "Developer and teacher",
+    period: "2021 to 2024",
+    line: "Built 10+ web apps and taught 150+ students to code.",
+  },
+  {
+    role: "Software Engineer",
+    period: "Oct 2024 to Jan 2026",
+    line: "Built Callin.io from the ground up.",
+  },
+  {
+    role: "Technical Lead",
+    period: "Feb 2026 to present",
+    line: "Own the call path, the architecture and the infrastructure bill.",
   },
 ];
 

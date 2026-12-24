@@ -11,7 +11,6 @@ export const HIRE_PATH = "/hire";
 export const HIRE_URL = `${SITE_URL}${HIRE_PATH}`;
 export const PORTRAIT_PATH = "/images/hemendra-tripathi-technical-lead.webp";
 export const PORTRAIT_URL = `${SITE_URL}${PORTRAIT_PATH}`;
-export const PORTRAIT_BATMAN_PATH = "/images/hemendra-tripathi-batman.webp";
 
 export const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",

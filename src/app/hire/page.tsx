@@ -17,12 +17,8 @@ import {
   jsonLdGraph,
   webPageJsonLd,
 } from "@/lib/seo";
-import { FAQS, HIRE, LINKS, PRINCIPLES } from "@/lib/content";
+import { CAPABILITIES, EXPERIENCE, FAQS, HIRE, LINKS, PRINCIPLES } from "@/lib/content";
 import { SITE, SITE_URL } from "@/lib/site";
-
-const HIRE_FAQS = FAQS.filter((item) =>
-  /hire|roles|AI Voice Engineer/i.test(item.question),
-);
 
 export const metadata: Metadata = {
   title: {
@@ -68,7 +64,7 @@ export default function HirePage() {
             { name: "Home", item: SITE_URL },
             { name: "Hire", item: HIRE_URL },
           ]),
-          faqJsonLd(HIRE_FAQS),
+          faqJsonLd(),
         ])}
       />
 
@@ -101,6 +97,49 @@ export default function HirePage() {
               <div key={item.title} className="card reveal p-7 sm:p-8">
                 <h3 className="title text-[24px]">{item.title}</h3>
                 <p className="mt-3 text-steel">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
+          <SectionHead title="Experience" />
+          <ol className="mt-12">
+            {EXPERIENCE.map((e) => (
+              <li
+                key={e.title}
+                className="reveal grid gap-x-12 gap-y-4 border-t-2 border-ink pb-14 pt-5 lg:grid-cols-[0.8fr_1.2fr]"
+              >
+                <div>
+                  <h3 className="title text-[clamp(24px,2.4vw,34px)]">{e.title}</h3>
+                  <p className="mt-2 text-steel">{e.org}</p>
+                  <p className="text-steel">{e.period}</p>
+                </div>
+                <ul className="space-y-3">
+                  {e.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <p className="text-steel">
+            BCA, Mohanlal Sukhadia University (2022). English: fluent. Hindi:
+            native.
+          </p>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
+          <SectionHead title="What I work with" />
+          <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {CAPABILITIES.map((c) => (
+              <div key={c.title} className="reveal">
+                <h3 className="title text-[21px]">{c.title}</h3>
+                <ul className="mt-4 space-y-2.5 text-[16px] leading-snug text-steel">
+                  {c.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
@@ -152,9 +191,12 @@ export default function HirePage() {
           </ul>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-8 px-5 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
+        <section
+          id="faq"
+          className="mx-auto grid max-w-7xl scroll-mt-16 gap-8 px-5 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16"
+        >
           <SectionHead title="FAQ" />
-          <Faq items={HIRE_FAQS} />
+          <Faq items={FAQS} />
         </section>
 
         <section className="pt-28 sm:pt-36">

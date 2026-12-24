@@ -2,28 +2,21 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Chapter from "@/components/Chapter";
-import Faq from "@/components/Faq";
+import Climb from "@/components/Climb";
 import JsonLd from "@/components/JsonLd";
 import Magnet from "@/components/Magnet";
 import Opening from "@/components/Opening";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
-import SocialLink from "@/components/SocialLink";
 import SpotlightPortrait from "@/components/SpotlightPortrait";
-import { SectionHead } from "@/components/ui";
 import {
-  CAPABILITIES,
-  EXPERIENCE,
-  FAQS,
   LINKS,
   WORK,
 } from "@/lib/content";
 import {
   CASE_PATH,
-  faqJsonLd,
   jsonLdGraph,
   OPEN_GRAPH_SITE,
-  PORTRAIT_BATMAN_PATH,
   profilePageJsonLd,
   SHARE_IMAGE,
 } from "@/lib/seo";
@@ -31,7 +24,7 @@ import { SITE, SITE_URL } from "@/lib/site";
 
 const AgentCall = dynamic(() => import("@/components/AgentCall"), {
   loading: () => (
-    <div className="card min-h-[560px]" aria-hidden="true" />
+    <div className="min-h-[560px]" aria-hidden="true" />
   ),
 });
 
@@ -55,9 +48,6 @@ export const metadata: Metadata = {
   },
 };
 
-const WRAP = "mx-auto max-w-7xl px-5 sm:px-8";
-const SECTION = `${WRAP} scroll-mt-28 pt-28 sm:pt-40`;
-
 export default function Home() {
   return (
     <div>
@@ -68,7 +58,6 @@ export default function Home() {
       <SiteNav overDark />
       <JsonLd
         data={jsonLdGraph([
-          faqJsonLd(),
           profilePageJsonLd(SITE_URL, `${SITE_URL}#webpage`),
         ])}
       />
@@ -76,27 +65,21 @@ export default function Home() {
       <main id="main">
         <Opening />
 
-        {/* work */}
+        {/* work: one screen each */}
         <section id="work">
-          <div className={`${WRAP} pb-12 pt-24 sm:pb-16 sm:pt-32`}>
-            <h2 className="display text-[clamp(40px,6vw,92px)]">Three products</h2>
-            <p className="mt-5 max-w-xl text-[clamp(18px,1.5vw,21px)] text-steel">
-              For each one: what it is, what I did, and how it turned out.
-            </p>
-          </div>
-          <div>
+          <h2 className="sr-only">Work</h2>
             {WORK.map((item) => (
               <Chapter key={item.name} item={item}>
                 {item.visual === "callin" ? (
                   <>
-                    <Link href={CASE_PATH} className="btn btn-org">
+                    <Link href={CASE_PATH} className="btn btn-primary">
                       Read the case study
                     </Link>
                     <a
                       href={LINKS.callin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-glass"
+                      className="btn btn-quiet"
                     >
                       Visit callin.io
                     </a>
@@ -104,121 +87,45 @@ export default function Home() {
                 ) : null}
               </Chapter>
             ))}
-          </div>
         </section>
 
         {/* agent */}
-        <section id="agent" className={SECTION}>
-          <SectionHead title="Ask my AI agent about me">
-            I build AI voice agents that make real phone calls for a living.
-            This one runs on the same conversational patterns as production
-            voice agents, except its lead-qualification target is{" "}
-            <strong className="font-semibold text-ink">you</strong>.
-          </SectionHead>
-          <div className="reveal mt-12">
-            <AgentCall />
-          </div>
-        </section>
-
-        {/* experience */}
         <section
-          id="experience"
-          className={`${SECTION} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}
+          id="agent"
+          className="on-dark relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-coal px-5 py-24 text-paper sm:px-8"
         >
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHead title="Experience" />
-            <div className="mt-6 space-y-1 text-steel">
-              <p>BCA, Mohanlal Sukhadia University (2022)</p>
-              <p>English: fluent · Hindi: native</p>
-            </div>
-            <a href={LINKS.resume} download className="btn btn-quiet mt-7">
-              Download résumé
-            </a>
-          </div>
-          <ol>
-            {EXPERIENCE.map((e) => (
-              <li
-                key={e.title}
-                className="reveal grid gap-x-8 gap-y-3 border-t-2 border-ink pb-14 pt-5 sm:grid-cols-[150px_1fr]"
-              >
-                <p className="font-medium text-accent">{e.period}</p>
-                <div>
-                  <h3 className="title text-[clamp(23px,2.2vw,31px)]">{e.title}</h3>
-                  <p className="mt-1 text-steel">{e.org}</p>
-                  <ul className="mt-5 space-y-3">
-                    {e.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <AgentCall />
         </section>
 
-        {/* capabilities */}
-        <section className={SECTION}>
-          <SectionHead title="What I work with" />
-          <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {CAPABILITIES.map((c) => (
-              <div key={c.title} className="reveal">
-                <h3 className="title text-[21px]">{c.title}</h3>
-                <ul className="mt-4 space-y-2.5 text-[16px] leading-snug text-steel">
-                  {c.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Climb />
 
-        {/* about */}
-        <section
-          className={`${SECTION} grid items-center gap-10 md:grid-cols-[minmax(0,380px)_1fr] md:gap-16`}
-        >
-          <SpotlightPortrait
-            srcA="/images/hemendra-tripathi-about.webp"
-            srcB={PORTRAIT_BATMAN_PATH}
-            alt="Hemendra Tripathi, AI Voice Engineer and Technical Lead"
-            altB="Hemendra Tripathi in a playful Batman portrait"
-            width={960}
-            height={960}
-            className="max-w-[380px]"
-          />
-          <div className="reveal">
-            <h2 className="display text-[clamp(34px,5vw,60px)]">Off the record</h2>
-            <p className="mt-6 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
-              Based in Udaipur. Remote from India, working with APAC time
-              zones. I got here by teaching 150+ students to code and
-              rebuilding a voice AI platform until 500+ businesses relied on
-              it. I like systems that are fast, boring and profitable, and
-              I&rsquo;m drawn to how people think and decide, which shapes how
-              I design agents that talk to them.
+        {/* off the record: ground matches the portrait's backdrop */}
+        <section className="relative overflow-hidden bg-[#e6e6e6] lg:h-svh lg:min-h-[680px]">
+          <div className="relative z-10 px-5 pt-20 sm:px-8 lg:flex lg:h-full lg:w-[52vw] lg:flex-col lg:justify-center lg:pt-0">
+            <h2 className="display text-[clamp(52px,8.4vw,150px)]">
+              Off the record
+            </h2>
+            <p className="title mt-7 max-w-[34ch] text-[clamp(20px,1.9vw,30px)] !leading-[1.3]">
+              I like systems that are fast, boring and profitable. I&rsquo;m
+              drawn to how people think and decide, which shapes how I design
+              agents that talk to them.
             </p>
-            <div className="-ml-2.5 mt-6 flex gap-1">
-              {(["github", "linkedin", "twitter"] as const).map((network) => (
-                <SocialLink
-                  key={network}
-                  network={network}
-                  className="h-11 w-11 rounded-full text-[21px] transition-colors hover:bg-ink/8"
-                />
-              ))}
-            </div>
           </div>
-        </section>
-
-        {/* FAQ */}
-        <section
-          id="faq"
-          className={`${SECTION} grid gap-8 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16`}
-        >
-          <SectionHead title="FAQ" />
-          <Faq items={FAQS} />
+          <div className="mt-8 lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[min(56vw,100svh)]">
+            <SpotlightPortrait
+              srcA="/images/hemendra-tripathi-about.webp"
+              srcB="/images/hemendra-tripathi-about-batman.webp"
+              alt="Hemendra Tripathi, AI Voice Engineer and Technical Lead"
+              altB="Hemendra Tripathi in a playful Batman portrait"
+              width={960}
+              height={960}
+              className="!rounded-none"
+            />
+          </div>
         </section>
 
         {/* contact: the disc again, rising */}
-        <section id="contact" className="relative isolate mt-28 overflow-hidden sm:mt-40">
+        <section id="contact" className="relative z-10 -mt-8 overflow-hidden md:-mt-[14.2vw]">
           <div
             aria-hidden="true"
             className="absolute left-1/2 top-0 -z-10 aspect-square w-[max(190vw,1500px)] -translate-x-1/2 rounded-full bg-org"
