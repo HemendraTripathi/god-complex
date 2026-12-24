@@ -28,6 +28,14 @@ html {
   interpolate-size: allow-keywords;
 }
 
+/* Lenis eases the scroll itself; the browser must not ease it again. */
+html.lenis {
+  scroll-behavior: auto;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -226,7 +234,7 @@ p {
 }
 .opening {
   --p: 0;
-  height: 215svh;
+  height: 240svh;
 }
 .opening-stage {
   position: sticky;
@@ -343,8 +351,12 @@ p {
   }
 }
 
-/* Project chapters: on roomy screens each one slides over the last. */
-@media (min-width: 1024px) and (min-height: 760px) {
+/* Project chapters: on roomy screens each one stays put for a while,
+   then the next slides over it. */
+@media (min-width: 1024px) and (min-height: 680px) {
+  .chapter-hold {
+    height: 70svh;
+  }
   .chapter {
     position: sticky;
     top: 0;

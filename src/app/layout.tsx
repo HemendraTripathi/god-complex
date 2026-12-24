@@ -3,6 +3,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Mona_Sans } from "next/font/google";
 import GaClickTracker from "@/components/GaClickTracker";
+import SmoothScroll from "@/components/SmoothScroll";
 import JsonLd from "@/components/JsonLd";
 import { LINKS } from "@/lib/content";
 import { GA_MEASUREMENT_ID } from "@/lib/ga";
@@ -104,6 +105,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={jsonLdGraph([personJsonLd(), websiteJsonLd()])} />
         {children}
+        <SmoothScroll />
         {GA_MEASUREMENT_ID ? <GaClickTracker /> : null}
         <Analytics />
       </body>
