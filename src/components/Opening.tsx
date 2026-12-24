@@ -58,8 +58,9 @@ export default function Opening() {
           />
 
           <div className="opening-fade relative px-5 pt-5 sm:px-8 lg:absolute lg:bottom-10 lg:left-0 lg:w-[27vw] lg:pt-0">
-            <p className="title max-w-[22ch] text-balance text-[clamp(23px,2.25vw,36px)] !leading-[1.12]">
-              I build AI that people can talk to.
+            <p className="title max-w-[22ch] text-[clamp(23px,2.25vw,36px)] !leading-[1.12]">
+              I build AI that{" "}
+              <span className="whitespace-nowrap">people can talk to.</span>
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 lg:mt-7">
               <a href="#work" className="btn btn-paper">
