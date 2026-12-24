@@ -8,7 +8,8 @@ import {
   type PointerEvent,
 } from "react";
 
-const SPOT_RADIUS_PX = 130;
+/** Share of the frame width, so the reveal works at any size. */
+const SPOT_RADIUS = 0.5;
 
 /**
  * Portrait A with a pointer-following spotlight that reveals portrait B.
@@ -33,7 +34,7 @@ export default function SpotlightPortrait({
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
-  const [pos, setPos] = useState({ x: 50, y: 50 });
+  const [pos, setPos] = useState({ x: 50, y: 50, r: 130 });
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -55,6 +56,7 @@ export default function SpotlightPortrait({
       setPos({
         x: Math.min(100, Math.max(0, x)),
         y: Math.min(100, Math.max(0, y)),
+        r: rect.width * SPOT_RADIUS,
       });
       setActive(true);
     },
@@ -89,7 +91,7 @@ export default function SpotlightPortrait({
     [],
   );
 
-  const mask = `radial-gradient(circle ${SPOT_RADIUS_PX}px at ${pos.x}% ${pos.y}%, #000 0%, #000 55%, transparent 72%)`;
+  const mask = `radial-gradient(circle ${pos.r}px at ${pos.x}% ${pos.y}%, #000 0%, #000 74%, transparent 76%)`;
 
   return (
     <div
