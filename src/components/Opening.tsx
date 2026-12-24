@@ -48,10 +48,10 @@ export default function Opening() {
           </h1>
 
           <Image
-            src="/images/hemendra-tripathi-hero-cutout.webp"
-            alt="Hemendra Tripathi"
-            width={1049}
-            height={1238}
+            src="/images/hemendra-tripathi-hire-dark-cutout.webp"
+            alt="Hemendra Tripathi in a dark suit and sunglasses, looking down"
+            width={1048}
+            height={1196}
             priority
             sizes="(min-width: 1024px) 45vw, 90vw"
             className="opening-portrait"

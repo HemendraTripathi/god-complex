@@ -240,7 +240,7 @@ p {
   position: absolute;
   inset: 0;
   background: var(--color-org);
-  clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 60% 56%);
+  clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 50% 56%);
   animation: disc-in 1.1s var(--ease-smooth) backwards;
 }
 @keyframes disc-in {
@@ -251,7 +251,7 @@ p {
 .opening-portrait {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: 53%;
   height: min(62vw, 100svh - 88px - 8.3vw);
   width: auto;
   max-width: none;
@@ -269,9 +269,10 @@ p {
 @media (max-width: 1023px) {
   .opening-disc {
     --disc: min(42vw, 22svh);
-    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 67% 78%);
+    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 54% 78%);
   }
   .opening-portrait {
+    left: 56%;
     height: min(47svh, 112vw);
   }
 }
