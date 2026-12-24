@@ -65,7 +65,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <SiteNav />
+      <SiteNav overDark />
       <JsonLd
         data={jsonLdGraph([
           faqJsonLd(),

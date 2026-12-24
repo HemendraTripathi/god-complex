@@ -30,7 +30,7 @@ export default function Opening() {
 
   return (
     <header ref={ref} className="opening">
-      <div className="opening-stage">
+      <div className="opening-stage on-dark bg-coal text-paper">
         <div className="relative h-svh min-h-[620px] lg:h-full">
           <div className="opening-disc" aria-hidden="true" />
 
@@ -42,12 +42,12 @@ export default function Opening() {
           </h1>
 
           <Image
-            src="/images/hemendra-tripathi-portrait-mono.webp"
+            src="/images/hemendra-tripathi-hero-cutout.webp"
             alt="Hemendra Tripathi"
-            width={1139}
-            height={1113}
+            width={1049}
+            height={1238}
             priority
-            sizes="(min-width: 1024px) 54vw, 110vw"
+            sizes="(min-width: 1024px) 45vw, 90vw"
             className="opening-portrait"
           />
 
@@ -56,14 +56,14 @@ export default function Opening() {
               I build AI that answers real phone calls for businesses.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 lg:mt-7">
-              <a href="#work" className="btn btn-primary">
+              <a href="#work" className="btn btn-paper">
                 See my work
               </a>
               <a
                 href={LINKS.calendar}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-quiet"
+                className="btn btn-glass"
               >
                 Book 20 min
               </a>
@@ -77,14 +77,14 @@ export default function Opening() {
               ["Open to", "AI Voice Engineer and technical-lead roles"],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="text-steel">{k}</dt>
+                <dt className="text-paper/65">{k}</dt>
                 <dd className="font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="opening-story pointer-events-none flex flex-col justify-center gap-12 px-5 py-20 sm:px-8 lg:gap-20">
+        <div className="opening-story pointer-events-none text-ink flex flex-col justify-center gap-12 px-5 py-20 sm:px-8 lg:gap-20">
           <p className="display max-w-[19ch] text-[clamp(36px,6.1vw,104px)]">
             I helped take a voice AI platform from first commit to 500+
             businesses.

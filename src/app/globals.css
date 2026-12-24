@@ -166,6 +166,14 @@ p {
     background: rgba(22, 22, 22, 0.14);
   }
 
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-paper:hover {
+    background: var(--color-org);
+  }
+
   .btn-outline {
     border: 2px solid currentColor;
   }
@@ -244,7 +252,7 @@ p {
   position: absolute;
   bottom: 0;
   left: 50%;
-  height: min(54vw, 100svh - 88px - 8.3vw);
+  height: min(62vw, 100svh - 88px - 8.3vw);
   width: auto;
   max-width: none;
   transform: translate(-50%, calc(clamp(0, var(--p) * 2.8, 1) * 105%));
@@ -261,10 +269,10 @@ p {
 @media (max-width: 1023px) {
   .opening-disc {
     --disc: min(42vw, 22svh);
-    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 62% 78%);
+    clip-path: circle(calc(var(--disc) + clamp(0, var(--p) * 1.8, 1) * 125vmax) at 67% 78%);
   }
   .opening-portrait {
-    height: min(46svh, 104vw);
+    height: min(47svh, 112vw);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -5,15 +5,19 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
 
-export default function SiteNav() {
+/** `overDark`: the page opens on black, so the bar does too until you scroll. */
+export default function SiteNav({ overDark = false }: { overDark?: boolean }) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const dark = overDark && atTop && !open;
   const panelId = useId();
   const { scrollY } = useScroll();
 
   // Out of the way while reading down, back as soon as you scroll up.
   useMotionValueEvent(scrollY, "change", (y) => {
+    setAtTop(y < 80);
     const prev = scrollY.getPrevious() ?? 0;
     if (Math.abs(y - prev) > 2) setHidden(y > prev && y > 120);
   });
@@ -34,7 +38,7 @@ export default function SiteNav() {
   return (
     <nav
       aria-label="Primary"
-      className={`fixed inset-x-0 top-0 z-40 bg-paper transition-transform duration-500 ease-smooth focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 ${dark ? "on-dark text-paper" : "bg-paper text-ink"} transition-transform duration-500 ease-smooth focus-within:translate-y-0 ${hidden && !open ? "-translate-y-full" : ""}`}
     >
       <div>
         <div className="flex items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
@@ -63,7 +67,7 @@ export default function SiteNav() {
                 {hovered === href ? (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-ink/8"
+                    className="absolute inset-0 rounded-full bg-current opacity-10"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 ) : null}
@@ -76,7 +80,7 @@ export default function SiteNav() {
             <a
               href={LINKS.resume}
               download
-              className="btn btn-sm btn-quiet !hidden sm:!inline-flex"
+              className={`btn btn-sm ${dark ? "btn-glass" : "btn-quiet"} !hidden sm:!inline-flex`}
             >
               Résumé
             </a>
@@ -84,13 +88,13 @@ export default function SiteNav() {
               href={LINKS.calendar}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm btn-primary max-sm:px-3.5"
+              className={`btn btn-sm ${dark ? "btn-paper" : "btn-primary"} max-sm:px-3.5`}
             >
               Book 20 min
             </a>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/7 lg:hidden"
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden ${dark ? "bg-paper/15" : "bg-ink/7"}`}
               aria-expanded={open}
               aria-controls={panelId}
               aria-label={open ? "Close menu" : "Open menu"}
@@ -98,10 +102,10 @@ export default function SiteNav() {
             >
               <span className="relative block h-2.5 w-4" aria-hidden="true">
                 <span
-                  className={`absolute left-0 block h-0.5 w-4 rounded-full bg-ink transition-all duration-300 ${open ? "top-1 rotate-45" : "top-0"}`}
+                  className={`absolute left-0 block h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${open ? "top-1 rotate-45" : "top-0"}`}
                 />
                 <span
-                  className={`absolute left-0 block h-0.5 w-4 rounded-full bg-ink transition-all duration-300 ${open ? "top-1 -rotate-45" : "top-2"}`}
+                  className={`absolute left-0 block h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${open ? "top-1 -rotate-45" : "top-2"}`}
                 />
               </span>
             </button>
