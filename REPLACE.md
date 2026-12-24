@@ -15,10 +15,8 @@ Drop real PNGs/JPGs, then set `ready={true}` on the matching `<MockVisual />` in
 
 | File | Used for |
 |------|----------|
-| `work-callin.png` | Callin.io case study + work row |
 | `work-condomail.png` | CondoMail |
 | `work-realead.png` | Realead |
-| `work-sunria.png` | Sunria / FinTech |
 | `hemendra-tripathi-technical-lead.png` | Off the record |
 
 ## Quotes

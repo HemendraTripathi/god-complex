@@ -11,25 +11,13 @@ export const LINKS = {
 };
 
 export const NAV = [
-  ["About", "/"],
-  ["Writing", "/writing"],
-  ["Case", "/work/callin-io"],
+  ["Case study", "/work/callin-io"],
   ["Work", "/#work"],
   ["Experience", "/#experience"],
+  ["Writing", "/writing"],
   ["Hire", "/hire"],
   ["Contact", "/#contact"],
 ] as const;
-
-export const TICKER = [
-  "AI VOICE ENGINEER",
-  "REAL-TIME VOICE AI",
-  "MULTI-LLM ORCHESTRATION",
-  "USAGE-BASED BILLING",
-  "SIP · WEBRTC · STT/TTS",
-  "SELF-HOSTED LLM ANALYTICS",
-  "HEALTHCARE · REAL ESTATE",
-  "FULLY REMOTE FROM INDIA",
-];
 
 export type WorkItem = {
   idx: string;
@@ -39,7 +27,7 @@ export type WorkItem = {
   stack: string;
   status: string;
   img: string;
-  visual: "callin" | "condo" | "realead" | "sunria";
+  visual: "condo" | "realead";
   href?: string;
 };
 
@@ -180,7 +168,7 @@ export const PRINCIPLES = [
 
 export const EXPERIENCE = [
   {
-    period: "FEB 2026 to PRESENT",
+    period: "Feb 2026 to present",
     title: "Technical Lead, AI Voice Platform",
     org: "Appspundit Infotech · Callin.io",
     points: [
@@ -190,7 +178,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    period: "OCT 2024 to JAN 2026",
+    period: "Oct 2024 to Jan 2026",
     title: "Software Engineer, AI Voice Platform",
     org: "Appspundit Infotech · Callin.io",
     points: [

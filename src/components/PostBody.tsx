@@ -13,31 +13,27 @@ function buildComponents(tocByKey: Map<string, WritingTocItem>): PortableTextCom
     block: {
       h2: ({ children, value }) => {
         const item = value?._key ? tocByKey.get(value._key) : undefined;
-        const idx = String(item?.index ?? 0).padStart(2, "0");
         return (
           <h2
             id={item?.id}
             className="writing-h2 mt-14 scroll-mt-28 first:mt-0"
           >
-            <span className="writing-h2-idx" aria-hidden="true">
-              ({idx})
-            </span>
-            <span className="writing-h2-title">{children}</span>
+            {children}
           </h2>
         );
       },
       h3: ({ children }) => (
-        <h3 className="mt-10 border-l-2 border-org pl-4 text-[clamp(18px,2.2vw,22px)] font-bold tracking-tight text-ink">
+        <h3 className="title mt-10 text-[clamp(20px,2.2vw,25px)]">
           {children}
         </h3>
       ),
       h4: ({ children }) => (
-        <h4 className="mt-8 font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-org">
+        <h4 className="title mt-8 text-[19px]">
           {children}
         </h4>
       ),
       normal: ({ children }) => (
-        <p className="writing-p mt-5 text-[17px] leading-[1.75] text-ink/90 first:mt-0">
+        <p className="writing-p mt-5 text-[18px] leading-[1.75] text-ink/90 first:mt-0">
           {children}
         </p>
       ),
@@ -47,22 +43,22 @@ function buildComponents(tocByKey: Map<string, WritingTocItem>): PortableTextCom
     },
     list: {
       bullet: ({ children }) => (
-        <ul className="writing-list writing-list-bullet mt-6 space-y-3 text-[17px] leading-[1.7]">
+        <ul className="writing-list writing-list-bullet mt-6 space-y-3 text-[18px] leading-[1.7]">
           {children}
         </ul>
       ),
       number: ({ children }) => (
-        <ol className="writing-list writing-list-ordered mt-6 space-y-3 text-[17px] leading-[1.7]">
+        <ol className="writing-list writing-list-ordered mt-6 space-y-3 text-[18px] leading-[1.7]">
           {children}
         </ol>
       ),
     },
     listItem: {
       bullet: ({ children }) => (
-        <li className="writing-li-bullet pl-7">{children}</li>
+        <li>{children}</li>
       ),
       number: ({ children }) => (
-        <li className="writing-li-ordered pl-9">{children}</li>
+        <li>{children}</li>
       ),
     },
     marks: {
@@ -71,7 +67,7 @@ function buildComponents(tocByKey: Map<string, WritingTocItem>): PortableTextCom
       ),
       em: ({ children }) => <em className="italic text-ink/80">{children}</em>,
       code: ({ children }) => (
-        <code className="rounded-sm border border-hair bg-ink/[0.04] px-1.5 py-0.5 font-mono text-[0.88em] text-ink">
+        <code className="rounded-md bg-ink/7 px-1.5 py-0.5 font-mono text-[0.88em] text-ink">
           {children}
         </code>
       ),
@@ -81,7 +77,7 @@ function buildComponents(tocByKey: Map<string, WritingTocItem>): PortableTextCom
         return (
           <a
             href={href}
-            className="font-medium text-org underline decoration-org/35 underline-offset-[3px] transition-colors hover:decoration-org"
+            className="link"
             {...(external
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
@@ -98,7 +94,7 @@ function buildComponents(tocByKey: Map<string, WritingTocItem>): PortableTextCom
         const fullSrc = urlFor(value).width(2400).fit("max").url();
         const alt = value.alt || "";
         return (
-          <figure className="writing-figure mt-10">
+          <figure className="mt-10 overflow-hidden rounded-[24px]">
             <ZoomableImage
               src={src}
               fullSrc={fullSrc}

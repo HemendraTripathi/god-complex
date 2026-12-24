@@ -28,20 +28,16 @@ export default function WritingEssayRail({
 }) {
   return (
     <div className="sticky top-28 space-y-8">
-      <div className="space-y-4">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel">
-          Essay
-        </p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
+      <div className="space-y-1">
+        <p className="text-[15px] text-ink">
           {minutes} min read
         </p>
         <time
           dateTime={publishedAt}
-          className="block font-mono text-[10px] uppercase tracking-[0.16em] text-steel"
+          className="block text-[15px] text-steel"
         >
           {formatDate(publishedAt)}
         </time>
-        <div className="h-10 w-0.5 bg-org" aria-hidden="true" />
       </div>
       <PostShare url={url} title={title} variant="icons" />
       <WritingAdjacent newer={newer} older={older} />

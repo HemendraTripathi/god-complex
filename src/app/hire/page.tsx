@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FadeContent from "@/components/FadeContent";
+import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
-import MetricTiles from "@/components/MetricTiles";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
+import VoiceField from "@/components/VoiceField";
+import { Metrics, PageHero, SectionHead } from "@/components/ui";
 import {
   CASE_PATH,
   HIRE_PATH,
@@ -72,143 +73,106 @@ export default function HirePage() {
       />
 
       <main id="main">
-        <header className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
-          <p className="eyebrow mb-6">{HIRE.eyebrow}</p>
-          <h1 className="display text-[clamp(40px,7vw,84px)] leading-[0.95]">
-            Hire an
-            <span className="mt-1 block text-org">AI Voice Engineer</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-[clamp(18px,2.4vw,24px)] font-medium leading-snug tracking-tight">
+        <PageHero tone="lilac" kicker={HIRE.eyebrow} title="Hire an AI Voice Engineer">
+          <p className="mt-7 max-w-2xl text-[clamp(18px,1.8vw,22px)] leading-normal">
             {HIRE.lede}
           </p>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-steel">
-            {SITE.name} · {SITE.jobTitle} · Udaipur, IN · Fully remote
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
               href={LINKS.calendar}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border-2 border-ink bg-ink px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-paper shadow-brutal transition-colors hover:border-org hover:bg-org"
+              className="btn btn-primary"
             >
               Book 20 minutes
             </a>
+            <span>Replies within 24 hours.</span>
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-steel">
-            Replies within 24 hours.
-          </p>
-        </header>
+        </PageHero>
 
-        <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-          <MetricTiles />
+        <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-24">
+          <Metrics />
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-          <h2 className="display border-b-2 border-ink pb-3 text-[clamp(26px,4vw,44px)]">
-            What this hire is for
-          </h2>
-          <div className="grid border-2 border-t-0 border-ink sm:grid-cols-3">
-            {HIRE.fits.map((item, i) => (
-              <div
-                key={item.title}
-                className={`border-hair p-6 ${i > 0 ? "sm:border-l max-sm:border-t" : ""}`}
-              >
-                <h3 className="text-[16px] font-bold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-ink/75">
-                  {item.body}
-                </p>
+        <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
+          <SectionHead title="What this hire is for" />
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {HIRE.fits.map((item) => (
+              <div key={item.title} className="card reveal p-7 sm:p-8">
+                <h3 className="title text-[24px]">{item.title}</h3>
+                <p className="mt-3 text-steel">{item.body}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-          <h2 className="display border-b-2 border-ink pb-3 text-[clamp(26px,4vw,44px)]">
-            Proof, not a deck
-          </h2>
-          <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-ink/80">
-            The Callin.io case study is the résumé: a platform serving 500+
-            businesses, roughly 20% lower LLM inference cost and roughly 40%
-            fewer cancellations. Read it, or call the live agent on the home
-            page, before we talk.
-          </p>
-          <Link
-            href={CASE_PATH}
-            className="mt-6 inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-org underline-offset-4 hover:underline"
-          >
-            Callin.io voice AI case study →
-          </Link>
+        <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8 sm:pt-36">
+          <div className="panel reveal bg-mint p-7 sm:p-14">
+            <h2 className="display text-[clamp(34px,5vw,60px)]">Proof, not a deck</h2>
+            <p className="mt-5 max-w-2xl text-[clamp(17px,1.5vw,20px)]">
+              The Callin.io case study is the résumé: a platform serving 500+
+              businesses, roughly 20% lower LLM inference cost and roughly 40%
+              fewer cancellations. Read it, or call the live agent on the home
+              page, before we talk.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={CASE_PATH} className="btn btn-primary">
+                Read the case study
+              </Link>
+              <Link href="/#agent" className="btn btn-quiet">
+                Call the agent
+              </Link>
+            </div>
+          </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-          <h2 className="display border-b-2 border-ink pb-3 text-[clamp(26px,4vw,44px)]">
-            Not a fit
-          </h2>
-          <ul className="max-w-2xl divide-y divide-hair">
+        <section className="mx-auto grid max-w-7xl gap-8 px-5 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
+          <SectionHead title="Not a fit" />
+          <ul>
             {HIRE.notFor.map((item) => (
               <li
                 key={item}
-                className="flex gap-3 py-4 text-[14px] leading-relaxed text-ink/80"
+                className="title border-b border-hair py-5 text-[clamp(18px,1.8vw,22px)]"
               >
-                <span className="mt-[9px] h-px w-4 shrink-0 bg-org" aria-hidden="true" />
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-ink/80">
-            Book 20 minutes. Bring the problem, not a spec.
-          </p>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-          <h2 className="display border-b-2 border-ink pb-3 text-[clamp(26px,4vw,44px)]">
-            FAQ
-          </h2>
-          <div className="divide-y-2 divide-ink border-2 border-t-0 border-ink">
-            {HIRE_FAQS.map((item) => (
-              <div key={item.question} className="px-5 py-5 sm:px-7">
-                <h3 className="text-[clamp(15px,1.8vw,18px)] font-bold tracking-tight">
-                  {item.question}
-                </h3>
-                <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-ink/80">
-                  {item.answer}
-                </p>
+        <section className="mx-auto grid max-w-7xl gap-8 px-5 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
+          <SectionHead title="FAQ" />
+          <Faq items={HIRE_FAQS} />
+        </section>
+
+        <section className="px-2 pt-28 sm:px-3 sm:pt-36">
+          <div className="panel on-dark bg-pine text-white">
+            <VoiceField className="[mask-image:radial-gradient(closest-side,transparent_45%,black)]" />
+            <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
+              <h2 className="display text-[clamp(44px,8vw,104px)]">Book 20 minutes.</h2>
+              <p className="mx-auto mt-6 max-w-xl text-[clamp(17px,1.5vw,20px)] text-white/85">
+                Timezone is converted for you. Replies within 24 hours. Bring
+                the problem, not a spec. The case study and résumé are ready if
+                you want them first.
+              </p>
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
+                <a
+                  href={LINKS.calendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-mint"
+                >
+                  Book 20 minutes
+                </a>
+                <Link href={CASE_PATH} className="btn btn-glass">
+                  Read the case study
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
         </section>
-
-        <section className="mt-24 border-t-2 border-ink">
-          <FadeContent duration={0.6} className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-            <p className="eyebrow mb-6">Next step</p>
-            <h2 className="display text-[clamp(32px,6vw,64px)]">Book 20 minutes.</h2>
-            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-ink/75">
-              Timezone is converted for you. Replies within 24 hours. Bring the
-              problem, not a spec. The case study and résumé are ready if you
-              want them first.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href={LINKS.calendar}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block border-2 border-ink bg-ink px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-paper shadow-brutal transition-colors hover:border-org hover:bg-org"
-              >
-                Book 20 minutes
-              </a>
-              <Link
-                href={CASE_PATH}
-                className="inline-block border-2 border-ink px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-ink hover:text-paper"
-              >
-                Read the case study
-              </Link>
-            </div>
-          </FadeContent>
-          <SiteFooter />
-        </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

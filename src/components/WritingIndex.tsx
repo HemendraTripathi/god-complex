@@ -17,120 +17,75 @@ function coverSrc(image: PostCard["coverImage"], width: number) {
   return urlFor(image).width(width).fit("max").url();
 }
 
-function indexLabel(i: number) {
-  return String(i + 1).padStart(2, "0");
-}
-
-function PostTags({ tags }: { tags?: string[] }) {
-  if (!tags?.length) return null;
+function Meta({ post }: { post: PostCard }) {
   return (
-    <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-steel">
-      {tags.slice(0, 3).map((tag) => (
-        <span key={tag}>{tag}</span>
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-steel">
+      <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+      {post.tags?.slice(0, 3).map((tag) => (
+        <span key={tag} className="tag">
+          {tag}
+        </span>
       ))}
     </p>
   );
 }
 
 function FeaturedPost({ post }: { post: PostCard }) {
-  const index = indexLabel(0);
-  const src = coverSrc(post.coverImage, 1280);
-
   return (
     <Link
       href={`/writing/${post.slug}`}
-      className="group grid gap-8 py-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 lg:gap-14"
+      className="group grid gap-7 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-14"
     >
-      <div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="font-mono text-[11px] font-bold text-org">
-            {index}
-          </span>
-          <span className="eyebrow">Latest</span>
-        </div>
-        <time
-          dateTime={post.publishedAt}
-          className="mt-6 block font-mono text-[11px] uppercase tracking-[0.18em] text-steel"
-        >
-          {formatDate(post.publishedAt)}
-        </time>
-        <h3 className="mt-3 max-w-xl text-[clamp(26px,4vw,42px)] font-bold leading-[1.12] tracking-tight transition-colors group-hover:text-org">
-          {post.title}
-        </h3>
-        {post.excerpt ? (
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/80">
-            {post.excerpt}
-          </p>
-        ) : null}
-        <PostTags tags={post.tags} />
-        <span className="mt-6 inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-org motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
-          Read essay →
-        </span>
-      </div>
       <WritingCover
-        src={src}
-        index={index}
+        src={coverSrc(post.coverImage, 1280)}
         preload
-        sizes="(min-width: 1024px) 42vw, 100vw"
+        sizes="(min-width: 1024px) 50vw, 100vw"
       />
+      <div>
+        <Meta post={post} />
+        <h3 className="display mt-4 text-[clamp(30px,4vw,50px)]">{post.title}</h3>
+        {post.excerpt ? <p className="mt-5 max-w-xl text-steel">{post.excerpt}</p> : null}
+        <span className="btn btn-primary mt-7">Read essay</span>
+      </div>
     </Link>
   );
 }
 
-function PostRow({ post, i }: { post: PostCard; i: number }) {
-  const index = indexLabel(i);
-  const src = coverSrc(post.coverImage, 640);
-
+function PostTile({ post }: { post: PostCard }) {
   return (
-    <Link
-      href={`/writing/${post.slug}`}
-      className="group grid gap-6 py-10 md:grid-cols-[56px_1fr_280px] md:items-start md:gap-10"
-    >
-      <span className="font-mono text-[12px] font-bold text-org">{index}</span>
-      <div className="min-w-0">
-        <time
-          dateTime={post.publishedAt}
-          className="font-mono text-[11px] uppercase tracking-[0.18em] text-steel"
-        >
-          {formatDate(post.publishedAt)}
-        </time>
-        <h3 className="mt-2 text-[clamp(20px,2.6vw,28px)] font-bold tracking-tight transition-colors group-hover:text-org">
-          {post.title}
-        </h3>
-        {post.excerpt ? (
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-steel">
-            {post.excerpt}
-          </p>
-        ) : null}
-        <PostTags tags={post.tags} />
-      </div>
+    <Link href={`/writing/${post.slug}`} className="group block">
       <WritingCover
-        src={src}
-        index={index}
-        className="md:self-start"
-        sizes="(min-width: 768px) 280px, 100vw"
+        src={coverSrc(post.coverImage, 800)}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
+      <div className="mt-5">
+        <Meta post={post} />
+      </div>
+      <h3 className="title mt-2.5 text-[24px] transition-colors group-hover:text-accent">
+        {post.title}
+      </h3>
+      {post.excerpt ? (
+        <p className="mt-2 line-clamp-3 text-[16px] text-steel">{post.excerpt}</p>
+      ) : null}
     </Link>
   );
 }
 
 export default function WritingIndex({ posts }: { posts: PostCard[] }) {
+  const [latest, ...rest] = posts;
+  if (!latest) return null;
   return (
-    <ul>
-      {posts.map((post, i) => (
-        <li
-          key={post._id}
-          className={
-            i === 0
-              ? posts.length > 1
-                ? "border-b-2 border-ink"
-                : undefined
-              : "border-b border-hair last:border-none"
-          }
-        >
-          {i === 0 ? <FeaturedPost post={post} /> : <PostRow post={post} i={i} />}
-        </li>
-      ))}
-    </ul>
+    <>
+      <FeaturedPost post={latest} />
+      {rest.length ? (
+        <ul className="mt-20 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((post) => (
+            <li key={post._id} className="reveal">
+              <PostTile post={post} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
   );
 }

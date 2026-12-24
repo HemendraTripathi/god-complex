@@ -14,16 +14,16 @@ export default function WritingAdjacent({
     <nav aria-label="More essays" className="space-y-6">
       {newer ? (
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-org">
+          <p className="text-[15px] text-steel">
             Next
           </p>
           <Link
             href={`/writing/${newer.slug}`}
-            className="group mt-2 flex items-start gap-2 text-[13px] font-medium leading-snug tracking-tight transition-colors hover:text-org"
+            className="group mt-2 flex items-start gap-2 text-[15px] font-medium leading-snug transition-colors hover:text-accent"
           >
             <span className="min-w-0 line-clamp-3">{newer.title}</span>
             <span
-              className="shrink-0 font-mono text-org motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+              className="shrink-0 text-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
               aria-hidden="true"
             >
               →
@@ -33,15 +33,15 @@ export default function WritingAdjacent({
       ) : null}
       {older ? (
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-org">
+          <p className="text-[15px] text-steel">
             Earlier
           </p>
           <Link
             href={`/writing/${older.slug}`}
-            className="group mt-2 flex items-start gap-2 text-[13px] font-medium leading-snug tracking-tight transition-colors hover:text-org"
+            className="group mt-2 flex items-start gap-2 text-[15px] font-medium leading-snug transition-colors hover:text-accent"
           >
             <span
-              className="shrink-0 font-mono text-org motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5"
+              className="shrink-0 text-accent motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5"
               aria-hidden="true"
             >
               ←

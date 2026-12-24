@@ -2,13 +2,9 @@
 
 > Portfolio of **Hemendra Tripathi** — Technical Lead · AI Voice Systems · Full-Stack.
 
-Not a scroll of pastel cards. A **premium brutalist** site that proves the product: case study, live AI recruiting agent, and numbers that hire.
+Not a scroll of pastel cards. A site built around **a phone call** that proves the product: case study, live AI recruiting agent, and numbers that hire.
 
-```
-HEMENDRA
-TRIPATHI ©2026
-ARCHITECTURE · BILLING · TEAMS · REVENUE
-```
+Two voices drive the design: **lilac is the caller, green is the agent**. Tokens and shared classes live in `src/app/globals.css`, shared pieces in `src/components/ui.tsx`.
 
 ---
 
@@ -16,13 +12,13 @@ ARCHITECTURE · BILLING · TEAMS · REVENUE
 
 | Section | Flex |
 |--------|------|
-| **Case study** | Callin.io — 1,500+ customers, −20% LLM cost, ~420ms TTFT |
+| **Case study** | Callin.io — 500+ businesses, ~20% lower LLM cost, ~40% fewer cancellations |
 | **Agent demo** | Interactive voice-agent console that qualifies *you* as a hiring lead |
 | **Selected work** | Callin · CondoMail · Realead · Sunria / FinTech |
 | **How I think** | Latency, routing, billing, P&L ownership |
 | **Signal** | What people say |
 
-Built with **Next.js 16**, **Tailwind CSS v4**, **Motion / GSAP**, and [React Bits](https://reactbits.dev) (`SplitText`, `DecryptedText`, `TrueFocus`, `Magnet`, `FadeContent`, `CountUp`).
+Built with **Next.js 16**, **Tailwind CSS v4**, **Motion**, and [React Bits](https://reactbits.dev) (`Threads`, `SpotlightCard`, `Magnet`).
 
 ---
 
@@ -47,7 +43,7 @@ npm run lint
 
 - Next.js (App Router) + TypeScript
 - Tailwind CSS v4
-- Motion + GSAP (+ `@gsap/react`)
+- Motion
 - React Bits via `@react-bits` registry
 
 Content lives in `src/lib/content.ts`. Product mocks in `src/components/MockVisual.tsx`. Optional asset swaps: see `REPLACE.md`.

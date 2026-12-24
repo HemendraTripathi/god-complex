@@ -1,12 +1,13 @@
 "use client";
 
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import SocialLink from "@/components/SocialLink";
 import { LINKS, NAV } from "@/lib/content";
 
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   const panelId = useId();
 
   useEffect(() => {
@@ -25,112 +26,109 @@ export default function SiteNav() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur-sm"
+      className="fixed inset-x-0 top-4 z-40 px-4 sm:top-6 sm:px-8"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
-        <Link
-          href="/"
-          prefetch={false}
-          className="min-w-0 truncate font-mono text-[12px] font-bold uppercase tracking-[0.18em]"
-          onClick={() => setOpen(false)}
-        >
-          Hemendra Tripathi
-        </Link>
+      <div className="mx-auto max-w-6xl rounded-[30px] bg-white/94 shadow-soft backdrop-blur-xl">
+        <div className="flex items-center justify-between gap-3 py-2 pl-4 pr-2 sm:pl-5">
+          <Link
+            href="/"
+            prefetch={false}
+            className="title min-w-0 truncate text-[16px] sm:text-[18px]"
+            onClick={() => setOpen(false)}
+          >
+            Hemendra Tripathi
+          </Link>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          {NAV.map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-steel transition-colors hover:text-org"
+          <div
+            className="hidden items-center lg:flex"
+            onMouseLeave={() => setHovered(null)}
+          >
+            {NAV.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className="relative rounded-full px-4 py-2 text-[15px] font-medium"
+                onMouseEnter={() => setHovered(href)}
+                onFocus={() => setHovered(href)}
+                onBlur={() => setHovered(null)}
+              >
+                {hovered === href ? (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-ink/8"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  />
+                ) : null}
+                <span className="relative">{label}</span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={LINKS.resume}
+              download
+              className="btn btn-sm btn-quiet !hidden sm:!inline-flex"
             >
-              {label}
-            </Link>
-          ))}
+              Résumé
+            </a>
+            <a
+              href={LINKS.calendar}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-primary max-sm:px-4"
+            >
+              Book 20 min
+            </a>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/7 lg:hidden"
+              aria-expanded={open}
+              aria-controls={panelId}
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="relative block h-2.5 w-4" aria-hidden="true">
+                <span
+                  className={`absolute left-0 block h-0.5 w-4 rounded-full bg-ink transition-all duration-300 ${open ? "top-1 rotate-45" : "top-0"}`}
+                />
+                <span
+                  className={`absolute left-0 block h-0.5 w-4 rounded-full bg-ink transition-all duration-300 ${open ? "top-1 -rotate-45" : "top-2"}`}
+                />
+              </span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <span className="hidden items-center gap-3.5 sm:inline-flex">
-            <SocialLink
-              network="github"
-              className="text-[14px] text-steel transition-colors hover:text-org"
-            />
-            <SocialLink
-              network="linkedin"
-              className="text-[14px] text-steel transition-colors hover:text-org"
-            />
-            <SocialLink
-              network="twitter"
-              className="text-[14px] text-steel transition-colors hover:text-org"
-            />
-          </span>
-          <a
-            href={LINKS.resume}
-            download
-            className="hidden h-8 items-center border-2 border-ink px-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-ink hover:text-paper sm:inline-flex sm:px-4"
-          >
-            Résumé ↓
-          </a>
-          <a
-            href={LINKS.calendar}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-8 items-center border-2 border-ink bg-ink px-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-paper transition-colors hover:border-org hover:bg-org sm:px-4"
-          >
-            Book 20 min
-          </a>
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 items-center justify-center border-2 border-ink lg:hidden"
-            aria-expanded={open}
-            aria-controls={panelId}
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="relative block h-3 w-3.5" aria-hidden="true">
-              <span
-                className={`absolute left-0 block h-0.5 w-3.5 bg-ink transition-transform ${
-                  open ? "top-[5px] rotate-45" : "top-0"
-                }`}
-              />
-              <span
-                className={`absolute left-0 top-[5px] block h-0.5 w-3.5 bg-ink transition-opacity ${
-                  open ? "opacity-0" : "opacity-100"
-                }`}
-              />
-              <span
-                className={`absolute left-0 block h-0.5 w-3.5 bg-ink transition-transform ${
-                  open ? "top-[5px] -rotate-45" : "top-[10px]"
-                }`}
-              />
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {open && (
         <div
           id={panelId}
-          className="border-t-2 border-ink bg-paper lg:hidden"
+          inert={!open}
+          className={`grid transition-[grid-template-rows] duration-400 ease-smooth lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
         >
-          <ul className="mx-auto max-w-7xl">
-            {NAV.map(([label, href], i) => (
-              <li key={href} className={i > 0 ? "border-t border-hair" : ""}>
+          <ul className="overflow-hidden px-2">
+            {NAV.map(([label, href]) => (
+              <li key={href}>
                 <Link
                   href={href}
-                  className="flex min-h-12 items-center justify-between px-5 py-3.5 font-mono text-[12px] font-bold uppercase tracking-[0.18em] transition-colors hover:bg-ink hover:text-paper sm:px-8"
+                  className="title flex min-h-13 items-center rounded-2xl px-3 text-[22px] hover:bg-ink/6"
                   onClick={() => setOpen(false)}
                 >
-                  <span>{label}</span>
-                  <span className="text-org" aria-hidden="true">
-                    →
-                  </span>
+                  {label}
                 </Link>
               </li>
             ))}
+            <li className="pb-3">
+              <a
+                href={LINKS.resume}
+                download
+                className="title flex min-h-13 items-center rounded-2xl px-3 text-[22px] hover:bg-ink/6"
+              >
+                Résumé
+              </a>
+            </li>
           </ul>
         </div>
-      )}
+      </div>
     </nav>
   );
 }

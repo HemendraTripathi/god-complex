@@ -14,7 +14,7 @@ import {
   type TopicId,
 } from "@/lib/script";
 import BharatMark from "./BharatMark";
-import CountUp from "./CountUp";
+import { VoiceBars } from "./ui";
 import { LINKS } from "@/lib/content";
 import { trackGaEvent } from "@/lib/ga-events";
 
@@ -34,9 +34,9 @@ const METRICS = [
 ];
 
 const FILE_PROJECTS = [
-  { n: "Callin.io", t: "PROD", d: "Voice pipeline: WebSockets + SIP, multi-LLM orchestration" },
-  { n: "CondoMail", t: "LIVE", d: "AI email agents, live with early adopters" },
-  { n: "Realead", t: "BETA", d: "AI qualification calls, the tech behind this demo" },
+  { n: "Callin.io", t: "Production", d: "Voice pipeline: WebSockets + SIP, multi-LLM orchestration" },
+  { n: "CondoMail", t: "Live", d: "AI email agents, live with early adopters" },
+  { n: "Realead", t: "Beta", d: "AI qualification calls, the tech behind this demo" },
 ];
 
 function FileSection({
@@ -52,9 +52,9 @@ function FileSection({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       data-file-section
-      className="border-b border-hair px-5 py-4 last:border-none"
+      className="border-b border-hair px-6 py-5 last:border-none"
     >
-      <div className="eyebrow mb-3 !text-[9.5px]">{title}</div>
+      <h4 className="mb-3 text-[15px] font-medium text-steel">{title}</h4>
       {children}
     </motion.div>
   );
@@ -79,16 +79,14 @@ function LeadFile({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center justify-between border-b border-ink px-5 py-3">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-          Lead file #0001
-        </span>
+      <div className="flex shrink-0 items-center justify-between px-6 pb-2 pt-5">
+        <h3 className="title text-[18px]">Lead file</h3>
         <span
-          className={`px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-widest ${
-            qualified ? "bg-org text-paper" : "text-org"
+          className={`rounded-full px-3 py-1 text-[14px] font-medium transition-colors duration-500 ${
+            qualified ? "bg-mint" : "bg-lilac"
           }`}
         >
-          {qualified ? "Qualified ✓" : "● Qualifying"}
+          {qualified ? "Qualified" : "Qualifying"}
         </span>
       </div>
 
@@ -96,15 +94,15 @@ function LeadFile({
         {has("profile") && (
           <FileSection title="Candidate">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center bg-ink font-mono text-[13px] font-bold text-paper">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pine text-[15px] font-semibold text-white">
                 HT
               </div>
               <div>
-                <div className="text-[14px] font-bold">Hemendra Tripathi</div>
-                <div className="text-[11.5px] text-steel">
+                <div className="text-[16px] font-semibold">Hemendra Tripathi</div>
+                <div className="text-[15px] leading-snug text-steel">
                   AI Voice Engineer · Technical Lead
                 </div>
-                <div className="flex flex-wrap items-center gap-x-[0.4em] font-mono text-[9.5px] uppercase tracking-wide text-steel">
+                <div className="flex flex-wrap items-center gap-x-[0.4em] text-[14px] text-steel">
                   Udaipur, IN <BharatMark /> · Fully remote
                 </div>
               </div>
@@ -123,7 +121,7 @@ function LeadFile({
             ].map(([k, v]) => (
               <div
                 key={k}
-                className="flex justify-between gap-4 border-b border-hair py-1.5 text-[12px] last:border-none"
+                className="flex justify-between gap-4 py-1 text-[15px]"
               >
                 <span className="text-steel">{k}</span>
                 <span className="text-right font-semibold">{v}</span>
@@ -136,13 +134,13 @@ function LeadFile({
           <FileSection title="Verified impact">
             <div className="grid grid-cols-2 gap-2">
               {METRICS.map((m) => (
-                <div key={m.label} className="border border-ink/25 p-3">
-                  <div className="font-mono text-[19px] font-semibold">
+                <div key={m.label} className="rounded-2xl bg-paper p-3.5">
+                  <div className="title text-[25px]">
                     {m.prefix}
-                    <CountUp to={m.to} duration={1} separator="," className="" />
+                    {m.to}
                     {m.suffix}
                   </div>
-                  <div className="mt-0.5 text-[10.5px] leading-snug text-steel">
+                  <div className="mt-0.5 text-[14px] leading-snug text-steel">
                     {m.label}
                   </div>
                 </div>
@@ -166,7 +164,7 @@ function LeadFile({
               ].map((c) => (
                 <span
                   key={c}
-                  className="border border-ink/30 px-2 py-1 font-mono text-[9.5px] uppercase tracking-wide text-ink/80"
+                  className="tag"
                 >
                   {c}
                 </span>
@@ -180,15 +178,15 @@ function LeadFile({
             {FILE_PROJECTS.map((p) => (
               <div
                 key={p.n}
-                className="border-b border-hair py-2 first:pt-0 last:border-none last:pb-0"
+                className="py-2 first:pt-0 last:pb-0"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[12.5px] font-bold">{p.n}</span>
-                  <span className="font-mono text-[8.5px] font-bold uppercase tracking-widest text-org">
+                  <span className="text-[16px] font-semibold">{p.n}</span>
+                  <span className="text-[14px] text-accent">
                     {p.t}
                   </span>
                 </div>
-                <div className="text-[11px] leading-relaxed text-steel">{p.d}</div>
+                <div className="text-[15px] leading-snug text-steel">{p.d}</div>
               </div>
             ))}
           </FileSection>
@@ -196,7 +194,7 @@ function LeadFile({
 
         {has("note") && (
           <FileSection title="Agent's note">
-            <p className="border-l-2 border-org pl-3 text-[11.5px] leading-relaxed">
+            <p className="rounded-2xl bg-lilac p-4 text-[15px] leading-snug">
               Rare profile: an AI Voice Engineer and Technical Lead who owns the
               architecture and the infrastructure bill. Ships systems that hold
               up on real calls.
@@ -205,6 +203,31 @@ function LeadFile({
         )}
       </div>
     </div>
+  );
+}
+
+function CallButton({
+  label,
+  tone,
+  iconClass = "",
+  onClick,
+}: {
+  label: string;
+  tone: string;
+  iconClass?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" onClick={onClick} className="group text-[16px] font-medium">
+      <span
+        className={`mb-2.5 flex h-18 w-18 items-center justify-center rounded-full text-white transition-transform duration-300 ease-smooth group-hover:scale-110 group-active:scale-95 ${tone}`}
+      >
+        <svg viewBox="0 0 24 24" className={`h-7 w-7 ${iconClass}`} fill="currentColor" aria-hidden="true">
+          <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" />
+        </svg>
+      </span>
+      {label}
+    </button>
   );
 }
 
@@ -369,67 +392,54 @@ export default function AgentCall() {
 
   return (
     <div
-      className="relative border-2 border-ink bg-paper"
+      className="card relative overflow-hidden"
       role="region"
       aria-label="Live AI agent demo"
     >
-      {/* header */}
-      <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-5 py-3 text-paper">
-        <div className="flex items-center gap-3">
-          <span className="blink h-2 w-2 bg-org" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]">
-            Live demo: recruiting-qualification line
+      {stage === "call" && (
+        <div className="on-dark flex items-center gap-3 bg-pine px-5 py-3.5 text-white sm:px-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mint text-pine">
+            <VoiceBars on={typing} className="h-4" />
+          </span>
+          <span className="flex-1 leading-snug">
+            <span className="title block text-[17px]">Hemendra&rsquo;s AI agent</span>
+            <span className="block text-[14px] text-white/75">
+              {qualified ? "Call ended" : typing ? "Speaking" : "Listening"}
+            </span>
+          </span>
+          <span className="text-[17px] font-medium tabular-nums" aria-live="off">
+            <span className="sr-only">Call duration </span>
+            {fmt(seconds)}
           </span>
         </div>
-        {stage === "call" && (
-          <div className="flex items-center gap-4">
-            <div
-              aria-hidden="true"
-              className={`flex h-4 items-end gap-[3px] ${typing ? "eq-on" : ""}`}
-            >
-              {[0, 1, 2, 3].map((i) => (
-                <span key={i} className="eq-bar h-full w-[3px] bg-org" />
-              ))}
-            </div>
-            <span className="font-mono text-[12px] font-bold" aria-live="off">
-              <span className="sr-only">Call duration </span>
-              {fmt(seconds)}
-            </span>
-          </div>
-        )}
-      </div>
+      )}
 
       {/* ring */}
       {stage === "ring" && (
-        <div className="flex flex-col items-center px-6 py-16 text-center sm:py-20">
-          <div className="relative mb-8 h-20 w-20">
-            <span className="callpulse absolute inset-0 border border-ink" />
-            <span className="callpulse absolute inset-0 border border-ink [animation-delay:0.7s]" />
-            <div className="absolute inset-0 flex items-center justify-center bg-ink font-mono text-lg font-bold text-paper">
-              HT
+        <div className="flex min-h-[560px] flex-col items-center justify-center bg-lilac px-6 py-16 text-center">
+          <div className="relative mb-9 h-28 w-28">
+            <span className="call-ring absolute inset-0 rounded-full bg-white/70" />
+            <span className="call-ring absolute inset-0 rounded-full bg-white/70 [animation-delay:1.2s]" />
+            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-pine text-mint">
+              <VoiceBars on className="h-9 !gap-[5px]" barClassName="bg-current !w-[5px]" />
             </div>
           </div>
-          <div className="eyebrow blink mb-3">● Incoming call</div>
-          <h3 className="display text-3xl">Hemendra&rsquo;s AI Agent</h3>
-          <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-steel">
+          <p className="text-[17px] font-medium">Incoming call</p>
+          <h3 className="display mt-1 text-[clamp(34px,4.4vw,54px)]">
+            Hemendra&rsquo;s AI agent
+          </h3>
+          <p className="mt-4 max-w-sm text-[17px]">
             Built on the same stack as his production voice agents. Its only
             job: qualify you as a hiring lead.
           </p>
-          <div className="mt-9 flex items-center gap-3">
-            <button
-              type="button"
+          <div className="mt-10 flex items-start gap-14">
+            <CallButton
+              label="Decline"
+              tone="bg-hangup"
+              iconClass="rotate-[135deg]"
               onClick={() => setDeclineIdx((i) => Math.min(i + 1, DECLINE_LINES.length - 1))}
-              className="border-2 border-ink px-6 py-3 font-mono text-[11px] font-bold uppercase tracking-widest transition-colors hover:border-org hover:text-org"
-            >
-              <span aria-hidden="true">✕ </span>Decline
-            </button>
-            <button
-              type="button"
-              onClick={answer}
-              className="border-2 border-ink bg-ink px-6 py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-paper shadow-brutal transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-org hover:shadow-none"
-            >
-              <span aria-hidden="true">▶ </span>Answer call
-            </button>
+            />
+            <CallButton label="Answer" tone="bg-accent" onClick={answer} />
           </div>
           <AnimatePresence>
             {declineIdx >= 0 && (
@@ -437,7 +447,7 @@ export default function AgentCall() {
                 key={declineIdx}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-7 max-w-sm border-l-2 border-org pl-3 text-left font-mono text-[10.5px] leading-relaxed text-org"
+                className="mt-8 max-w-sm rounded-[20px] bg-white px-5 py-3.5 text-[16px] leading-snug"
               >
                 {DECLINE_LINES[declineIdx]}
               </motion.p>
@@ -448,9 +458,9 @@ export default function AgentCall() {
 
       {/* call — transcript + lead file (stacked below xl) */}
       {stage === "call" && (
-        <div className="grid grid-cols-1 xl:h-[600px] xl:grid-cols-[1fr_340px]">
-          <div className="flex h-[480px] min-h-0 flex-col border-b-2 border-ink xl:h-auto xl:border-b-0 xl:border-r-2 xl:border-ink">
-            <div ref={scrollRef} className="thin-scroll min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+        <div className="grid grid-cols-1 lg:h-[640px] lg:grid-cols-[1fr_380px]">
+          <div className="flex h-[700px] min-h-0 flex-col lg:h-auto">
+            <div ref={scrollRef} className="thin-scroll min-h-0 flex-1 space-y-3 overflow-y-auto bg-paper p-5 sm:p-7">
               {messages.map((m) =>
                 m.role === "agent" ? (
                   <motion.div
@@ -458,13 +468,11 @@ export default function AgentCall() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="max-w-[88%] border-l-2 border-ink pl-4 sm:max-w-[75%]"
+                    className="w-fit max-w-[88%] rounded-[22px] rounded-bl-md bg-white px-5 py-3 sm:max-w-[75%]"
                   >
-                    <div className="mb-1 font-mono text-[9px] font-bold uppercase tracking-[0.24em] text-steel">
-                      Agent
-                    </div>
+                    <span className="sr-only">Agent: </span>
                     <div
-                      className="msg-html select-text text-[13.5px] leading-relaxed text-ink/85"
+                      className="msg-html text-[16px] leading-normal"
                       dangerouslySetInnerHTML={{ __html: m.html }}
                     />
                   </motion.div>
@@ -474,7 +482,7 @@ export default function AgentCall() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="ml-auto w-max max-w-[88%] bg-ink px-4 py-2.5 text-[13px] font-semibold text-paper sm:max-w-[75%]"
+                    className="ml-auto w-fit max-w-[88%] rounded-[22px] rounded-br-md bg-lilac px-5 py-3 text-[16px] leading-normal sm:max-w-[75%]"
                   >
                     {m.html}
                   </motion.div>
@@ -484,24 +492,24 @@ export default function AgentCall() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex w-max items-center gap-1.5 border-l-2 border-ink py-1 pl-4"
+                  className="flex w-max items-center gap-1.5 rounded-[22px] rounded-bl-md bg-white px-5 py-4"
                 >
                   <span className="sr-only">Agent is typing</span>
                   {[0, 1, 2].map((i) => (
                     <span
                       key={i}
                       aria-hidden="true"
-                      className="tsq h-1.5 w-1.5 bg-ink"
+                      className="dot h-2 w-2 rounded-full bg-accent"
                     />
                   ))}
                 </div>
               )}
             </div>
 
-            <div className="shrink-0 border-t-2 border-ink p-4">
+            <div className="min-h-[92px] shrink-0 border-t border-hair p-4 sm:px-6">
               {visitedCount > 0 && choices.length > 0 && (
-                <div className="eyebrow mb-2.5 !text-[9px]">
-                  {visitedCount}/5 topics. The summary improves as you ask
+                <div className="mb-2.5 text-[14px] text-steel">
+                  {visitedCount}/5 topics. The summary improves as you ask.
                 </div>
               )}
               <div
@@ -514,19 +522,19 @@ export default function AgentCall() {
                     key={c.label}
                     type="button"
                     onClick={c.onPick}
-                    className={`min-h-11 border px-3.5 py-2.5 font-mono text-[10.5px] font-bold uppercase tracking-wider transition-colors ${
+                    className={`min-h-11 rounded-full px-4.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
                       c.end
-                        ? "border-org text-org hover:bg-org hover:text-paper"
+                        ? "bg-pine text-white hover:bg-accent"
                         : c.done
-                          ? "border-ink/25 text-steel hover:border-ink/50"
-                          : "border-ink hover:bg-ink hover:text-paper"
+                          ? "bg-ink/5 text-steel hover:bg-ink/10"
+                          : "bg-mint hover:bg-lilac"
                     }`}
                   >
                     {c.label}
                   </button>
                 ))}
                 {choices.length === 0 && !typing && (
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-steel">
+                  <span className="text-[15px] text-steel">
                     Agent is speaking…
                   </span>
                 )}
@@ -534,7 +542,7 @@ export default function AgentCall() {
             </div>
           </div>
 
-          <div className="min-h-0 max-h-[360px] xl:max-h-none xl:h-full">
+          <div className="max-h-[380px] min-h-0 border-t border-hair max-lg:flex max-lg:flex-col lg:h-full lg:max-h-none lg:border-l lg:border-t-0">
             <LeadFile revealed={revealed} qualified={qualified} />
           </div>
         </div>
@@ -546,7 +554,7 @@ export default function AgentCall() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-ink/40 p-5 backdrop-blur-[2px]"
+            className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-pine/50 p-4 backdrop-blur-md"
             onClick={(e) => {
               if (e.target === e.currentTarget) resetCall();
             }}
@@ -559,29 +567,27 @@ export default function AgentCall() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
-              className="relative m-auto w-full max-w-md border-2 border-ink bg-paper shadow-brutal"
+              className="relative m-auto w-full max-w-lg rounded-[28px] bg-white p-6 shadow-soft sm:p-8"
             >
-              <div className="pointer-events-none absolute -right-3 -top-4 rotate-[7deg] border-[3px] border-org bg-paper px-3 py-1 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-org">
-                Strong hire ✓
-              </div>
-              <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-6 py-2.5">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-paper">
-                  Call summary (auto-generated)
+              <div className="flex items-start justify-between gap-4">
+                <span className="rounded-full bg-mint px-3.5 py-1.5 text-[15px] font-semibold">
+                  Strong hire
                 </span>
                 <button
                   type="button"
                   onClick={resetCall}
-                  className="font-mono text-[10px] font-bold uppercase tracking-widest text-paper/70 hover:text-paper"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-ink/14"
                   aria-label="Close summary and reset call"
                 >
-                  ✕
+                  <span className="absolute h-0.5 w-4 rotate-45 rounded-full bg-ink" />
+                  <span className="absolute h-0.5 w-4 -rotate-45 rounded-full bg-ink" />
                 </button>
               </div>
-              <div className="p-6">
-                <h3 id="call-summary-title" className="display text-[30px]">
+              <div>
+                <h3 id="call-summary-title" className="display mt-4 text-[42px]">
                   Lead qualified.
                 </h3>
-                <div className="mt-4 space-y-0 border-t border-hair text-[12.5px]">
+                <div className="mt-5 text-[16px]">
                   {[
                     ["Candidate", "Hemendra Tripathi"],
                     ["Role fit", "Technical Lead · AI Engineer"],
@@ -591,9 +597,9 @@ export default function AgentCall() {
                   ].map(([k, v]) => (
                     <div
                       key={k}
-                      className="flex justify-between gap-4 border-b border-hair py-2"
+                      className="flex justify-between gap-4 border-b border-hair py-2.5"
                     >
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-steel">
+                      <span className="text-steel">
                         {k}
                       </span>
                       <span className="text-right font-semibold">{v}</span>
@@ -605,13 +611,13 @@ export default function AgentCall() {
                     href={LINKS.calendar}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 border-2 border-ink bg-ink px-5 py-3 text-center font-mono text-[10.5px] font-bold uppercase tracking-widest text-paper transition-colors hover:border-org hover:bg-org"
+                    className="btn btn-primary flex-1"
                   >
                     Book 20 minutes
                   </a>
                   <a
                     href={`mailto:${LINKS.email}?subject=Let%27s%20talk%20hiring`}
-                    className="flex-1 border-2 border-ink px-5 py-3 text-center font-mono text-[10.5px] font-bold uppercase tracking-widest transition-colors hover:bg-ink hover:text-paper"
+                    className="btn btn-quiet flex-1"
                   >
                     Email Hemendra
                   </a>
@@ -619,9 +625,9 @@ export default function AgentCall() {
                 <button
                   type="button"
                   onClick={resetCall}
-                  className="mt-4 w-full text-center font-mono text-[9.5px] uppercase tracking-widest text-steel underline-offset-2 hover:text-ink hover:underline"
+                  className="mt-5 w-full text-center text-[15px] text-steel underline-offset-4 hover:text-ink hover:underline"
                 >
-                  ↺ Replay call
+                  Replay call
                 </button>
               </div>
             </motion.div>

@@ -31,13 +31,13 @@ function LinkIcon({ className }: { className?: string }) {
       <path
         stroke="currentColor"
         strokeWidth="2"
-        strokeLinecap="square"
+        strokeLinecap="round"
         d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 5.76"
       />
       <path
         stroke="currentColor"
         strokeWidth="2"
-        strokeLinecap="square"
+        strokeLinecap="round"
         d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07L13 18.24"
       />
     </svg>
@@ -82,17 +82,17 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
   if (variant === "icons") {
     return (
       <div className="space-y-3">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel">
+        <p className="text-[15px] text-steel">
           Share
         </p>
-        <div className="flex flex-col gap-2">
+        <div className="flex gap-2">
           <a
             href={xHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Share on X"
             onClick={() => trackShare("twitter")}
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-ink text-ink transition-colors hover:border-org hover:bg-org hover:text-paper"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-mint"
           >
             <XIcon className="h-3.5 w-3.5" />
           </a>
@@ -102,7 +102,7 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
             rel="noopener noreferrer"
             aria-label="Share on LinkedIn"
             onClick={() => trackShare("linkedin")}
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-ink text-ink transition-colors hover:border-org hover:bg-org hover:text-paper"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-mint"
           >
             <LinkedInIcon className="h-3.5 w-3.5" />
           </a>
@@ -110,7 +110,7 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
             type="button"
             onClick={copyLink}
             aria-label={copied ? "Link copied" : "Copy link"}
-            className="inline-flex h-9 w-9 items-center justify-center border-2 border-ink text-ink transition-colors hover:border-org hover:bg-org hover:text-paper"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/7 transition-colors hover:bg-mint"
           >
             <LinkIcon className="h-3.5 w-3.5" />
           </button>
@@ -124,7 +124,7 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
 
   return (
     <div>
-      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-org">
+      <p className="text-[15px] text-steel">
         Share
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -133,9 +133,9 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackShare("twitter")}
-          className="inline-flex h-9 items-center gap-2 border-2 border-ink px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:border-org hover:bg-org hover:text-paper"
+          className="btn btn-sm btn-quiet"
         >
-          <XIcon className="h-3 w-3" />
+          <XIcon className="h-3.5 w-3.5" />
           X
         </a>
         <a
@@ -143,17 +143,17 @@ export default function PostShare({ url, title, variant = "buttons" }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackShare("linkedin")}
-          className="inline-flex h-9 items-center gap-2 border-2 border-ink px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:border-org hover:bg-org hover:text-paper"
+          className="btn btn-sm btn-quiet"
         >
-          <LinkedInIcon className="h-3 w-3" />
+          <LinkedInIcon className="h-3.5 w-3.5" />
           LinkedIn
         </a>
         <button
           type="button"
           onClick={copyLink}
-          className="inline-flex h-9 items-center gap-2 border-2 border-ink px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors hover:border-org hover:bg-org hover:text-paper"
+          className="btn btn-sm btn-quiet"
         >
-          <LinkIcon className="h-3 w-3" />
+          <LinkIcon className="h-3.5 w-3.5" />
           {copied ? "Copied" : "Copy link"}
         </button>
       </div>

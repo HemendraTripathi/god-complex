@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import GaClickTracker from "@/components/GaClickTracker";
 import JsonLd from "@/components/JsonLd";
-import PixelCatLazy from "@/components/PixelCatLazy";
 import { LINKS } from "@/lib/content";
 import { GA_MEASUREMENT_ID } from "@/lib/ga";
 import { jsonLdGraph, personJsonLd, SAME_AS, SHARE_IMAGE, websiteJsonLd } from "@/lib/seo";
 import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
+const funnelDisplay = Funnel_Display({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-funnel-display",
 });
 
-const jet = JetBrains_Mono({
+const funnelSans = Funnel_Sans({
   subsets: ["latin"],
-  variable: "--font-jet",
+  variable: "--font-funnel-sans",
 });
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -97,16 +96,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${funnelDisplay.variable} ${funnelSans.variable}`}
+    >
       <head>
         {SAME_AS.map((href) => (
           <link key={href} rel="me" href={href} />
         ))}
       </head>
-      <body className={`${archivo.variable} ${jet.variable} antialiased`}>
+      <body>
         <JsonLd data={jsonLdGraph([personJsonLd(), websiteJsonLd()])} />
         {children}
-        <PixelCatLazy />
         {GA_MEASUREMENT_ID ? <GaClickTracker /> : null}
         <Analytics />
       </body>

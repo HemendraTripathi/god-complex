@@ -29,7 +29,7 @@ export default function CatMeowButton({
     <button
       type="button"
       onClick={meow}
-      className={`cat-meow-btn ${className}`}
+      className={`btn btn-primary ${className}`}
     >
       {label}
     </button>
