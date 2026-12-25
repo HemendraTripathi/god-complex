@@ -17,7 +17,7 @@ export const PERSONA_OPENERS: Record<Persona, string> = {
 };
 
 export const BRIEF: string[] = [
-  "The ten-second version: <b>Hemendra Tripathi</b>. Founding Engineer and Technical Lead. He runs engineering for a voice AI platform from design to production: real-time voice agents, multi-LLM routing, and post-call analytics. He also founded and built <b>Readwith</b>, on his own.",
+  "The short version: <b>Hemendra Tripathi</b>. Founding Engineer and Technical Lead. He runs engineering for a voice AI platform from design to production: real-time voice agents, multi-LLM routing, and post-call analytics. He also founded and built <b>Readwith</b>, on his own.",
   "What do you want to know?",
 ];
 

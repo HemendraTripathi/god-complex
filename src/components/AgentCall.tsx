@@ -12,30 +12,21 @@ import {
   type TopicId,
 } from "@/lib/script";
 import { LINKS } from "@/lib/content";
+import { type CallAudio, createCallAudio } from "@/lib/call-audio";
 import { trackGaEvent } from "@/lib/ga-events";
+import { toWords } from "@/lib/voice";
 import VoiceOrb from "./VoiceOrb";
 
-type Msg = { id: number; role: "agent" | "user"; html: string };
+/** `words`: when each word is spoken, in ms. Without it the line keeps reading pace. */
+type Msg = { id: number; role: "agent" | "user"; html: string; words?: number[] };
 type Choice = { label: string; onPick: () => void; done?: boolean; end?: boolean };
 
 const WORD_MS = 62;
 const fmt = (s: number) =>
   `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-/** Split a scripted line into words, keeping its bold and highlighted parts. */
-function toWords(html: string) {
-  let tone = "";
-  const words: { text: string; tone: string }[] = [];
-  for (const part of html.match(/<[^>]+>|[^<\s]+\s*|\s+/g) ?? []) {
-    if (part.startsWith("</")) tone = "";
-    else if (part.startsWith("<")) tone = part.includes("hl") ? "text-org" : "";
-    else words.push({ text: part, tone });
-  }
-  return words;
-}
-
 /** A line of the call. The one being said arrives word by word. */
-function Line({ html, live }: { html: string; live: boolean }) {
+function Line({ html, live, times }: { html: string; live: boolean; times?: number[] }) {
   const words = toWords(html);
   if (!live) return words.map((w, i) => <span key={i} className={w.tone}>{w.text}</span>);
   return (
@@ -43,7 +34,7 @@ function Line({ html, live }: { html: string; live: boolean }) {
       <span className="sr-only">{words.map((w) => w.text).join("")}</span>
       <span aria-hidden="true">
         {words.map((w, i) => (
-          <span key={i} className={`said ${w.tone}`} style={{ animationDelay: `${i * WORD_MS}ms` }}>
+          <span key={i} className={`said ${w.tone}`} style={{ animationDelay: `${times ? Math.max(0, times[i] - 60) : i * WORD_MS}ms` }}>
             {w.text}
           </span>
         ))}
@@ -59,14 +50,56 @@ export default function AgentCall() {
   const [choices, setChoices] = useState<Choice[]>([]);
   const [speaking, setSpeaking] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [away, setAway] = useState(false);
 
   const visited = useRef<Set<TopicId>>(new Set());
   const msgId = useRef(0);
   const rush = useRef(false);
   const wake = useRef<(() => void) | null>(null);
+  const quiet = useRef(false);
+  const audio = useRef<CallAudio | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLHeadingElement>(null);
+
+  // The voice exists in the browser only; its first lines load as the section nears.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const voice = createCallAudio();
+    audio.current = voice;
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        voice.load(INTRO);
+      },
+      { rootMargin: "50% 0px" },
+    );
+    near.observe(el);
+
+    // Scrolled past, or on another tab: the agent waits.
+    let seen = true;
+    const check = () => {
+      const gone = !seen || document.hidden;
+      setAway(gone);
+      voice.hold(gone);
+    };
+    const here = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      check();
+    });
+    here.observe(el);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      near.disconnect();
+      here.disconnect();
+      document.removeEventListener("visibilitychange", check);
+      voice.dispose();
+      audio.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (stage === "ring") return;
@@ -86,8 +119,10 @@ export default function AgentCall() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, choices]);
 
-  const push = (role: Msg["role"], html: string) =>
-    setMessages((m) => [...m, { id: ++msgId.current, role, html }]);
+  const push = (role: Msg["role"], html: string, words?: number[]) => {
+    const id = ++msgId.current;
+    setMessages((m) => [...m, { id, role, html, words }]);
+  };
 
   /** Wait, unless the visitor has asked to skip ahead. */
   const pause = (ms: number) =>
@@ -106,6 +141,20 @@ export default function AgentCall() {
     setSpeaking(true);
     rush.current = false;
     for (const html of lines) {
+      const voice = audio.current;
+      const clip = quiet.current || rush.current ? undefined : voice?.clip(html);
+      if (voice && clip) {
+        voice.load(lines);
+        // The words wait for the voice, so the two set off together.
+        const { started, done } = voice.play(clip);
+        if (await started) {
+          push("agent", html, clip.words);
+          await done;
+          await pause(260);
+          continue;
+        }
+        voice.stop();
+      }
       push("agent", html);
       await pause(toWords(html).length * WORD_MS + 550);
     }
@@ -114,7 +163,15 @@ export default function AgentCall() {
 
   function skip() {
     rush.current = true;
+    audio.current?.stop();
     wake.current?.();
+  }
+
+  function setQuiet(on: boolean) {
+    quiet.current = on;
+    setMuted(on);
+    if (on) audio.current?.stop();
+    else if (stage === "call") audio.current?.unlock();
   }
 
   function pick(label: string) {
@@ -123,6 +180,8 @@ export default function AgentCall() {
   }
 
   function hub() {
+    // The first words of whatever is asked next.
+    if (!quiet.current) audio.current?.load([...Object.values(TOPICS).map((t) => t.lines[0]), OUTRO[0]]);
     const list: Choice[] = (Object.entries(TOPICS) as [TopicId, (typeof TOPICS)[TopicId]][]).map(([id, t]) => ({
       label: t.label,
       done: visited.current.has(id),
@@ -146,10 +205,12 @@ export default function AgentCall() {
     setChoices(list);
   }
 
-  async function answer() {
+  async function answer(silent = false) {
+    setQuiet(silent);
     setStage("call");
-    trackGaEvent("agent_demo_start");
+    trackGaEvent("agent_demo_start", { sound: !silent });
     await say(INTRO);
+    if (!quiet.current) audio.current?.load([...Object.values(PERSONA_OPENERS), ...BRIEF]);
     const who = (persona: Persona, label: string): Choice => ({
       label,
       onPick: async () => {
@@ -184,7 +245,8 @@ export default function AgentCall() {
     <div
       ref={rootRef}
       role="region"
-      aria-label="Live AI agent demo"
+      aria-label="AI agent demo call"
+      data-away={away || undefined}
       className={`relative flex min-h-svh flex-col overflow-hidden [overflow-anchor:none] lg:h-svh lg:min-h-[680px] ${ringing ? "" : "h-svh min-h-[600px]"}`}
     >
       {ringing && (
@@ -196,7 +258,7 @@ export default function AgentCall() {
         <div className="title relative px-5 pt-5 text-[clamp(20px,1.75vw,29px)] !leading-[1.2] sm:px-8 lg:absolute lg:bottom-10 lg:left-0 lg:w-[29vw] lg:pt-0">
           <p>I build voice agents for a living. This one has a single job: convince you to hire me.</p>
           <div className="mt-6 flex gap-2.5">
-            <button type="button" onClick={answer} className="btn btn-paper">
+            <button type="button" onClick={() => answer()} className="btn btn-paper">
               Answer
             </button>
             <button
@@ -218,13 +280,13 @@ export default function AgentCall() {
             : "w-[min(38vw,22svh)] max-lg:mt-20 lg:left-[25%] lg:top-[53%] lg:w-[min(35vw,62svh)]"
         }`}
       >
-        <VoiceOrb mood={mood} />
+        <VoiceOrb mood={mood} level={() => audio.current?.level() ?? null} />
         {ringing && (
           <button
             type="button"
             tabIndex={-1}
             aria-hidden="true"
-            onClick={answer}
+            onClick={() => answer()}
             className="absolute inset-0 cursor-pointer rounded-full"
           />
         )}
@@ -235,21 +297,37 @@ export default function AgentCall() {
           <p className="text-paper/65">{declineIdx < 0 ? "Incoming call" : "Hemendra\u2019s AI agent"}</p>
           <p aria-live="polite" className="font-semibold">
             {declineIdx < 0
-              ? "Hemendra\u2019s AI agent. A scripted demo, no sound: tap to reply."
+              ? "Hemendra\u2019s AI agent. A scripted demo, with sound. Tap to reply."
               : DECLINE_LINES[declineIdx]}
           </p>
+          <button
+            type="button"
+            onClick={() => answer(true)}
+            className="mt-1 py-2 text-paper/65 underline underline-offset-4 hover:text-paper"
+          >
+            Answer without sound
+          </button>
         </div>
       )}
 
       {!ringing && (
         <div className="flex min-h-0 flex-1 flex-col px-5 pb-6 pt-5 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[50vw] lg:pb-10 lg:pl-0 lg:pr-8 lg:pt-24">
-          <p className="flex shrink-0 justify-between text-[16px] text-paper/65">
+          <div className="flex shrink-0 items-center gap-5 text-[16px] text-paper/65">
             <span>{stage === "ended" ? "Call ended" : speaking ? "Speaking" : "Your turn"}</span>
-            <span className="tabular-nums">
+            {stage === "call" ? (
+              <button
+                type="button"
+                onClick={() => setQuiet(!muted)}
+                className="btn btn-sm btn-glass ml-auto"
+              >
+                {muted ? "Unmute" : "Mute"}
+              </button>
+            ) : null}
+            <span className={`tabular-nums ${stage === "ended" ? "ml-auto" : ""}`}>
               <span className="sr-only">Call duration </span>
               {fmt(seconds)}
             </span>
-          </p>
+          </div>
 
           {stage === "call" ? (
             <>
@@ -269,7 +347,7 @@ export default function AgentCall() {
                         className={`title text-[clamp(20px,1.95vw,32px)] !leading-[1.25] transition-opacity duration-500 ${i < turnStart ? "opacity-50" : ""}`}
                       >
                         <span className="sr-only">Agent: </span>
-                        <Line html={m.html} live={speaking && m.id === lastId} />
+                        <Line html={m.html} live={speaking && m.id === lastId} times={m.words} />
                       </p>
                     ) : (
                       <p key={m.id} className={`pt-3 text-[17px] font-semibold text-org ${i < turnStart ? "opacity-70" : ""}`}>
