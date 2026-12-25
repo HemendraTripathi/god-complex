@@ -7,10 +7,18 @@ import type { OrbMood } from "@/lib/orb-scene";
  * The agent's presence: a living orange sphere. It fills its (square) parent,
  * and is a plain orange disc until 3D is ready or where it can't run.
  */
-export default function VoiceOrb({ mood }: { mood: OrbMood }) {
+export default function VoiceOrb({
+  mood,
+  level,
+}: {
+  mood: OrbMood;
+  /** The real voice, 0 to 1; null when there is none to follow. */
+  level?: () => number | null;
+}) {
   const box = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const moodNow = useRef(mood);
+  const levelNow = useRef(level);
   const still = useRef<(() => void) | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -18,6 +26,10 @@ export default function VoiceOrb({ mood }: { mood: OrbMood }) {
     moodNow.current = mood;
     still.current?.();
   }, [mood]);
+
+  useEffect(() => {
+    levelNow.current = level;
+  });
 
   useEffect(() => {
     const el = box.current;
@@ -44,7 +56,7 @@ export default function VoiceOrb({ mood }: { mood: OrbMood }) {
       const draw = (now: number) => {
         const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
         last = now;
-        orb.render(moodNow.current, now / 1000, dt, x, y);
+        orb.render(moodNow.current, now / 1000, dt, x, y, levelNow.current?.() ?? null);
       };
       const loop = (now: number) => {
         draw(now);

@@ -56,6 +56,7 @@ export function createOrbScene(canvas: HTMLCanvasElement) {
   scene.add(sun);
 
   const now = { ...MOODS.ringing };
+  let voice = 0;
   const look = new Vector2();
   const at = new Matrix4();
   const spot = new Vector3();
@@ -69,7 +70,7 @@ export function createOrbScene(canvas: HTMLCanvasElement) {
     },
 
     /** `dt` 0 jumps straight to the mood, for a still frame. */
-    render(mood: OrbMood, time: number, dt: number, toX: number, toY: number) {
+    render(mood: OrbMood, time: number, dt: number, toX: number, toY: number, heard: number | null = null) {
       const to = MOODS[mood];
       const k = dt ? 1 - Math.exp(-dt * 4.5) : 1;
       for (const key of ["voice", "gap", "lean", "size"] as const) now[key] += (to[key] - now[key]) * k;
@@ -80,7 +81,9 @@ export function createOrbScene(canvas: HTMLCanvasElement) {
       const beat = time % 2.6;
       const ring = beat < 1.2 ? Math.sin((beat / 1.2) * Math.PI) : 0;
       const talk = 0.6 + 0.4 * Math.sin(time * 4.3) * Math.sin(time * 1.7 + 0.6);
-      const level = now.voice * (mood === "ringing" ? ring : talk);
+      // With sound, the slices move to the voice itself: quick to rise, slower to fall.
+      if (heard !== null) voice += (heard - voice) * (1 - Math.exp(-dt * (heard > voice ? 30 : 12)));
+      const level = now.voice * (mood === "ringing" ? ring : heard === null ? talk : 0.08 + voice * 1.05);
 
       const step = 2 / SLICES;
       for (let i = 0; i < SLICES; i++) {

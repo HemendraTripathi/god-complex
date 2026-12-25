@@ -504,6 +504,9 @@ p {
 .said {
   animation: said 0.45s ease-out backwards;
 }
+[data-away] .said {
+  animation-play-state: paused;
+}
 
 /* Turns travelling through the router diagram */
 @keyframes travel {
